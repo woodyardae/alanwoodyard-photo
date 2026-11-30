@@ -765,7 +765,7 @@ test('POST /api/approve-merch persists metadata beside merch crops and approvals
   });
 });
 
-test('POST /api/approve-merch rejects invalid slugs and descriptions over 320 characters', async () => {
+test('POST /api/approve-merch rejects invalid slugs and descriptions over 4000 characters', async () => {
   const unauth = await POST({
     request: metadataRequest({
       action: 'save-metadata',
@@ -827,12 +827,12 @@ test('POST /api/approve-merch rejects invalid slugs and descriptions over 320 ch
         artworkId: 'metadata-guard',
         title: 'Guard',
         slug: 'metadata-guard',
-        description: 'x'.repeat(321),
+        description: 'x'.repeat(4001),
       }),
     } as any);
     assert.equal(tooLong.status, 400);
     const tooLongBody = await tooLong.json();
-    assert.match(tooLongBody.error, /320/);
+    assert.match(tooLongBody.error, /4000/);
     assert.equal(mockStorage.get('crops:metadata-guard'), before);
     assert.equal(mockStorage.has('awp_merch_crops'), false);
 
@@ -842,12 +842,12 @@ test('POST /api/approve-merch rejects invalid slugs and descriptions over 320 ch
         artworkId: 'metadata-guard',
         title: 'Guard',
         slug: 'metadata-guard',
-        description: 'x'.repeat(320),
+        description: 'x'.repeat(4000),
       }),
     } as any);
     assert.equal(exact.status, 200);
     const saved = JSON.parse(mockStorage.get('crops:metadata-guard') || '{}');
-    assert.equal(saved.description.length, 320);
+    assert.equal(saved.description.length, 4000);
     assert.equal(saved.slug, 'metadata-guard');
     assert.deepEqual(saved['1:1'], seed['1:1']);
     assert.deepEqual(saved.merch_crops, seed.merch_crops);

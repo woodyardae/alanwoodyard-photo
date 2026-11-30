@@ -10,7 +10,7 @@ import { getPublishedArtworkSlugs } from './artwork-catalog';
 
 /** Public artwork and collection slugs. Lowercase words separated by single hyphens. */
 export const ARTWORK_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const ARTWORK_DESCRIPTION_MAX = 320;
+export const ARTWORK_DESCRIPTION_MAX = 4000;
 
 const SLUG_RE = ARTWORK_SLUG_RE;
 

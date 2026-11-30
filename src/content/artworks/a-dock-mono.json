@@ -28,8 +28,6 @@
     "aspect_ratio": "0.67:1"
   },
   "merch_approved": [
-    "Displate Steel Poster (portrait)",
-    "Displate Steel Poster",
     "STEEL PLATE (PORTRAIT)"
   ],
   "print_variants": [
@@ -42,29 +40,6 @@
   ],
   "solo_display": true,
   "merch_crops": {
-    "Displate Steel Poster (portrait)": {
-      "crop": {
-        "panX": 0,
-        "panY": 0,
-        "zoom": 1,
-        "ratio": 0.6896551724137931,
-        "orientation": "portrait",
-        "marginColor": "#0a0908"
-      },
-      "watermark": "br",
-      "approved_at": "2026-11-04T06:21:08.066Z"
-    },
-    "Displate Steel Poster": {
-      "crop": {
-        "productKey": "displate",
-        "panX": 0,
-        "panY": 0,
-        "zoom": 1,
-        "ratio": 0.689
-      },
-      "watermark": "none",
-      "approved_at": "2026-11-06T22:09:33.020Z"
-    },
     "STEEL PLATE (PORTRAIT)": {
       "crop": {
         "panX": 0,
