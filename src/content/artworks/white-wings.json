@@ -1,7 +1,7 @@
 {
   "id": "white-wings",
   "title": "White Wings",
-  "caption": "",
+  "caption": "White Wings — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -34,10 +34,10 @@
   ],
   "print_variants": [
     {
-      "sku": "prodigi:rag-28x21",
-      "substrate": "hahnemuhle-photo-rag",
-      "size": "28x21",
-      "price_cents": 18500
+      "sku": "prodigi:rag-16x24",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "16x24",
+      "price_cents": 19500
     }
   ],
   "solo_display": true,

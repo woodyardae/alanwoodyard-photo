@@ -1,7 +1,7 @@
 {
   "id": "caged-heron",
   "title": "Caged Heron",
-  "caption": "",
+  "caption": "Caged Heron — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -29,10 +29,10 @@
   ],
   "print_variants": [
     {
-      "sku": "prodigi:rag-43x24",
+      "sku": "prodigi:rag-24x36",
       "substrate": "Hahnemühle Photo Rag",
-      "size": "43x24",
-      "price_cents": 18500
+      "size": "24x36",
+      "price_cents": 34000
     }
   ],
   "solo_display": true,

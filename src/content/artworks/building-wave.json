@@ -1,7 +1,7 @@
 {
   "id": "building-wave",
   "title": "Building Wave",
-  "caption": "",
+  "caption": "Building Wave — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -30,10 +30,10 @@
   "merch_approved": [],
   "print_variants": [
     {
-      "sku": "prodigi:rag-18x13",
-      "substrate": "hahnemuhle-photo-rag",
-      "size": "18x13",
-      "price_cents": 18500
+      "sku": "prodigi:rag-11x14",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "11x14",
+      "price_cents": 9500
     }
   ],
   "solo_display": true

@@ -1,1307 +1,3877 @@
 [
   {
-    "id": "01a19f88-519d-70ee-a3b8-885955d63316",
-    "title": "Dawn Shell on Lady Bird Lake",
-    "slug": "austin-skyline-rowing-dawn",
-    "description": "A solitary single scull cuts through glass-still water beneath the First Street and Congress Avenue bridges as dawn twilight illuminates the Austin downtown skyline. Captured with high dynamic range in native ProPhoto RGB to preserve delicate specular morning light and amber skyscraper reflections.",
+    "id": "a-dock-mono",
+    "slug": "a-dock-mono",
+    "title": "A Dock Mono",
+    "caption": "A Dock Mono — photograph by Alan Woodyard",
+    "alt": "A Dock Mono — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/a-dock-mono.webp",
+    "cleanImage": "/images/artworks/clean/a-dock-mono.webp",
+    "master_file": "assets/source-masters/A-Dock-Mono.JPEG",
+    "display": {
+      "watermark": "default"
+    },
     "capture": {
-      "date": "2026-03-22",
-      "location": {
-        "name": "Lady Bird Lake, Austin",
-        "region": "Texas, USA",
-        "coordinates": {
-          "lat": 30.2625,
-          "lon": -97.7475
-        }
+      "date": "EXIF",
+      "location": "",
+      "camera": "Extracted from EXIF",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
       },
-      "camera": "Fujifilm GFX 100 II Medium Format",
-      "lens": "Fujinon GF 45-100mm f/4 R LM OIS WR",
-      "focalLength": "68mm",
-      "aperture": "f/8.0",
-      "shutterSpeed": "1/60s",
-      "iso": 100
+      "native_dimensions": {
+        "width": 4702,
+        "height": 7054
+      },
+      "aspect_ratio": "0.67:1"
     },
-    "colorScience": {
-      "colorSpace": "ProPhoto RGB",
-      "dominantHex": [
-        "#182838",
-        "#f97316",
-        "#38bdf8"
-      ],
-      "whitePoint": "D65"
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "a-dock-saturate",
+    "slug": "a-dock-saturate",
+    "title": "A Dock Saturate",
+    "caption": "A Dock Saturate — photograph by Alan Woodyard",
+    "alt": "A Dock Saturate — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/a-dock-saturate.webp",
+    "cleanImage": "/images/artworks/clean/a-dock-saturate.webp",
+    "master_file": "assets/source-masters/A-Dock-Saturate.JPEG",
+    "display": {
+      "watermark": "default"
     },
-    "dimensions": {
-      "widthPx": 6000,
-      "heightPx": 4000,
-      "aspectRatio": "2:3",
-      "orientation": "landscape"
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "Extracted from EXIF",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 4702,
+        "height": 7054
+      },
+      "aspect_ratio": "0.67:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "a-dock-washout",
+    "slug": "a-dock-washout",
+    "title": "A Dock Washout",
+    "caption": "A Dock Washout — photograph by Alan Woodyard",
+    "alt": "A Dock Washout — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/a-dock-washout.webp",
+    "cleanImage": "/images/artworks/clean/a-dock-washout.webp",
+    "master_file": "assets/source-masters/A-Dock-Washout.JPEG",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "Extracted from EXIF",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 4702,
+        "height": 7054
+      },
+      "aspect_ratio": "0.67:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "austin-in-magenta",
+    "slug": "austin-in-magenta",
+    "title": "Austin in Magenta",
+    "caption": "",
+    "alt": "Austin in Magenta Photograph by Alan Woodyard",
+    "description": "Austin in Magenta Photograph by Alan Woodyard",
+    "previewImage": "/images/artworks/austin-in-magenta.webp",
+    "cleanImage": "/images/artworks/clean/austin-in-magenta.webp",
+    "master_file": "assets/source-masters/Austin-in-Magenta.tiff",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 9495,
+        "height": 6330
+      },
+      "aspect_ratio": "3:2"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-20x30",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "20x30",
+        "price_cents": 26500
+      }
+    ]
+  },
+  {
+    "id": "beneath-the-span-with-title",
+    "slug": "beneath-the-span-with-title",
+    "title": "Beneath the Span — A Rower's Resolve (With Title)",
+    "caption": "",
+    "alt": "Beneath The Span  A Rower",
+    "description": "Beneath The Span  A Rower",
+    "previewImage": "/images/artworks/beneath-the-span-with-title.webp",
+    "cleanImage": "/images/artworks/clean/beneath-the-span-with-title.webp",
+    "master_file": "assets/source-masters/Beneath-the-Span-With-Title.tif",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "dimensions": "6000 x 2118",
+      "aspect_ratio": "2.83:1",
+      "orientation": "landscape",
+      "date": "",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 6000,
+        "height": 2118
+      }
     },
     "collections": [
       "austin-skyline",
-      "minimalist",
-      "limited-edition"
-    ],
-    "limitedEdition": {
-      "isLimited": true,
-      "editionSize": 50,
-      "certificateOfAuthenticity": true
-    },
-    "masterAsset": {
-      "sourcePath": "/assets/source-images/austin-skyline-rowing-dawn.png",
-      "tiffMasterPath": "/assets/masters/austin-skyline-rowing-dawn-master-300dpi-bleed.tiff",
-      "maxDpiPaperWidthInches": 20,
-      "maxDpiPaperHeightInches": 13.33,
-      "maxDpiMetalWidthInches": 33.33,
-      "maxDpiMetalHeightInches": 22.22
-    },
-    "previewImage": "/images/artworks/austin-skyline-rowing-dawn.webp",
-    "framedMockup": "/images/mockups/austin-skyline-rowing-dawn-framed.webp",
-    "variants": [
-      {
-        "sku": "AWP-AUSTIN-S-HAG-1624",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-16x24",
-        "baseCostUsd": 34,
-        "retailPriceUsd": 125,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-AUSTIN-S-HAG-2436",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée (Large Format)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-24x36",
-        "baseCostUsd": 58,
-        "retailPriceUsd": 210,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-AUSTIN-S-MET-1624",
-        "substrate": "aluminum-panel",
-        "substrateName": "ChromaLuxe Direct Aluminum Panel (Float Mount)",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-MET-16x24",
-        "baseCostUsd": 48,
-        "retailPriceUsd": 185,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-AUSTIN-S-ACR-2436",
-        "substrate": "acrylic-float",
-        "substrateName": "Optical HD Acrylic Panel (Polished Beveled Edges)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-ACR-24x36",
-        "baseCostUsd": 92,
-        "retailPriceUsd": 340,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-AUSTIN-S-FRM-1624",
-        "substrate": "framed-print",
-        "substrateName": "Matted Satin Black Hardwood Frame & Archival Mat",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printify",
-        "supplierSku": "printify:FRAMED-POSTER-1624",
-        "baseCostUsd": 42,
-        "retailPriceUsd": 145,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-AUSTIN-S-CNV-1624",
-        "substrate": "stretched-canvas",
-        "substrateName": "Museum Heavyweight Stretched Canvas Wrap (1.5\")",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printful",
-        "supplierSku": "printful:CANVAS-WRAP-1624",
-        "baseCostUsd": 38,
-        "retailPriceUsd": 135,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-AUSTIN-S-CRD-A6",
-        "substrate": "linen-art-cards",
-        "substrateName": "Collector Box of 8 Archival Linen Art Cards (A6)",
-        "size": "A6 Pack (4.1\" x 5.8\")",
-        "widthInches": 5.8,
-        "heightInches": 4.1,
-        "lab": "gelato",
-        "supplierSku": "gelato:CARDS-A6-BOX8",
-        "baseCostUsd": 6.5,
-        "retailPriceUsd": 28,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-AUSTIN-S-DSK-3515",
-        "substrate": "desk-mat",
-        "substrateName": "Studio Neoprene Desk Mat (35.4\" x 15.7\" Stitched Edges)",
-        "size": "35.4\" x 15.7\"",
-        "widthInches": 35.4,
-        "heightInches": 15.7,
-        "lab": "printify",
-        "supplierSku": "printify:DESK-MAT-900400",
-        "baseCostUsd": 12,
-        "retailPriceUsd": 42,
-        "inStock": true
-      }
-    ]
-  },
-  {
-    "id": "01a19f88-51a0-7301-9632-f38a9ff854de",
-    "title": "Tangier Sound Deadrise at Ebb Tide",
-    "slug": "chesapeake-oyster-skiff-limited",
-    "description": "Low tide along the muddy shallows of Tangier Sound. A hand-built wooden deadrise workboat rests on mud flats under an amber coastal sunset. Master numbered gallery release.",
-    "capture": {
-      "date": "2025-10-18",
-      "location": {
-        "name": "Tangier Sound, Crisfield",
-        "region": "Maryland, USA",
-        "coordinates": {
-          "lat": 37.9829,
-          "lon": -75.8566
-        }
-      },
-      "camera": "Fujifilm GFX 100 II Medium Format",
-      "lens": "Fujinon GF 32-64mm f/4 R LM WR",
-      "focalLength": "38mm",
-      "aperture": "f/8.0",
-      "shutterSpeed": "1/10s (tripod)",
-      "iso": 80
-    },
-    "colorScience": {
-      "colorSpace": "ProPhoto RGB",
-      "dominantHex": [
-        "#181828",
-        "#4b5563",
-        "#d97706"
-      ],
-      "whitePoint": "D50"
-    },
-    "dimensions": {
-      "widthPx": 6000,
-      "heightPx": 4000,
-      "aspectRatio": "2:3",
-      "orientation": "landscape"
-    },
-    "collections": [
-      "chesapeake-heritage",
-      "limited-edition",
-      "maritime"
-    ],
-    "limitedEdition": {
-      "isLimited": true,
-      "editionSize": 30,
-      "certificateOfAuthenticity": true
-    },
-    "masterAsset": {
-      "sourcePath": "/assets/source-images/chesapeake-oyster-skiff-limited.png",
-      "tiffMasterPath": "/assets/masters/chesapeake-oyster-skiff-limited-master-300dpi-bleed.tiff",
-      "maxDpiPaperWidthInches": 20,
-      "maxDpiPaperHeightInches": 13.33,
-      "maxDpiMetalWidthInches": 33.33,
-      "maxDpiMetalHeightInches": 22.22
-    },
-    "previewImage": "/images/artworks/chesapeake-oyster-skiff-limited.webp",
-    "framedMockup": "/images/mockups/chesapeake-oyster-skiff-limited-framed.webp",
-    "variants": [
-      {
-        "sku": "AWP-CHESAPEA-HAG-1624",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-16x24",
-        "baseCostUsd": 34,
-        "retailPriceUsd": 125,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-HAG-2436",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée (Large Format)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-24x36",
-        "baseCostUsd": 58,
-        "retailPriceUsd": 210,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-MET-1624",
-        "substrate": "aluminum-panel",
-        "substrateName": "ChromaLuxe Direct Aluminum Panel (Float Mount)",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-MET-16x24",
-        "baseCostUsd": 48,
-        "retailPriceUsd": 185,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-ACR-2436",
-        "substrate": "acrylic-float",
-        "substrateName": "Optical HD Acrylic Panel (Polished Beveled Edges)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-ACR-24x36",
-        "baseCostUsd": 92,
-        "retailPriceUsd": 340,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-FRM-1624",
-        "substrate": "framed-print",
-        "substrateName": "Matted Satin Black Hardwood Frame & Archival Mat",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printify",
-        "supplierSku": "printify:FRAMED-POSTER-1624",
-        "baseCostUsd": 42,
-        "retailPriceUsd": 145,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-CNV-1624",
-        "substrate": "stretched-canvas",
-        "substrateName": "Museum Heavyweight Stretched Canvas Wrap (1.5\")",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printful",
-        "supplierSku": "printful:CANVAS-WRAP-1624",
-        "baseCostUsd": 38,
-        "retailPriceUsd": 135,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-CRD-A6",
-        "substrate": "linen-art-cards",
-        "substrateName": "Collector Box of 8 Archival Linen Art Cards (A6)",
-        "size": "A6 Pack (4.1\" x 5.8\")",
-        "widthInches": 5.8,
-        "heightInches": 4.1,
-        "lab": "gelato",
-        "supplierSku": "gelato:CARDS-A6-BOX8",
-        "baseCostUsd": 6.5,
-        "retailPriceUsd": 28,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-DSK-3515",
-        "substrate": "desk-mat",
-        "substrateName": "Studio Neoprene Desk Mat (35.4\" x 15.7\" Stitched Edges)",
-        "size": "35.4\" x 15.7\"",
-        "widthInches": 35.4,
-        "heightInches": 15.7,
-        "lab": "printify",
-        "supplierSku": "printify:DESK-MAT-900400",
-        "baseCostUsd": 12,
-        "retailPriceUsd": 42,
-        "inStock": true
-      }
-    ]
-  },
-  {
-    "id": "01a19f88-519e-751c-bf2e-f26df2a7978f",
-    "title": "Chesapeake Skipjack at Low Mist",
-    "slug": "chesapeake-skipjack-twilight",
-    "description": "A historic oyster-dredging wooden skipjack ghosting on light airs through morning ground fog off Tilghman Island. Rendered in wide-gamut Adobe RGB 1998 calibrated to D50 museum viewing conditions for faithful silver-toned sea mist and weathered cedar planking.",
-    "capture": {
-      "date": "2025-10-14",
-      "location": {
-        "name": "Tilghman Island, Chesapeake Bay",
-        "region": "Maryland, USA",
-        "coordinates": {
-          "lat": 38.7093,
-          "lon": -76.338
-        }
-      },
-      "camera": "Leica SL3 Full Frame",
-      "lens": "Leica Vario-Elmarit-SL 24-90mm f/2.8-4 ASPH",
-      "focalLength": "50mm",
-      "aperture": "f/5.6",
-      "shutterSpeed": "1/320s",
-      "iso": 64
-    },
-    "colorScience": {
-      "colorSpace": "Adobe RGB 1998",
-      "dominantHex": [
-        "#282828",
-        "#78716c",
-        "#0284c7"
-      ],
-      "whitePoint": "D50"
-    },
-    "dimensions": {
-      "widthPx": 6000,
-      "heightPx": 4000,
-      "aspectRatio": "2:3",
-      "orientation": "landscape"
-    },
-    "collections": [
-      "chesapeake-heritage",
       "maritime",
-      "limited-edition"
+      "triptychs"
     ],
-    "limitedEdition": {
-      "isLimited": true,
-      "editionSize": 25,
-      "certificateOfAuthenticity": true
-    },
-    "masterAsset": {
-      "sourcePath": "/assets/source-images/chesapeake-skipjack-twilight.png",
-      "tiffMasterPath": "/assets/masters/chesapeake-skipjack-twilight-master-300dpi-bleed.tiff",
-      "maxDpiPaperWidthInches": 20,
-      "maxDpiPaperHeightInches": 13.33,
-      "maxDpiMetalWidthInches": 33.33,
-      "maxDpiMetalHeightInches": 22.22
-    },
-    "previewImage": "/images/artworks/chesapeake-skipjack-twilight.webp",
-    "framedMockup": "/images/mockups/chesapeake-skipjack-twilight-framed.webp",
-    "variants": [
-      {
-        "sku": "AWP-CHESAPEA-HAG-1624",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-16x24",
-        "baseCostUsd": 34,
-        "retailPriceUsd": 125,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-HAG-2436",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée (Large Format)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-24x36",
-        "baseCostUsd": 58,
-        "retailPriceUsd": 210,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-MET-1624",
-        "substrate": "aluminum-panel",
-        "substrateName": "ChromaLuxe Direct Aluminum Panel (Float Mount)",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-MET-16x24",
-        "baseCostUsd": 48,
-        "retailPriceUsd": 185,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-ACR-2436",
-        "substrate": "acrylic-float",
-        "substrateName": "Optical HD Acrylic Panel (Polished Beveled Edges)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-ACR-24x36",
-        "baseCostUsd": 92,
-        "retailPriceUsd": 340,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-FRM-1624",
-        "substrate": "framed-print",
-        "substrateName": "Matted Satin Black Hardwood Frame & Archival Mat",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printify",
-        "supplierSku": "printify:FRAMED-POSTER-1624",
-        "baseCostUsd": 42,
-        "retailPriceUsd": 145,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-CNV-1624",
-        "substrate": "stretched-canvas",
-        "substrateName": "Museum Heavyweight Stretched Canvas Wrap (1.5\")",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printful",
-        "supplierSku": "printful:CANVAS-WRAP-1624",
-        "baseCostUsd": 38,
-        "retailPriceUsd": 135,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-CRD-A6",
-        "substrate": "linen-art-cards",
-        "substrateName": "Collector Box of 8 Archival Linen Art Cards (A6)",
-        "size": "A6 Pack (4.1\" x 5.8\")",
-        "widthInches": 5.8,
-        "heightInches": 4.1,
-        "lab": "gelato",
-        "supplierSku": "gelato:CARDS-A6-BOX8",
-        "baseCostUsd": 6.5,
-        "retailPriceUsd": 28,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-CHESAPEA-DSK-3515",
-        "substrate": "desk-mat",
-        "substrateName": "Studio Neoprene Desk Mat (35.4\" x 15.7\" Stitched Edges)",
-        "size": "35.4\" x 15.7\"",
-        "widthInches": 35.4,
-        "heightInches": 15.7,
-        "lab": "printify",
-        "supplierSku": "printify:DESK-MAT-900400",
-        "baseCostUsd": 12,
-        "retailPriceUsd": 42,
-        "inStock": true
-      }
-    ]
+    "tags": [],
+    "print_variants": []
   },
   {
-    "id": "01a19f88-519f-703d-9c1d-5dd8e2c75233",
-    "title": "Galveston Pleasure Pier Geometry",
-    "slug": "coastal-geometry-concrete-pier",
-    "description": "Rhythmic reinforced concrete pilings marching into the Gulf surf. The low tidal angle casts long geometric shadows across wet sand, isolating the relentless mathematical cadence of marine civil engineering.",
+    "id": "beneath-the-span-without-title",
+    "slug": "beneath-the-span-without-title",
+    "title": "Beneath the Span — A Rower's Resolve (Without Title)",
+    "caption": "",
+    "alt": "Beneath The Span  A Rower",
+    "description": "Beneath The Span  A Rower",
+    "previewImage": "/images/artworks/beneath-the-span-without-title.webp",
+    "cleanImage": "/images/artworks/clean/beneath-the-span-without-title.webp",
+    "master_file": "assets/source-masters/Beneath-the-Span-Without-Title.tif",
+    "display": {
+      "watermark": "default"
+    },
     "capture": {
-      "date": "2025-09-08",
-      "location": {
-        "name": "25th Street Seawall & Pier",
-        "region": "Galveston Island, Texas",
-        "coordinates": {
-          "lat": 29.2856,
-          "lon": -94.7901
-        }
-      },
-      "camera": "Hasselblad 907X & CFV 100C",
-      "lens": "XCD 45mm f/4 P",
-      "focalLength": "45mm (35mm equivalent)",
-      "aperture": "f/11",
-      "shutterSpeed": "2.5s (ND filter)",
-      "iso": 64
-    },
-    "colorScience": {
-      "colorSpace": "Adobe RGB 1998",
-      "dominantHex": [
-        "#282828",
-        "#a1a1aa",
-        "#f4f4f5"
-      ],
-      "whitePoint": "D50"
-    },
-    "dimensions": {
-      "widthPx": 4800,
-      "heightPx": 4800,
-      "aspectRatio": "1:1",
-      "orientation": "square"
+      "dimensions": "17000 x 6000",
+      "aspect_ratio": "2.83:1",
+      "orientation": "landscape",
+      "date": "",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 17000,
+        "height": 6000
+      }
     },
     "collections": [
-      "coastal-geometry",
-      "minimalist",
-      "black-and-white"
+      "austin-skyline",
+      "maritime",
+      "triptychs"
     ],
-    "limitedEdition": {
-      "isLimited": false,
-      "certificateOfAuthenticity": false
-    },
-    "masterAsset": {
-      "sourcePath": "/assets/source-images/coastal-geometry-concrete-pier.png",
-      "tiffMasterPath": "/assets/masters/coastal-geometry-concrete-pier-master-300dpi-bleed.tiff",
-      "maxDpiPaperWidthInches": 16,
-      "maxDpiPaperHeightInches": 16,
-      "maxDpiMetalWidthInches": 26.67,
-      "maxDpiMetalHeightInches": 26.67
-    },
-    "previewImage": "/images/artworks/coastal-geometry-concrete-pier.webp",
-    "framedMockup": "/images/mockups/coastal-geometry-concrete-pier-framed.webp",
-    "variants": [
+    "tags": [],
+    "print_variants": [
       {
-        "sku": "AWP-COASTAL--HAG-1624",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée",
-        "size": "16x16",
-        "widthInches": 16,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-16x24",
-        "baseCostUsd": 34,
-        "retailPriceUsd": 125,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-COASTAL--HAG-2436",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée (Large Format)",
-        "size": "24x24",
-        "widthInches": 24,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-24x36",
-        "baseCostUsd": 58,
-        "retailPriceUsd": 210,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-COASTAL--MET-1624",
-        "substrate": "aluminum-panel",
-        "substrateName": "ChromaLuxe Direct Aluminum Panel (Float Mount)",
-        "size": "16x16",
-        "widthInches": 16,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-MET-16x24",
-        "baseCostUsd": 48,
-        "retailPriceUsd": 185,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-COASTAL--ACR-2436",
-        "substrate": "acrylic-float",
-        "substrateName": "Optical HD Acrylic Panel (Polished Beveled Edges)",
-        "size": "24x24",
-        "widthInches": 24,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-ACR-24x36",
-        "baseCostUsd": 92,
-        "retailPriceUsd": 340,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-COASTAL--FRM-1624",
-        "substrate": "framed-print",
-        "substrateName": "Matted Satin Black Hardwood Frame & Archival Mat",
-        "size": "16x16",
-        "widthInches": 16,
-        "heightInches": 16,
-        "lab": "printify",
-        "supplierSku": "printify:FRAMED-POSTER-1624",
-        "baseCostUsd": 42,
-        "retailPriceUsd": 145,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-COASTAL--CNV-1624",
-        "substrate": "stretched-canvas",
-        "substrateName": "Museum Heavyweight Stretched Canvas Wrap (1.5\")",
-        "size": "16x16",
-        "widthInches": 16,
-        "heightInches": 16,
-        "lab": "printful",
-        "supplierSku": "printful:CANVAS-WRAP-1624",
-        "baseCostUsd": 38,
-        "retailPriceUsd": 135,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-COASTAL--CRD-A6",
-        "substrate": "linen-art-cards",
-        "substrateName": "Collector Box of 8 Archival Linen Art Cards (A6)",
-        "size": "A6 Pack (4.1\" x 5.8\")",
-        "widthInches": 5.8,
-        "heightInches": 4.1,
-        "lab": "gelato",
-        "supplierSku": "gelato:CARDS-A6-BOX8",
-        "baseCostUsd": 6.5,
-        "retailPriceUsd": 28,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-COASTAL--DSK-3515",
-        "substrate": "desk-mat",
-        "substrateName": "Studio Neoprene Desk Mat (35.4\" x 15.7\" Stitched Edges)",
-        "size": "35.4\" x 15.7\"",
-        "widthInches": 35.4,
-        "heightInches": 15.7,
-        "lab": "printify",
-        "supplierSku": "printify:DESK-MAT-900400",
-        "baseCostUsd": 12,
-        "retailPriceUsd": 42,
-        "inStock": true
+        "sku": "prodigi:rag-20x30",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "20x30",
+        "price_cents": 26500
       }
     ]
   },
   {
-    "id": "01a19f88-519f-703d-9c1d-57733cfab7a4",
-    "title": "Houston Ship Channel Pushboat at Dusk",
-    "slug": "gulf-coast-pushboat-twilight",
-    "description": "A commercial twin-screw pushboat holding station against heavy chemical barges in the lower San Jacinto reach. Sodium vapor deck lights cast fiery orange reflections against deep obsidian river water, showcasing the raw industrial pulse of the Texas working waterfront.",
+    "id": "bridgerowertriptych-1",
+    "slug": "bridgerowertriptych-1",
+    "title": "Bridge Rower Triptych 1",
+    "caption": "Bridge Rower Triptych 1 — photograph by Alan Woodyard",
+    "alt": "Bridge Rower Triptych 1 — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/bridgerowertriptych-1.webp",
+    "cleanImage": "/images/artworks/clean/bridgerowertriptych-1.webp",
+    "master_file": "assets/source-masters/BridgeRowerTriptych-1.tiff",
+    "display": {
+      "watermark": "default"
+    },
     "capture": {
-      "date": "2025-11-28",
-      "location": {
-        "name": "Houston Ship Channel / San Jacinto",
-        "region": "Texas, USA",
-        "coordinates": {
-          "lat": 29.7495,
-          "lon": -95.0932
-        }
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
       },
-      "camera": "Sony Alpha 1 Mirrorless",
-      "lens": "Sony FE 70-200mm f/2.8 GM OSS II",
-      "focalLength": "135mm",
-      "aperture": "f/4.0",
-      "shutterSpeed": "1/15s (stabilized)",
-      "iso": 800
+      "native_dimensions": {
+        "width": 4743,
+        "height": 3794
+      },
+      "aspect_ratio": "1.25:1"
     },
-    "colorScience": {
-      "colorSpace": "ProPhoto RGB",
-      "dominantHex": [
-        "#181818",
-        "#ea580c",
-        "#3b82f6"
-      ],
-      "whitePoint": "D65"
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-11x14",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "11x14",
+        "price_cents": 9500
+      }
+    ]
+  },
+  {
+    "id": "bridgerowertriptych-2",
+    "slug": "bridgerowertriptych-2",
+    "title": "Bridge Rower",
+    "caption": "Bridge Rower — photograph by Alan Woodyard",
+    "alt": "Bridge Rower — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/bridgerowertriptych-2.webp",
+    "cleanImage": "/images/artworks/clean/bridgerowertriptych-2.webp",
+    "master_file": "assets/source-masters/BridgeRowerTriptych-2.tif",
+    "display": {
+      "watermark": "default"
     },
-    "dimensions": {
-      "widthPx": 6400,
-      "heightPx": 3600,
-      "aspectRatio": "16:9",
-      "orientation": "landscape"
+    "capture": {
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 4244,
+        "height": 3395
+      },
+      "aspect_ratio": "1.25:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-11x14",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "11x14",
+        "price_cents": 9500
+      }
+    ]
+  },
+  {
+    "id": "bridgerowertriptych-3",
+    "slug": "bridgerowertriptych-3",
+    "title": "Bridge Rower Triptych 3",
+    "caption": "Bridge Rower Triptych 3 — photograph by Alan Woodyard",
+    "alt": "Bridge Rower Triptych 3 — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/bridgerowertriptych-3.webp",
+    "cleanImage": "/images/artworks/clean/bridgerowertriptych-3.webp",
+    "master_file": "assets/source-masters/BridgeRowerTriptych-3.tiff",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "2026-11-04",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4610,
+        "height": 3688
+      },
+      "aspect_ratio": "5:4"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-11x14",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "11x14",
+        "price_cents": 9500
+      }
+    ]
+  },
+  {
+    "id": "building-wave",
+    "slug": "building-wave",
+    "title": "Building Wave",
+    "caption": "Building Wave — photograph by Alan Woodyard",
+    "alt": "Building Wave — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/building-wave.webp",
+    "cleanImage": "/images/artworks/clean/building-wave.webp",
+    "master_file": "assets/source-masters/Building-Wave.tiff",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 5353,
+        "height": 4015
+      },
+      "aspect_ratio": "1.33:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-11x14",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "11x14",
+        "price_cents": 9500
+      }
+    ]
+  },
+  {
+    "id": "caged-heron",
+    "slug": "caged-heron",
+    "title": "Caged Heron",
+    "caption": "Caged Heron — photograph by Alan Woodyard",
+    "alt": "Caged Heron — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/caged-heron.webp",
+    "cleanImage": "/images/artworks/clean/caged-heron.webp",
+    "master_file": "assets/source-masters/Caged-Heron.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 12952,
+        "height": 7286
+      },
+      "aspect_ratio": "1.78:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-24x36",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "24x36",
+        "price_cents": 34000
+      }
+    ]
+  },
+  {
+    "id": "clawing-at-the-sky",
+    "slug": "clawing-at-the-sky",
+    "title": "Clawing at the Sky",
+    "caption": "Clawing at the Sky — photograph by Alan Woodyard",
+    "alt": "Clawing at the Sky — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/clawing-at-the-sky.webp",
+    "cleanImage": "/images/artworks/clean/clawing-at-the-sky.webp",
+    "master_file": "assets/source-masters/Clawing-at-the-Sky.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "Extracted from EXIF",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 2049,
+        "height": 3073
+      },
+      "aspect_ratio": "0.67:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": []
+  },
+  {
+    "id": "cloud-web",
+    "slug": "cloud-web",
+    "title": "Cloud Web",
+    "caption": "Cloud Web — photograph by Alan Woodyard",
+    "alt": "Cloud Web — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/cloud-web.webp",
+    "cleanImage": "/images/artworks/clean/cloud-web.webp",
+    "master_file": "assets/source-masters/Cloud-Web.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3448,
+        "height": 2298
+      },
+      "aspect_ratio": "1.50:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": []
+  },
+  {
+    "id": "cross-bridge",
+    "slug": "cross-bridge",
+    "title": "Cross Bridge",
+    "caption": "Cross Bridge — photograph by Alan Woodyard",
+    "alt": "Cross Bridge — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/cross-bridge.webp",
+    "cleanImage": "/images/artworks/clean/cross-bridge.webp",
+    "master_file": "assets/source-masters/Cross-Bridge.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 14999,
+        "height": 5837
+      },
+      "aspect_ratio": "2.57:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "cross-lake-bridge",
+    "slug": "cross-lake-bridge",
+    "title": "Cross Lake Bridge",
+    "caption": "Cross Lake Bridge — photograph by Alan Woodyard",
+    "alt": "Cross Lake Bridge — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/cross-lake-bridge.webp",
+    "cleanImage": "/images/artworks/clean/cross-lake-bridge.webp",
+    "master_file": "assets/source-masters/Cross-Lake-Bridge.JPEG",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 2048,
+        "height": 806
+      },
+      "aspect_ratio": "2.54:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": []
+  },
+  {
+    "id": "dock",
+    "slug": "dock",
+    "title": "Dock",
+    "caption": "Dock — photograph by Alan Woodyard",
+    "alt": "Dock — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/dock.webp",
+    "cleanImage": "/images/artworks/clean/dock.webp",
+    "master_file": "assets/source-masters/Dock.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 14999,
+        "height": 8437
+      },
+      "aspect_ratio": "1.78:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-24x36",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "24x36",
+        "price_cents": 34000
+      }
+    ]
+  },
+  {
+    "id": "gold-and-void",
+    "slug": "gold-and-void",
+    "title": "Gold and Void",
+    "caption": "",
+    "alt": "Gold and Void Photograph by Alan Woodyard",
+    "description": "Gold and Void Photograph by Alan Woodyard",
+    "previewImage": "/images/artworks/gold-and-void.webp",
+    "cleanImage": "/images/artworks/clean/gold-and-void.webp",
+    "master_file": "assets/source-masters/Gold-and-Void.tiff",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 2234,
+        "height": 1489
+      },
+      "aspect_ratio": "1.50:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": []
+  },
+  {
+    "id": "golden-pond",
+    "slug": "golden-pond",
+    "title": "Golden Pond",
+    "caption": "Golden Pond — photograph by Alan Woodyard",
+    "alt": "Golden Pond — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/golden-pond.webp",
+    "cleanImage": "/images/artworks/clean/golden-pond.webp",
+    "master_file": "assets/source-masters/Golden-Pond.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 14999,
+        "height": 9999
+      },
+      "aspect_ratio": "1.50:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-30x40",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "30x40",
+        "price_cents": 48000
+      }
+    ]
+  },
+  {
+    "id": "golden-pond2",
+    "slug": "golden-pond2",
+    "title": "Golden Pond2",
+    "caption": "Golden Pond2 — photograph by Alan Woodyard",
+    "alt": "Golden Pond2 — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/golden-pond2.webp",
+    "cleanImage": "/images/artworks/clean/golden-pond2.webp",
+    "master_file": "assets/source-masters/Golden-Pond2.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 14999,
+        "height": 9999
+      },
+      "aspect_ratio": "1.50:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-30x40",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "30x40",
+        "price_cents": 48000
+      }
+    ]
+  },
+  {
+    "id": "golden-pond3",
+    "slug": "golden-pond3",
+    "title": "Golden Pond3",
+    "caption": "Golden Pond3 — photograph by Alan Woodyard",
+    "alt": "Golden Pond3 — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/golden-pond3.webp",
+    "cleanImage": "/images/artworks/clean/golden-pond3.webp",
+    "master_file": "assets/source-masters/Golden-Pond3.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 14999,
+        "height": 9999
+      },
+      "aspect_ratio": "1.50:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-30x40",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "30x40",
+        "price_cents": 48000
+      }
+    ]
+  },
+  {
+    "id": "indie",
+    "slug": "indie",
+    "title": "Indie",
+    "caption": "Indie — photograph by Alan Woodyard",
+    "alt": "Indie — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/indie.webp",
+    "cleanImage": "/images/artworks/clean/indie.webp",
+    "master_file": "assets/source-masters/Indie.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 19008,
+        "height": 12672
+      },
+      "aspect_ratio": "3:2"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-30x40",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "30x40",
+        "price_cents": 48000
+      }
+    ]
+  },
+  {
+    "id": "lakeshore-blues",
+    "slug": "lakeshore-blues",
+    "title": "Lakeshore Blues",
+    "caption": "Lakeshore Blues — photograph by Alan Woodyard",
+    "alt": "Lakeshore Blues — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/lakeshore-blues.webp",
+    "cleanImage": "/images/artworks/clean/lakeshore-blues.webp",
+    "master_file": "assets/source-masters/Lakeshore-Blues.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 12672,
+        "height": 19008
+      },
+      "aspect_ratio": "2:3"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-30x40",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "30x40",
+        "price_cents": 48000
+      }
+    ]
+  },
+  {
+    "id": "moody-dock",
+    "slug": "moody-dock",
+    "title": "Moody Dock",
+    "caption": "Moody Dock — photograph by Alan Woodyard",
+    "alt": "Moody Dock — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/moody-dock.webp",
+    "cleanImage": "/images/artworks/clean/moody-dock.webp",
+    "master_file": "assets/source-masters/Moody-Dock.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 14999,
+        "height": 9999
+      },
+      "aspect_ratio": "1.50:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-30x40",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "30x40",
+        "price_cents": 48000
+      }
+    ]
+  },
+  {
+    "id": "morning-in-magenta",
+    "slug": "morning-in-magenta",
+    "title": "Morning in Magenta",
+    "caption": "",
+    "alt": "Morning in Magenta Photograph by Alan Woodyard",
+    "description": "Morning in Magenta Photograph by Alan Woodyard",
+    "previewImage": "/images/artworks/morning-in-magenta.webp",
+    "cleanImage": "/images/artworks/clean/morning-in-magenta.webp",
+    "master_file": "assets/source-masters/Morning-in-Magenta.tiff",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 8823,
+        "height": 4963
+      },
+      "aspect_ratio": "1.78:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-01",
+    "slug": "norderney-01",
+    "title": "Norderney 01",
+    "caption": "",
+    "alt": "Norderney 01 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 01 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-01.webp",
+    "cleanImage": "/images/artworks/clean/norderney-01.webp",
+    "master_file": "assets/source-masters/norderney-01.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 9489,
+        "height": 5338
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-02",
+    "slug": "norderney-02",
+    "title": "Norderney 02",
+    "caption": "",
+    "alt": "Norderney 02 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 02 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-02.webp",
+    "cleanImage": "/images/artworks/clean/norderney-02.webp",
+    "master_file": "assets/source-masters/norderney-02.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8498,
+        "height": 4779
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "norderney-03",
+    "slug": "norderney-03",
+    "title": "Norderney 03",
+    "caption": "",
+    "alt": "Norderney 03 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 03 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-03.webp",
+    "cleanImage": "/images/artworks/clean/norderney-03.webp",
+    "master_file": "assets/source-masters/norderney-03.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8168,
+        "height": 6126
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-04",
+    "slug": "norderney-04",
+    "title": "Norderney 04",
+    "caption": "",
+    "alt": "Norderney 04 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 04 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-04.webp",
+    "cleanImage": "/images/artworks/clean/norderney-04.webp",
+    "master_file": "assets/source-masters/norderney-04.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8716,
+        "height": 4901
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-05",
+    "slug": "norderney-05",
+    "title": "Norderney 05",
+    "caption": "",
+    "alt": "Norderney 05 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 05 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-05.webp",
+    "cleanImage": "/images/artworks/clean/norderney-05.webp",
+    "master_file": "assets/source-masters/norderney-05.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8686,
+        "height": 4885
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-06",
+    "slug": "norderney-06",
+    "title": "Norderney 06",
+    "caption": "",
+    "alt": "Norderney 06 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 06 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-06.webp",
+    "cleanImage": "/images/artworks/clean/norderney-06.webp",
+    "master_file": "assets/source-masters/norderney-06.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7017,
+        "height": 5262
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x20",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x20",
+        "price_cents": 16500
+      }
+    ]
+  },
+  {
+    "id": "norderney-07",
+    "slug": "norderney-07",
+    "title": "Norderney 07",
+    "caption": "",
+    "alt": "Norderney 07 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 07 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-07.webp",
+    "cleanImage": "/images/artworks/clean/norderney-07.webp",
+    "master_file": "assets/source-masters/norderney-07.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 6242,
+        "height": 6242
+      },
+      "aspect_ratio": "1:1"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x20",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x20",
+        "price_cents": 16500
+      }
+    ]
+  },
+  {
+    "id": "norderney-08",
+    "slug": "norderney-08",
+    "title": "Norderney 08",
+    "caption": "",
+    "alt": "Norderney 08 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 08 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-08.webp",
+    "cleanImage": "/images/artworks/clean/norderney-08.webp",
+    "master_file": "assets/source-masters/norderney-08.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8448,
+        "height": 6336
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-09",
+    "slug": "norderney-09",
+    "title": "Norderney 09",
+    "caption": "",
+    "alt": "Norderney 09 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 09 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-09.webp",
+    "cleanImage": "/images/artworks/clean/norderney-09.webp",
+    "master_file": "assets/source-masters/norderney-09.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 9449,
+        "height": 5315
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-10",
+    "slug": "norderney-10",
+    "title": "Norderney 10",
+    "caption": "",
+    "alt": "Norderney 10 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 10 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-10.webp",
+    "cleanImage": "/images/artworks/clean/norderney-10.webp",
+    "master_file": "assets/source-masters/norderney-10.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8317,
+        "height": 4679
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "norderney-11",
+    "slug": "norderney-11",
+    "title": "Norderney 11",
+    "caption": "",
+    "alt": "Norderney 11 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 11 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-11.webp",
+    "cleanImage": "/images/artworks/clean/norderney-11.webp",
+    "master_file": "assets/source-masters/norderney-11.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3621,
+        "height": 2037
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-12",
+    "slug": "norderney-12",
+    "title": "Norderney 12",
+    "caption": "",
+    "alt": "Norderney 12 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 12 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-12.webp",
+    "cleanImage": "/images/artworks/clean/norderney-12.webp",
+    "master_file": "assets/source-masters/norderney-12.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3930,
+        "height": 2211
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-13",
+    "slug": "norderney-13",
+    "title": "Norderney 13",
+    "caption": "",
+    "alt": "Norderney 13 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 13 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-13.webp",
+    "cleanImage": "/images/artworks/clean/norderney-13.webp",
+    "master_file": "assets/source-masters/norderney-13.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4015,
+        "height": 3011
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-14",
+    "slug": "norderney-14",
+    "title": "Norderney 14",
+    "caption": "",
+    "alt": "Norderney 14 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 14 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-14.webp",
+    "cleanImage": "/images/artworks/clean/norderney-14.webp",
+    "master_file": "assets/source-masters/norderney-14.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 3024
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-15",
+    "slug": "norderney-15",
+    "title": "Norderney 15",
+    "caption": "",
+    "alt": "Norderney 15 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 15 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-15.webp",
+    "cleanImage": "/images/artworks/clean/norderney-15.webp",
+    "master_file": "assets/source-masters/norderney-15.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 3024
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-16",
+    "slug": "norderney-16",
+    "title": "Norderney 16",
+    "caption": "",
+    "alt": "Norderney 16 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 16 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-16.webp",
+    "cleanImage": "/images/artworks/clean/norderney-16.webp",
+    "master_file": "assets/source-masters/norderney-16.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 3024
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-17",
+    "slug": "norderney-17",
+    "title": "Norderney 17",
+    "caption": "",
+    "alt": "Norderney 17 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 17 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-17.webp",
+    "cleanImage": "/images/artworks/clean/norderney-17.webp",
+    "master_file": "assets/source-masters/norderney-17.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 5489,
+        "height": 5489
+      },
+      "aspect_ratio": "1:1"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "norderney-18",
+    "slug": "norderney-18",
+    "title": "Norderney 18",
+    "caption": "",
+    "alt": "Norderney 18 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 18 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-18.webp",
+    "cleanImage": "/images/artworks/clean/norderney-18.webp",
+    "master_file": "assets/source-masters/norderney-18.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7941,
+        "height": 2376
+      },
+      "aspect_ratio": "3.34:1"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-19",
+    "slug": "norderney-19",
+    "title": "Norderney 19",
+    "caption": "",
+    "alt": "Norderney 19 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 19 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-19.webp",
+    "cleanImage": "/images/artworks/clean/norderney-19.webp",
+    "master_file": "assets/source-masters/norderney-19.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4280,
+        "height": 5992
+      },
+      "aspect_ratio": "5:7"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "norderney-20",
+    "slug": "norderney-20",
+    "title": "Norderney 20",
+    "caption": "",
+    "alt": "Norderney 20 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 20 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-20.webp",
+    "cleanImage": "/images/artworks/clean/norderney-20.webp",
+    "master_file": "assets/source-masters/norderney-20.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4031,
+        "height": 3023
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-21",
+    "slug": "norderney-21",
+    "title": "Norderney 21",
+    "caption": "",
+    "alt": "Norderney 21 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 21 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-21.webp",
+    "cleanImage": "/images/artworks/clean/norderney-21.webp",
+    "master_file": "assets/source-masters/norderney-21.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7991,
+        "height": 5327
+      },
+      "aspect_ratio": "3:2"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-22",
+    "slug": "norderney-22",
+    "title": "Norderney 22",
+    "caption": "",
+    "alt": "Norderney 22 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 22 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-22.webp",
+    "cleanImage": "/images/artworks/clean/norderney-22.webp",
+    "master_file": "assets/source-masters/norderney-22.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 3024
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-23",
+    "slug": "norderney-23",
+    "title": "Norderney 23",
+    "caption": "",
+    "alt": "Norderney 23 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 23 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-23.webp",
+    "cleanImage": "/images/artworks/clean/norderney-23.webp",
+    "master_file": "assets/source-masters/norderney-23.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7994,
+        "height": 4497
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "norderney-24",
+    "slug": "norderney-24",
+    "title": "Norderney 24",
+    "caption": "",
+    "alt": "Norderney 24 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 24 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-24.webp",
+    "cleanImage": "/images/artworks/clean/norderney-24.webp",
+    "master_file": "assets/source-masters/norderney-24.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7993,
+        "height": 5995
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-25",
+    "slug": "norderney-25",
+    "title": "Norderney 25",
+    "caption": "",
+    "alt": "Norderney 25 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 25 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-25.webp",
+    "cleanImage": "/images/artworks/clean/norderney-25.webp",
+    "master_file": "assets/source-masters/norderney-25.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4018,
+        "height": 2260
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-26",
+    "slug": "norderney-26",
+    "title": "Norderney 26",
+    "caption": "",
+    "alt": "Norderney 26 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 26 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-26.webp",
+    "cleanImage": "/images/artworks/clean/norderney-26.webp",
+    "master_file": "assets/source-masters/norderney-26.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 5087,
+        "height": 5087
+      },
+      "aspect_ratio": "1:1"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-11x14",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "11x14",
+        "price_cents": 9500
+      }
+    ]
+  },
+  {
+    "id": "norderney-27",
+    "slug": "norderney-27",
+    "title": "Norderney 27",
+    "caption": "",
+    "alt": "Norderney 27 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 27 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-27.webp",
+    "cleanImage": "/images/artworks/clean/norderney-27.webp",
+    "master_file": "assets/source-masters/norderney-27.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 6232,
+        "height": 3505
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-11x14",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "11x14",
+        "price_cents": 9500
+      }
+    ]
+  },
+  {
+    "id": "norderney-28",
+    "slug": "norderney-28",
+    "title": "Norderney 28",
+    "caption": "",
+    "alt": "Norderney 28 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 28 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-28.webp",
+    "cleanImage": "/images/artworks/clean/norderney-28.webp",
+    "master_file": "assets/source-masters/norderney-28.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3462,
+        "height": 1947
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-29",
+    "slug": "norderney-29",
+    "title": "Norderney 29",
+    "caption": "",
+    "alt": "Norderney 29 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 29 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-29.webp",
+    "cleanImage": "/images/artworks/clean/norderney-29.webp",
+    "master_file": "assets/source-masters/norderney-29.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 2268
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-30",
+    "slug": "norderney-30",
+    "title": "Norderney 30",
+    "caption": "",
+    "alt": "Norderney 30 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 30 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-30.webp",
+    "cleanImage": "/images/artworks/clean/norderney-30.webp",
+    "master_file": "assets/source-masters/norderney-30.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 2770,
+        "height": 2770
+      },
+      "aspect_ratio": "1:1"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-31",
+    "slug": "norderney-31",
+    "title": "Norderney 31",
+    "caption": "",
+    "alt": "Norderney 31 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 31 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-31.webp",
+    "cleanImage": "/images/artworks/clean/norderney-31.webp",
+    "master_file": "assets/source-masters/norderney-31.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 3024
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-32",
+    "slug": "norderney-32",
+    "title": "Norderney 32",
+    "caption": "",
+    "alt": "Norderney 32 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 32 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-32.webp",
+    "cleanImage": "/images/artworks/clean/norderney-32.webp",
+    "master_file": "assets/source-masters/norderney-32.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8042,
+        "height": 6031
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-33",
+    "slug": "norderney-33",
+    "title": "Norderney 33",
+    "caption": "",
+    "alt": "Norderney 33 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 33 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-33.webp",
+    "cleanImage": "/images/artworks/clean/norderney-33.webp",
+    "master_file": "assets/source-masters/norderney-33.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 5235,
+        "height": 5235
+      },
+      "aspect_ratio": "1:1"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-11x14",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "11x14",
+        "price_cents": 9500
+      }
+    ]
+  },
+  {
+    "id": "norderney-34",
+    "slug": "norderney-34",
+    "title": "Norderney 34",
+    "caption": "",
+    "alt": "Norderney 34 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 34 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-34.webp",
+    "cleanImage": "/images/artworks/clean/norderney-34.webp",
+    "master_file": "assets/source-masters/norderney-34.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 2268
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-35",
+    "slug": "norderney-35",
+    "title": "Norderney 35",
+    "caption": "",
+    "alt": "Norderney 35 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 35 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-35.webp",
+    "cleanImage": "/images/artworks/clean/norderney-35.webp",
+    "master_file": "assets/source-masters/norderney-35.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4021,
+        "height": 2262
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-36",
+    "slug": "norderney-36",
+    "title": "Norderney 36",
+    "caption": "",
+    "alt": "Norderney 36 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 36 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-36.webp",
+    "cleanImage": "/images/artworks/clean/norderney-36.webp",
+    "master_file": "assets/source-masters/norderney-36.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 2268
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-37",
+    "slug": "norderney-37",
+    "title": "Norderney 37",
+    "caption": "",
+    "alt": "Norderney 37 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 37 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-37.webp",
+    "cleanImage": "/images/artworks/clean/norderney-37.webp",
+    "master_file": "assets/source-masters/norderney-37.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 3024
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-38",
+    "slug": "norderney-38",
+    "title": "Norderney 38",
+    "caption": "",
+    "alt": "Norderney 38 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 38 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-38.webp",
+    "cleanImage": "/images/artworks/clean/norderney-38.webp",
+    "master_file": "assets/source-masters/norderney-38.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4032,
+        "height": 2268
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-39",
+    "slug": "norderney-39",
+    "title": "Norderney 39",
+    "caption": "",
+    "alt": "Norderney 39 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 39 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-39.webp",
+    "cleanImage": "/images/artworks/clean/norderney-39.webp",
+    "master_file": "assets/source-masters/norderney-39.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 4018,
+        "height": 3013
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-40",
+    "slug": "norderney-40",
+    "title": "Norderney 40",
+    "caption": "",
+    "alt": "Norderney 40 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 40 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-40.webp",
+    "cleanImage": "/images/artworks/clean/norderney-40.webp",
+    "master_file": "assets/source-masters/norderney-40.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3958,
+        "height": 2968
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-41",
+    "slug": "norderney-41",
+    "title": "Norderney 41",
+    "caption": "",
+    "alt": "Norderney 41 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 41 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-41.webp",
+    "cleanImage": "/images/artworks/clean/norderney-41.webp",
+    "master_file": "assets/source-masters/norderney-41.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3940,
+        "height": 2955
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-42",
+    "slug": "norderney-42",
+    "title": "Norderney 42",
+    "caption": "",
+    "alt": "Norderney 42 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 42 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-42.webp",
+    "cleanImage": "/images/artworks/clean/norderney-42.webp",
+    "master_file": "assets/source-masters/norderney-42.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3929,
+        "height": 2947
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-43",
+    "slug": "norderney-43",
+    "title": "Norderney 43",
+    "caption": "",
+    "alt": "Norderney 43 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 43 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-43.webp",
+    "cleanImage": "/images/artworks/clean/norderney-43.webp",
+    "master_file": "assets/source-masters/norderney-43.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7477,
+        "height": 5608
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-44",
+    "slug": "norderney-44",
+    "title": "Norderney 44",
+    "caption": "",
+    "alt": "Norderney 44 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 44 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-44.webp",
+    "cleanImage": "/images/artworks/clean/norderney-44.webp",
+    "master_file": "assets/source-masters/norderney-44.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 6034,
+        "height": 8045
+      },
+      "aspect_ratio": "3:4"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-45",
+    "slug": "norderney-45",
+    "title": "Norderney 45",
+    "caption": "",
+    "alt": "Norderney 45 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 45 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-45.webp",
+    "cleanImage": "/images/artworks/clean/norderney-45.webp",
+    "master_file": "assets/source-masters/norderney-45.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7908,
+        "height": 5931
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-46",
+    "slug": "norderney-46",
+    "title": "Norderney 46",
+    "caption": "",
+    "alt": "Norderney 46 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 46 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-46.webp",
+    "cleanImage": "/images/artworks/clean/norderney-46.webp",
+    "master_file": "assets/source-masters/norderney-46.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8064,
+        "height": 6048
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-47",
+    "slug": "norderney-47",
+    "title": "Norderney 47",
+    "caption": "",
+    "alt": "Norderney 47 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 47 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-47.webp",
+    "cleanImage": "/images/artworks/clean/norderney-47.webp",
+    "master_file": "assets/source-masters/norderney-47.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3362,
+        "height": 1892
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-48",
+    "slug": "norderney-48",
+    "title": "Norderney 48",
+    "caption": "",
+    "alt": "Norderney 48 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 48 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-48.webp",
+    "cleanImage": "/images/artworks/clean/norderney-48.webp",
+    "master_file": "assets/source-masters/norderney-48.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3362,
+        "height": 1892
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-49",
+    "slug": "norderney-49",
+    "title": "Norderney 49",
+    "caption": "",
+    "alt": "Norderney 49 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 49 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-49.webp",
+    "cleanImage": "/images/artworks/clean/norderney-49.webp",
+    "master_file": "assets/source-masters/norderney-49.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3362,
+        "height": 1892
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-50",
+    "slug": "norderney-50",
+    "title": "Norderney 50",
+    "caption": "",
+    "alt": "Norderney 50 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 50 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-50.webp",
+    "cleanImage": "/images/artworks/clean/norderney-50.webp",
+    "master_file": "assets/source-masters/norderney-50.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3362,
+        "height": 1892
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-51",
+    "slug": "norderney-51",
+    "title": "Norderney 51",
+    "caption": "",
+    "alt": "Norderney 51 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 51 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-51.webp",
+    "cleanImage": "/images/artworks/clean/norderney-51.webp",
+    "master_file": "assets/source-masters/norderney-51.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3362,
+        "height": 1892
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-52",
+    "slug": "norderney-52",
+    "title": "Norderney 52",
+    "caption": "",
+    "alt": "Norderney 52 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 52 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-52.webp",
+    "cleanImage": "/images/artworks/clean/norderney-52.webp",
+    "master_file": "assets/source-masters/norderney-52.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3362,
+        "height": 1892
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-53",
+    "slug": "norderney-53",
+    "title": "Norderney 53",
+    "caption": "",
+    "alt": "Norderney 53 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 53 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-53.webp",
+    "cleanImage": "/images/artworks/clean/norderney-53.webp",
+    "master_file": "assets/source-masters/norderney-53.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3362,
+        "height": 1892
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": []
+  },
+  {
+    "id": "norderney-54",
+    "slug": "norderney-54",
+    "title": "Norderney 54",
+    "caption": "",
+    "alt": "Norderney 54 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 54 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-54.webp",
+    "cleanImage": "/images/artworks/clean/norderney-54.webp",
+    "master_file": "assets/source-masters/norderney-54.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8043,
+        "height": 4524
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "norderney-55",
+    "slug": "norderney-55",
+    "title": "Norderney 55",
+    "caption": "",
+    "alt": "Norderney 55 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 55 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-55.webp",
+    "cleanImage": "/images/artworks/clean/norderney-55.webp",
+    "master_file": "assets/source-masters/norderney-55.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8043,
+        "height": 4524
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "norderney-56",
+    "slug": "norderney-56",
+    "title": "Norderney 56",
+    "caption": "",
+    "alt": "Norderney 56 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 56 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-56.webp",
+    "cleanImage": "/images/artworks/clean/norderney-56.webp",
+    "master_file": "assets/source-masters/norderney-56.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7556,
+        "height": 5667
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-57",
+    "slug": "norderney-57",
+    "title": "Norderney 57",
+    "caption": "",
+    "alt": "Norderney 57 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 57 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-57.webp",
+    "cleanImage": "/images/artworks/clean/norderney-57.webp",
+    "master_file": "assets/source-masters/norderney-57.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 3787,
+        "height": 2840
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "norderney-58",
+    "slug": "norderney-58",
+    "title": "Norderney 58",
+    "caption": "",
+    "alt": "Norderney 58 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 58 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-58.webp",
+    "cleanImage": "/images/artworks/clean/norderney-58.webp",
+    "master_file": "assets/source-masters/norderney-58.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7556,
+        "height": 5667
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-59",
+    "slug": "norderney-59",
+    "title": "Norderney 59",
+    "caption": "",
+    "alt": "Norderney 59 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 59 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-59.webp",
+    "cleanImage": "/images/artworks/clean/norderney-59.webp",
+    "master_file": "assets/source-masters/norderney-59.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7556,
+        "height": 5667
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-60",
+    "slug": "norderney-60",
+    "title": "Norderney 60",
+    "caption": "",
+    "alt": "Norderney 60 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 60 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-60.webp",
+    "cleanImage": "/images/artworks/clean/norderney-60.webp",
+    "master_file": "assets/source-masters/norderney-60.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7556,
+        "height": 5667
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-61",
+    "slug": "norderney-61",
+    "title": "Norderney 61",
+    "caption": "",
+    "alt": "Norderney 61 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 61 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-61.webp",
+    "cleanImage": "/images/artworks/clean/norderney-61.webp",
+    "master_file": "assets/source-masters/norderney-61.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 7556,
+        "height": 5667
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x24",
+        "price_cents": 19500
+      }
+    ]
+  },
+  {
+    "id": "norderney-62",
+    "slug": "norderney-62",
+    "title": "Norderney 62",
+    "caption": "",
+    "alt": "Norderney 62 by Alan Woodyard. Archival fine-art edition.",
+    "description": "Norderney 62 by Alan Woodyard. Archival fine-art edition.",
+    "previewImage": "/images/artworks/norderney-62.webp",
+    "cleanImage": "/images/artworks/clean/norderney-62.webp",
+    "master_file": "assets/source-masters/norderney-62.tif",
+    "display": {
+      "watermark": "none"
+    },
+    "capture": {
+      "date": "2026-11-10",
+      "location": "Germany Coast",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 8007,
+        "height": 4504
+      },
+      "aspect_ratio": "16:9"
+    },
+    "collections": [
+      "germany",
+      "seascape"
+    ],
+    "tags": [
+      "fine art",
+      "photography",
+      "germany",
+      "beach",
+      "seascape",
+      "baltic"
+    ],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-12x18",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "12x18",
+        "price_cents": 12500
+      }
+    ]
+  },
+  {
+    "id": "out-of-the-sun",
+    "slug": "out-of-the-sun",
+    "title": "Out Of The Sun",
+    "caption": "Out Of The Sun — photograph by Alan Woodyard",
+    "alt": "Out Of The Sun — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/out-of-the-sun.webp",
+    "cleanImage": "/images/artworks/clean/out-of-the-sun.webp",
+    "master_file": "assets/source-masters/Out-of-the-Sun.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 15000,
+        "height": 10001
+      },
+      "aspect_ratio": "1.50:1"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-30x40",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "30x40",
+        "price_cents": 48000
+      }
+    ]
+  },
+  {
+    "id": "portal-to-austin",
+    "slug": "portal-to-austin",
+    "title": "Portal to Austin",
+    "caption": "",
+    "alt": "Portal to Austin Photograph by Alan Woodyard",
+    "description": "Portal to Austin Photograph by Alan Woodyard",
+    "previewImage": "/images/artworks/portal-to-austin.webp",
+    "cleanImage": "/images/artworks/clean/portal-to-austin.webp",
+    "master_file": "assets/source-masters/Portal-to-Austin.tiff",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
+      },
+      "native_dimensions": {
+        "width": 4032,
+        "height": 3024
+      },
+      "aspect_ratio": "4:3"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-8x10",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "8x10",
+        "price_cents": 7500
+      }
+    ]
+  },
+  {
+    "id": "rayburn-sunset",
+    "slug": "rayburn-sunset",
+    "title": "Rayburn Sunset",
+    "caption": "Rayburn Sunset — photograph by Alan Woodyard",
+    "alt": "Rayburn Sunset — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/rayburn-sunset.webp",
+    "cleanImage": "/images/artworks/clean/rayburn-sunset.webp",
+    "master_file": "assets/source-masters/Rayburn-Sunset.jpg",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "date": "EXIF",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 19008,
+        "height": 12672
+      },
+      "aspect_ratio": "3:2"
+    },
+    "collections": [],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-30x40",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "30x40",
+        "price_cents": 48000
+      }
+    ]
+  },
+  {
+    "id": "rhythm-and-flow",
+    "slug": "rhythm-and-flow",
+    "title": "Rhythm and Flow",
+    "caption": "",
+    "alt": "Rhythm and Flow Photograph by Alan Woodyard",
+    "description": "Rhythm and Flow Photograph by Alan Woodyard",
+    "previewImage": "/images/artworks/rhythm-and-flow.webp",
+    "cleanImage": "/images/artworks/clean/rhythm-and-flow.webp",
+    "master_file": "assets/source-masters/Rhythm-and-Flow.tif",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "dimensions": "9504 x 6336",
+      "aspect_ratio": "1.50:1",
+      "orientation": "landscape",
+      "date": "",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 9504,
+        "height": 6336
+      }
+    },
+    "collections": [
+      "nashville",
+      "architectural",
+      "geometry"
+    ],
+    "tags": [],
+    "print_variants": [
+      {
+        "sku": "prodigi:rag-16x20",
+        "substrate": "Hahnemühle Photo Rag",
+        "size": "16x20",
+        "price_cents": 16500
+      }
+    ]
+  },
+  {
+    "id": "twilight-at-kemah-boardwalk",
+    "slug": "twilight-at-kemah-boardwalk",
+    "title": "Twilight at Kemah Boardwalk",
+    "caption": "",
+    "alt": "Twilight at Kemah Boardwalk Photograph by Alan Woodyard",
+    "description": "Twilight at Kemah Boardwalk Photograph by Alan Woodyard",
+    "previewImage": "/images/artworks/twilight-at-kemah-boardwalk.webp",
+    "cleanImage": "/images/artworks/clean/twilight-at-kemah-boardwalk.webp",
+    "master_file": "assets/source-masters/Twilight-at-Kemah-Boardwalk.tif",
+    "display": {
+      "watermark": "default"
+    },
+    "capture": {
+      "dimensions": "5748 x 7664",
+      "aspect_ratio": "0.75:1",
+      "orientation": "portrait",
+      "date": "",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": {},
+      "native_dimensions": {
+        "width": 5748,
+        "height": 7664
+      }
     },
     "collections": [
       "gulf-coast",
-      "coastal-geometry"
-    ],
-    "limitedEdition": {
-      "isLimited": false,
-      "certificateOfAuthenticity": false
-    },
-    "masterAsset": {
-      "sourcePath": "/assets/source-images/gulf-coast-pushboat-twilight.png",
-      "tiffMasterPath": "/assets/masters/gulf-coast-pushboat-twilight-master-300dpi-bleed.tiff",
-      "maxDpiPaperWidthInches": 21.33,
-      "maxDpiPaperHeightInches": 12,
-      "maxDpiMetalWidthInches": 35.56,
-      "maxDpiMetalHeightInches": 20
-    },
-    "previewImage": "/images/artworks/gulf-coast-pushboat-twilight.webp",
-    "framedMockup": "/images/mockups/gulf-coast-pushboat-twilight-framed.webp",
-    "variants": [
-      {
-        "sku": "AWP-GULF-COA-HAG-1624",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée",
-        "size": "12x24",
-        "widthInches": 24,
-        "heightInches": 12,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-16x24",
-        "baseCostUsd": 34,
-        "retailPriceUsd": 125,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-GULF-COA-HAG-2436",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée (Large Format)",
-        "size": "16x32",
-        "widthInches": 32,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-24x36",
-        "baseCostUsd": 58,
-        "retailPriceUsd": 210,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-GULF-COA-MET-1624",
-        "substrate": "aluminum-panel",
-        "substrateName": "ChromaLuxe Direct Aluminum Panel (Float Mount)",
-        "size": "12x24",
-        "widthInches": 24,
-        "heightInches": 12,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-MET-16x24",
-        "baseCostUsd": 48,
-        "retailPriceUsd": 185,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-GULF-COA-ACR-2436",
-        "substrate": "acrylic-float",
-        "substrateName": "Optical HD Acrylic Panel (Polished Beveled Edges)",
-        "size": "16x32",
-        "widthInches": 32,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-ACR-24x36",
-        "baseCostUsd": 92,
-        "retailPriceUsd": 340,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-GULF-COA-FRM-1624",
-        "substrate": "framed-print",
-        "substrateName": "Matted Satin Black Hardwood Frame & Archival Mat",
-        "size": "12x24",
-        "widthInches": 24,
-        "heightInches": 12,
-        "lab": "printify",
-        "supplierSku": "printify:FRAMED-POSTER-1624",
-        "baseCostUsd": 42,
-        "retailPriceUsd": 145,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-GULF-COA-CNV-1624",
-        "substrate": "stretched-canvas",
-        "substrateName": "Museum Heavyweight Stretched Canvas Wrap (1.5\")",
-        "size": "12x24",
-        "widthInches": 24,
-        "heightInches": 12,
-        "lab": "printful",
-        "supplierSku": "printful:CANVAS-WRAP-1624",
-        "baseCostUsd": 38,
-        "retailPriceUsd": 135,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-GULF-COA-CRD-A6",
-        "substrate": "linen-art-cards",
-        "substrateName": "Collector Box of 8 Archival Linen Art Cards (A6)",
-        "size": "A6 Pack (4.1\" x 5.8\")",
-        "widthInches": 5.8,
-        "heightInches": 4.1,
-        "lab": "gelato",
-        "supplierSku": "gelato:CARDS-A6-BOX8",
-        "baseCostUsd": 6.5,
-        "retailPriceUsd": 28,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-GULF-COA-DSK-3515",
-        "substrate": "desk-mat",
-        "substrateName": "Studio Neoprene Desk Mat (35.4\" x 15.7\" Stitched Edges)",
-        "size": "35.4\" x 15.7\"",
-        "widthInches": 35.4,
-        "heightInches": 15.7,
-        "lab": "printify",
-        "supplierSku": "printify:DESK-MAT-900400",
-        "baseCostUsd": 12,
-        "retailPriceUsd": 42,
-        "inStock": true
-      }
-    ]
-  },
-  {
-    "id": "01a19f88-519f-703d-9c1d-582748cbe010",
-    "title": "Offshore Cutter Under Full Spinnaker",
-    "slug": "maritime-carbon-cutter-regatta",
-    "description": "High-speed offshore ocean racing: an IRC 52-foot carbon cutter charging downwind in 24 knots of breeze with bow spray exploding over the pulpit. Saturated deep ocean cobalt and spinnaker nylon glow with pristine color purity.",
-    "capture": {
-      "date": "2026-02-17",
-      "location": {
-        "name": "Galveston Offshore Racing Circuit",
-        "region": "Gulf of Mexico, USA",
-        "coordinates": {
-          "lat": 29.281,
-          "lon": -94.755
-        }
-      },
-      "camera": "Sony A7R V Mirrorless",
-      "lens": "Sony FE 24-70mm f/2.8 GM II",
-      "focalLength": "35mm",
-      "aperture": "f/6.3",
-      "shutterSpeed": "1/2000s",
-      "iso": 250
-    },
-    "colorScience": {
-      "colorSpace": "ProPhoto RGB",
-      "dominantHex": [
-        "#0888c8",
-        "#082f49",
-        "#f8fafc"
-      ],
-      "whitePoint": "D65"
-    },
-    "dimensions": {
-      "widthPx": 4800,
-      "heightPx": 6000,
-      "aspectRatio": "4:5",
-      "orientation": "portrait"
-    },
-    "collections": [
       "maritime",
-      "limited-edition"
+      "twilight"
     ],
-    "limitedEdition": {
-      "isLimited": true,
-      "editionSize": 75,
-      "certificateOfAuthenticity": true
-    },
-    "masterAsset": {
-      "sourcePath": "/assets/source-images/maritime-carbon-cutter-regatta.png",
-      "tiffMasterPath": "/assets/masters/maritime-carbon-cutter-regatta-master-300dpi-bleed.tiff",
-      "maxDpiPaperWidthInches": 16,
-      "maxDpiPaperHeightInches": 20,
-      "maxDpiMetalWidthInches": 26.67,
-      "maxDpiMetalHeightInches": 33.33
-    },
-    "previewImage": "/images/artworks/maritime-carbon-cutter-regatta.webp",
-    "framedMockup": "/images/mockups/maritime-carbon-cutter-regatta-framed.webp",
-    "variants": [
+    "tags": [],
+    "print_variants": [
       {
-        "sku": "AWP-MARITIME-HAG-1624",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée",
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
         "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-16x24",
-        "baseCostUsd": 34,
-        "retailPriceUsd": 125,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MARITIME-HAG-2436",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée (Large Format)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-24x36",
-        "baseCostUsd": 58,
-        "retailPriceUsd": 210,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MARITIME-MET-1624",
-        "substrate": "aluminum-panel",
-        "substrateName": "ChromaLuxe Direct Aluminum Panel (Float Mount)",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-MET-16x24",
-        "baseCostUsd": 48,
-        "retailPriceUsd": 185,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MARITIME-ACR-2436",
-        "substrate": "acrylic-float",
-        "substrateName": "Optical HD Acrylic Panel (Polished Beveled Edges)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-ACR-24x36",
-        "baseCostUsd": 92,
-        "retailPriceUsd": 340,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MARITIME-FRM-1624",
-        "substrate": "framed-print",
-        "substrateName": "Matted Satin Black Hardwood Frame & Archival Mat",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printify",
-        "supplierSku": "printify:FRAMED-POSTER-1624",
-        "baseCostUsd": 42,
-        "retailPriceUsd": 145,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MARITIME-CNV-1624",
-        "substrate": "stretched-canvas",
-        "substrateName": "Museum Heavyweight Stretched Canvas Wrap (1.5\")",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printful",
-        "supplierSku": "printful:CANVAS-WRAP-1624",
-        "baseCostUsd": 38,
-        "retailPriceUsd": 135,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MARITIME-CRD-A6",
-        "substrate": "linen-art-cards",
-        "substrateName": "Collector Box of 8 Archival Linen Art Cards (A6)",
-        "size": "A6 Pack (4.1\" x 5.8\")",
-        "widthInches": 5.8,
-        "heightInches": 4.1,
-        "lab": "gelato",
-        "supplierSku": "gelato:CARDS-A6-BOX8",
-        "baseCostUsd": 6.5,
-        "retailPriceUsd": 28,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MARITIME-DSK-3515",
-        "substrate": "desk-mat",
-        "substrateName": "Studio Neoprene Desk Mat (35.4\" x 15.7\" Stitched Edges)",
-        "size": "35.4\" x 15.7\"",
-        "widthInches": 35.4,
-        "heightInches": 15.7,
-        "lab": "printify",
-        "supplierSku": "printify:DESK-MAT-900400",
-        "baseCostUsd": 12,
-        "retailPriceUsd": 42,
-        "inStock": true
+        "price_cents": 19500
       }
     ]
   },
   {
-    "id": "01a19f88-51a0-7301-9632-ef5af042f244",
-    "title": "Solitary Channel Marker No. 14",
-    "slug": "minimalist-fog-isolated-beacon",
-    "description": "A solitary green piling beacon suspended in dense coastal pea-soup fog over West Galveston Bay. Complete elimination of horizon divides transforms the bay into an ethereal, meditative spatial void.",
+    "id": "vertigo",
+    "slug": "vertigo",
+    "title": "Vertigo",
+    "caption": "Vertigo — photograph by Alan Woodyard",
+    "alt": "Vertigo — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/vertigo.webp",
+    "cleanImage": "/images/artworks/clean/vertigo.webp",
+    "master_file": "assets/source-masters/Vertigo.tiff",
+    "display": {
+      "watermark": "default"
+    },
     "capture": {
-      "date": "2025-12-04",
-      "location": {
-        "name": "West Galveston Bay",
-        "region": "Texas, USA",
-        "coordinates": {
-          "lat": 29.214,
-          "lon": -94.956
-        }
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
       },
-      "camera": "Fujifilm GFX 100 II Medium Format",
-      "lens": "Fujinon GF 110mm f/2 R LM WR",
-      "focalLength": "110mm",
-      "aperture": "f/5.6",
-      "shutterSpeed": "1/125s",
-      "iso": 100
+      "native_dimensions": {
+        "width": 2801,
+        "height": 2801
+      },
+      "aspect_ratio": "1:1"
     },
-    "colorScience": {
-      "colorSpace": "Adobe RGB 1998",
-      "dominantHex": [
-        "#283848",
-        "#475569",
-        "#cbd5e1"
-      ],
-      "whitePoint": "D50"
-    },
-    "dimensions": {
-      "widthPx": 4800,
-      "heightPx": 4800,
-      "aspectRatio": "1:1",
-      "orientation": "square"
-    },
-    "collections": [
-      "minimalist",
-      "gulf-coast",
-      "coastal-geometry"
-    ],
-    "limitedEdition": {
-      "isLimited": false,
-      "certificateOfAuthenticity": false
-    },
-    "masterAsset": {
-      "sourcePath": "/assets/source-images/minimalist-fog-isolated-beacon.png",
-      "tiffMasterPath": "/assets/masters/minimalist-fog-isolated-beacon-master-300dpi-bleed.tiff",
-      "maxDpiPaperWidthInches": 16,
-      "maxDpiPaperHeightInches": 16,
-      "maxDpiMetalWidthInches": 26.67,
-      "maxDpiMetalHeightInches": 26.67
-    },
-    "previewImage": "/images/artworks/minimalist-fog-isolated-beacon.webp",
-    "framedMockup": "/images/mockups/minimalist-fog-isolated-beacon-framed.webp",
-    "variants": [
-      {
-        "sku": "AWP-MINIMALI-HAG-1624",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée",
-        "size": "16x16",
-        "widthInches": 16,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-16x24",
-        "baseCostUsd": 34,
-        "retailPriceUsd": 125,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MINIMALI-HAG-2436",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée (Large Format)",
-        "size": "24x24",
-        "widthInches": 24,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-24x36",
-        "baseCostUsd": 58,
-        "retailPriceUsd": 210,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MINIMALI-MET-1624",
-        "substrate": "aluminum-panel",
-        "substrateName": "ChromaLuxe Direct Aluminum Panel (Float Mount)",
-        "size": "16x16",
-        "widthInches": 16,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-MET-16x24",
-        "baseCostUsd": 48,
-        "retailPriceUsd": 185,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MINIMALI-ACR-2436",
-        "substrate": "acrylic-float",
-        "substrateName": "Optical HD Acrylic Panel (Polished Beveled Edges)",
-        "size": "24x24",
-        "widthInches": 24,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-ACR-24x36",
-        "baseCostUsd": 92,
-        "retailPriceUsd": 340,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MINIMALI-FRM-1624",
-        "substrate": "framed-print",
-        "substrateName": "Matted Satin Black Hardwood Frame & Archival Mat",
-        "size": "16x16",
-        "widthInches": 16,
-        "heightInches": 16,
-        "lab": "printify",
-        "supplierSku": "printify:FRAMED-POSTER-1624",
-        "baseCostUsd": 42,
-        "retailPriceUsd": 145,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MINIMALI-CNV-1624",
-        "substrate": "stretched-canvas",
-        "substrateName": "Museum Heavyweight Stretched Canvas Wrap (1.5\")",
-        "size": "16x16",
-        "widthInches": 16,
-        "heightInches": 16,
-        "lab": "printful",
-        "supplierSku": "printful:CANVAS-WRAP-1624",
-        "baseCostUsd": 38,
-        "retailPriceUsd": 135,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MINIMALI-CRD-A6",
-        "substrate": "linen-art-cards",
-        "substrateName": "Collector Box of 8 Archival Linen Art Cards (A6)",
-        "size": "A6 Pack (4.1\" x 5.8\")",
-        "widthInches": 5.8,
-        "heightInches": 4.1,
-        "lab": "gelato",
-        "supplierSku": "gelato:CARDS-A6-BOX8",
-        "baseCostUsd": 6.5,
-        "retailPriceUsd": 28,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-MINIMALI-DSK-3515",
-        "substrate": "desk-mat",
-        "substrateName": "Studio Neoprene Desk Mat (35.4\" x 15.7\" Stitched Edges)",
-        "size": "35.4\" x 15.7\"",
-        "widthInches": 35.4,
-        "heightInches": 15.7,
-        "lab": "printify",
-        "supplierSku": "printify:DESK-MAT-900400",
-        "baseCostUsd": 12,
-        "retailPriceUsd": 42,
-        "inStock": true
-      }
-    ]
+    "collections": [],
+    "tags": [],
+    "print_variants": []
   },
   {
-    "id": "01a19f88-519f-703d-9c1d-612d5fd144ab",
-    "title": "Foredeck Shroud & Bronze Turnbuckle",
-    "slug": "nautical-turnbuckle-rigging-bw",
-    "description": "High-contrast macro study of a 5/8-inch bronze and 316-marine-grade stainless turnbuckle holding standing rigging tension on an ocean cruising sloop. Silver gelatin tonal curve applied for deep obsidian shadows and micro-faceted chrome highlights.",
+    "id": "white-wings",
+    "slug": "white-wings",
+    "title": "White Wings",
+    "caption": "White Wings — photograph by Alan Woodyard",
+    "alt": "White Wings — photograph by Alan Woodyard",
+    "description": "",
+    "previewImage": "/images/artworks/white-wings.webp",
+    "cleanImage": "/images/artworks/clean/white-wings.webp",
+    "master_file": "assets/source-masters/White-Wings.tiff",
+    "display": {
+      "watermark": "default"
+    },
     "capture": {
-      "date": "2026-01-19",
-      "location": {
-        "name": "Annapolis Yacht Basin",
-        "region": "Maryland, USA",
-        "coordinates": {
-          "lat": 38.9754,
-          "lon": -76.4851
-        }
+      "date": "2026-11-03",
+      "location": "",
+      "camera": "Studio",
+      "lens": "",
+      "settings": {
+        "aperture": "",
+        "shutter_speed": "",
+        "iso": ""
       },
-      "camera": "Leica M11 Monochrom",
-      "lens": "Leica APO-Summicron-M 50mm f/2 ASPH",
-      "focalLength": "50mm",
-      "aperture": "f/4.0",
-      "shutterSpeed": "1/500s",
-      "iso": 125
+      "native_dimensions": {
+        "width": 8448,
+        "height": 6336
+      },
+      "aspect_ratio": "4:3"
     },
-    "colorScience": {
-      "colorSpace": "sRGB",
-      "dominantHex": [
-        "#181818",
-        "#737373",
-        "#ffffff"
-      ],
-      "whitePoint": "D65"
-    },
-    "dimensions": {
-      "widthPx": 4000,
-      "heightPx": 6000,
-      "aspectRatio": "2:3",
-      "orientation": "portrait"
-    },
-    "collections": [
-      "black-and-white",
-      "maritime",
-      "minimalist"
-    ],
-    "limitedEdition": {
-      "isLimited": false,
-      "certificateOfAuthenticity": false
-    },
-    "masterAsset": {
-      "sourcePath": "/assets/source-images/nautical-turnbuckle-rigging-bw.png",
-      "tiffMasterPath": "/assets/masters/nautical-turnbuckle-rigging-bw-master-300dpi-bleed.tiff",
-      "maxDpiPaperWidthInches": 13.33,
-      "maxDpiPaperHeightInches": 20,
-      "maxDpiMetalWidthInches": 22.22,
-      "maxDpiMetalHeightInches": 33.33
-    },
-    "previewImage": "/images/artworks/nautical-turnbuckle-rigging-bw.webp",
-    "framedMockup": "/images/mockups/nautical-turnbuckle-rigging-bw-framed.webp",
-    "variants": [
+    "collections": [],
+    "tags": [],
+    "print_variants": [
       {
-        "sku": "AWP-NAUTICAL-HAG-1624",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée",
+        "sku": "prodigi:rag-16x24",
+        "substrate": "Hahnemühle Photo Rag",
         "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-16x24",
-        "baseCostUsd": 34,
-        "retailPriceUsd": 125,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-NAUTICAL-HAG-2436",
-        "substrate": "hahnemuhle-rag",
-        "substrateName": "Hahnemühle Photo Rag 308gsm Fine-Art Giclée (Large Format)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-FAP-24x36",
-        "baseCostUsd": 58,
-        "retailPriceUsd": 210,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-NAUTICAL-MET-1624",
-        "substrate": "aluminum-panel",
-        "substrateName": "ChromaLuxe Direct Aluminum Panel (Float Mount)",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-MET-16x24",
-        "baseCostUsd": 48,
-        "retailPriceUsd": 185,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-NAUTICAL-ACR-2436",
-        "substrate": "acrylic-float",
-        "substrateName": "Optical HD Acrylic Panel (Polished Beveled Edges)",
-        "size": "24x36",
-        "widthInches": 36,
-        "heightInches": 24,
-        "lab": "prodigi",
-        "supplierSku": "prodigi:GLOBAL-ACR-24x36",
-        "baseCostUsd": 92,
-        "retailPriceUsd": 340,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-NAUTICAL-FRM-1624",
-        "substrate": "framed-print",
-        "substrateName": "Matted Satin Black Hardwood Frame & Archival Mat",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printify",
-        "supplierSku": "printify:FRAMED-POSTER-1624",
-        "baseCostUsd": 42,
-        "retailPriceUsd": 145,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-NAUTICAL-CNV-1624",
-        "substrate": "stretched-canvas",
-        "substrateName": "Museum Heavyweight Stretched Canvas Wrap (1.5\")",
-        "size": "16x24",
-        "widthInches": 24,
-        "heightInches": 16,
-        "lab": "printful",
-        "supplierSku": "printful:CANVAS-WRAP-1624",
-        "baseCostUsd": 38,
-        "retailPriceUsd": 135,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-NAUTICAL-CRD-A6",
-        "substrate": "linen-art-cards",
-        "substrateName": "Collector Box of 8 Archival Linen Art Cards (A6)",
-        "size": "A6 Pack (4.1\" x 5.8\")",
-        "widthInches": 5.8,
-        "heightInches": 4.1,
-        "lab": "gelato",
-        "supplierSku": "gelato:CARDS-A6-BOX8",
-        "baseCostUsd": 6.5,
-        "retailPriceUsd": 28,
-        "inStock": true
-      },
-      {
-        "sku": "AWP-NAUTICAL-DSK-3515",
-        "substrate": "desk-mat",
-        "substrateName": "Studio Neoprene Desk Mat (35.4\" x 15.7\" Stitched Edges)",
-        "size": "35.4\" x 15.7\"",
-        "widthInches": 35.4,
-        "heightInches": 15.7,
-        "lab": "printify",
-        "supplierSku": "printify:DESK-MAT-900400",
-        "baseCostUsd": 12,
-        "retailPriceUsd": 42,
-        "inStock": true
+        "price_cents": 19500
       }
     ]
   }

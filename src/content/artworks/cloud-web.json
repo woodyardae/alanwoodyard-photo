@@ -1,7 +1,7 @@
 {
   "id": "cloud-web",
   "title": "Cloud Web",
-  "caption": "",
+  "caption": "Cloud Web — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -24,13 +24,6 @@
     "aspect_ratio": "1.50:1"
   },
   "merch_approved": [],
-  "print_variants": [
-    {
-      "sku": "prodigi:rag-11x8",
-      "substrate": "Hahnemühle Photo Rag",
-      "size": "11x8",
-      "price_cents": 18500
-    }
-  ],
+  "print_variants": [],
   "solo_display": true
 }

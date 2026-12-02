@@ -990,7 +990,7 @@ export function resolveApprovedStorefront(
     const matrixSku = resolveMatrixSku(sku, input.matrix);
     const entry = matrixSku ? input.matrix[matrixSku] : undefined;
     const provider = entry ? labFromVendor(entry.vendor) : null;
-    if (!entry || !matrixSku || !provider || !enabledLabs.has(provider)) continue;
+    if (!entry || !matrixSku || !provider || provider === 'gooten' || !enabledLabs.has(provider)) continue;
     const size = entry.size || sizeForRubric(indexed.item);
     const row: StorefrontGoodsItem = {
       productId,

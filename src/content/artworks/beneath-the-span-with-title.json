@@ -12,7 +12,21 @@
   "capture": {
     "dimensions": "6000 x 2118",
     "aspect_ratio": "2.83:1",
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "date": "",
+    "location": "",
+    "camera": "",
+    "lens": "",
+    "settings": {},
+    "native_dimensions": {
+      "width": 6000,
+      "height": 2118
+    }
   },
-  "merch_approved": []
+  "merch_approved": [],
+  "caption": "",
+  "display": {
+    "watermark": "default"
+  },
+  "print_variants": []
 }

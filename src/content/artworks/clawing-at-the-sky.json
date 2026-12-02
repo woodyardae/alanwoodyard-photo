@@ -1,7 +1,7 @@
 {
   "id": "clawing-at-the-sky",
   "title": "Clawing at the Sky",
-  "caption": "",
+  "caption": "Clawing at the Sky — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -28,13 +28,6 @@
     "aspect_ratio": "0.67:1"
   },
   "merch_approved": [],
-  "print_variants": [
-    {
-      "sku": "prodigi:rag-7x10",
-      "substrate": "hahnemuhle-photo-rag",
-      "size": "7x10",
-      "price_cents": 18500
-    }
-  ],
+  "print_variants": [],
   "solo_display": true
 }

@@ -1,7 +1,7 @@
 {
   "id": "lakeshore-blues",
   "title": "Lakeshore Blues",
-  "caption": "",
+  "caption": "Lakeshore Blues — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -26,10 +26,10 @@
   "merch_approved": [],
   "print_variants": [
     {
-      "sku": "prodigi:rag-42x63",
-      "substrate": "HahnemÃ¼hle Photo Rag",
-      "size": "42x63",
-      "price_cents": 18500
+      "sku": "prodigi:rag-30x40",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "30x40",
+      "price_cents": 48000
     }
   ],
   "solo_display": true

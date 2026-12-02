@@ -12,7 +12,16 @@
   "capture": {
     "dimensions": "9504 x 6336",
     "aspect_ratio": "1.50:1",
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "date": "",
+    "location": "",
+    "camera": "",
+    "lens": "",
+    "settings": {},
+    "native_dimensions": {
+      "width": 9504,
+      "height": 6336
+    }
   },
   "merch_approved": [
     "prodigi-acrylic-block-4x4",
@@ -187,5 +196,17 @@
       "excluded_products": [],
       "approved_at": "2026-11-23T21:56:20.947Z"
     }
-  }
+  },
+  "caption": "",
+  "display": {
+    "watermark": "default"
+  },
+  "print_variants": [
+    {
+      "sku": "prodigi:rag-16x20",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "16x20",
+      "price_cents": 16500
+    }
+  ]
 }

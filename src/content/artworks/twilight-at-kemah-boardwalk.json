@@ -12,7 +12,28 @@
   "capture": {
     "dimensions": "5748 x 7664",
     "aspect_ratio": "0.75:1",
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "date": "",
+    "location": "",
+    "camera": "",
+    "lens": "",
+    "settings": {},
+    "native_dimensions": {
+      "width": 5748,
+      "height": 7664
+    }
   },
-  "merch_approved": []
+  "merch_approved": [],
+  "caption": "",
+  "display": {
+    "watermark": "default"
+  },
+  "print_variants": [
+    {
+      "sku": "prodigi:rag-16x24",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "16x24",
+      "price_cents": 19500
+    }
+  ]
 }

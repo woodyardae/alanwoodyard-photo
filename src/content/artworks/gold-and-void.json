@@ -28,13 +28,6 @@
     "aspect_ratio": "1.50:1"
   },
   "merch_approved": [],
-  "print_variants": [
-    {
-      "sku": "prodigi:rag-7x5",
-      "substrate": "hahnemuhle-photo-rag",
-      "size": "7x5",
-      "price_cents": 18500
-    }
-  ],
+  "print_variants": [],
   "solo_display": true
 }

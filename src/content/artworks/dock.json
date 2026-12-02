@@ -1,7 +1,7 @@
 {
   "id": "dock",
   "title": "Dock",
-  "caption": "",
+  "caption": "Dock — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -26,10 +26,10 @@
   "merch_approved": [],
   "print_variants": [
     {
-      "sku": "prodigi:rag-50x28",
+      "sku": "prodigi:rag-24x36",
       "substrate": "Hahnemühle Photo Rag",
-      "size": "50x28",
-      "price_cents": 18500
+      "size": "24x36",
+      "price_cents": 34000
     }
   ],
   "solo_display": true

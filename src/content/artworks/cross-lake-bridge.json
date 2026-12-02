@@ -1,7 +1,7 @@
 {
   "id": "cross-lake-bridge",
   "title": "Cross Lake Bridge",
-  "caption": "",
+  "caption": "Cross Lake Bridge — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -24,13 +24,6 @@
     "aspect_ratio": "2.54:1"
   },
   "merch_approved": [],
-  "print_variants": [
-    {
-      "sku": "prodigi:rag-7x3",
-      "substrate": "Hahnemühle Photo Rag",
-      "size": "7x3",
-      "price_cents": 18500
-    }
-  ],
+  "print_variants": [],
   "solo_display": true
 }

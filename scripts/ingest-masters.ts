@@ -1,7 +1,9 @@
 ﻿import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { writeFileIfChanged } from './atomic-write';
 
 const SOURCE_DIR = path.resolve('assets/source-masters');
 const WATERMARK_DIR = path.resolve('assets/watermarks');
@@ -63,6 +65,9 @@ function getCanonicalSlug(filename: string): string {
 }
 
 async function run() {
+  if (!fs.existsSync(SOURCE_DIR)) {
+    throw new Error(`Source master directory is missing: ${SOURCE_DIR}`);
+  }
   const allFiles = fs.readdirSync(SOURCE_DIR).filter((f) => /\.(jpe?g|tiff?|dng)$/i.test(f));
   const masterMap = new Map<string, string>();
 
@@ -76,7 +81,8 @@ async function run() {
 
   console.log(`Re-rendering derivatives for ${masterMap.size} works with equalized margins...\n`);
 
-  for (const [slug, file] of masterMap.entries()) {
+  const entries = [...masterMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  for (const [slug, file] of entries) {
     const filePath = path.join(SOURCE_DIR, file);
     const displayOutPath = path.join(DISPLAY_DIR, `${slug}.webp`);
 
@@ -90,21 +96,45 @@ async function run() {
 
       // Preserve existing manifest data (titles, solo_display, etc.)
       const manifestPath = path.join(MANIFEST_DIR, `${slug}.json`);
-      let manifestData: any = {};
+      let manifestData: Record<string, any> = {};
       if (fs.existsSync(manifestPath)) {
         try {
-          manifestData = JSON.parse(fs.readFileSync(manifestPath, 'utf-8').replace(/^\uFEFF/, ''));
-        } catch {}
+          const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf-8').replace(/^\uFEFF/, ''));
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('manifest must be a JSON object');
+          }
+          manifestData = parsed;
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          throw new Error(`Malformed artwork JSON ${manifestPath}: ${message}`);
+        }
+      }
+
+      const masterRel = path.relative(process.cwd(), filePath).replace(/\\/g, '/');
+      const displayReady = fs.existsSync(displayOutPath) && fs.statSync(displayOutPath).size > 0;
+      const recordedWidth = manifestData.capture?.native_dimensions?.width;
+      const recordedHeight = manifestData.capture?.native_dimensions?.height;
+      if (
+        displayReady &&
+        manifestData.sha256 === hash &&
+        manifestData.master_file === masterRel &&
+        recordedWidth === width &&
+        recordedHeight === height &&
+        manifestData.capture?.aspect_ratio === ratio
+      ) {
+        console.log(`[UNCHANGED] ${slug}.webp`);
+        continue;
       }
 
       manifestData.sha256 = hash;
-      manifestData.master_file = path.relative(process.cwd(), filePath).replace(/\\/g, '/');
-      if (manifestData.capture) {
-        manifestData.capture.native_dimensions = { width, height };
-        manifestData.capture.aspect_ratio = ratio;
+      manifestData.master_file = masterRel;
+      if (!manifestData.capture || typeof manifestData.capture !== 'object' || Array.isArray(manifestData.capture)) {
+        manifestData.capture = {};
       }
+      manifestData.capture.native_dimensions = { width, height };
+      manifestData.capture.aspect_ratio = ratio;
 
-      fs.writeFileSync(manifestPath, JSON.stringify(manifestData, null, 2), 'utf-8');
+      writeFileIfChanged(manifestPath, JSON.stringify(manifestData, null, 2));
 
       const targetWidth = Math.min(2400, width);
       const wmBuffer = await getBalancedWatermark(targetWidth);
@@ -125,7 +155,12 @@ async function run() {
   }
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isCliEntrypoint =
+  process.argv[1] != null && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isCliEntrypoint) {
+  run().catch((err) => {
+    console.error(err instanceof Error ? err.message : err);
+    process.exit(1);
+  });
+}

@@ -307,8 +307,9 @@ export function loadBundledArtworks(root = process.cwd()): ArtworkJson[] {
           const id = parsed.id.trim().toLowerCase();
           if (id !== slug || typeof parsed.title !== 'string') continue;
           records.push({ ...(parsed as ArtworkJson), id });
-        } catch {
-          continue;
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          console.error(`Malformed artwork JSON ${file}: ${message}`);
         }
       }
       return records;

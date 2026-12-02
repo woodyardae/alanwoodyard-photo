@@ -58,16 +58,35 @@ function allowCleanPreviewAssets(): boolean {
  * master. The derivative is written to assets/print-ready/{slug}/{crop}.jpg and is
  * never used as the archival file itself, even when PRINT_MASTERS_EXTENSION=jpg.
  */
+async function writeSharpFile(
+  outFile: string,
+  write: (target: string) => Promise<{ width?: number; height?: number }>
+): Promise<{ width?: number; height?: number }> {
+  const tmp = `${outFile}.${process.pid}.tmp`;
+  try {
+    const info = await write(tmp);
+    if (fs.existsSync(outFile)) fs.rmSync(outFile);
+    fs.renameSync(tmp, outFile);
+    return info;
+  } catch (error) {
+    if (fs.existsSync(tmp)) fs.rmSync(tmp, { force: true });
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Failed to write print crop ${outFile}: ${message}`);
+  }
+}
+
 async function writeSrgbJpegDerivative(
   base: ReturnType<typeof sharp>,
   jpgOutFile: string
 ): Promise<void> {
-  await base
-    .clone()
-    .toColorspace('srgb')
-    .jpeg({ quality: 95, chromaSubsampling: '4:4:4' })
-    .withMetadata({ density: TARGET_PRINT_DPI })
-    .toFile(jpgOutFile);
+  await writeSharpFile(jpgOutFile, (target) =>
+    base
+      .clone()
+      .toColorspace('srgb')
+      .jpeg({ quality: 95, chromaSubsampling: '4:4:4' })
+      .withMetadata({ density: TARGET_PRINT_DPI })
+      .toFile(target)
+  );
 }
 
 async function writePrintMaster(
@@ -101,7 +120,7 @@ async function writePrintMaster(
     pipeline = pipeline.png({ compressionLevel: 9 });
   }
 
-  const info = await pipeline.toFile(outFile);
+  const info = await writeSharpFile(outFile, (target) => pipeline.toFile(target));
 
   // Archival file formats (tif/png) get a companion sRGB JPEG derivative for labs
   // that require JPEG masters. When the archival extension is already jpg/jpeg,
@@ -122,8 +141,15 @@ async function renderCrop() {
     fs.mkdirSync(OUT_DIR, { recursive: true });
   }
 
+  if (!fs.existsSync(MANIFEST_DIR)) {
+    throw new Error(`Artwork manifest directory is missing: ${MANIFEST_DIR}`);
+  }
+
   const extension = resolveOutputExtension();
-  const files = fs.readdirSync(MANIFEST_DIR).filter((f) => f.endsWith('.json'));
+  const files = fs
+    .readdirSync(MANIFEST_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .sort((a, b) => a.localeCompare(b));
   let totalRendered = 0;
   let totalSkipped = 0;
 
@@ -139,8 +165,19 @@ async function renderCrop() {
   }
 
   for (const file of files) {
-    const raw = fs.readFileSync(path.join(MANIFEST_DIR, file), 'utf8').replace(/^\uFEFF/, '');
-    const data = JSON.parse(raw);
+    const manifestPath = path.join(MANIFEST_DIR, file);
+    let data: { master_file?: string; merch_crops?: Record<string, unknown> };
+    try {
+      const raw = fs.readFileSync(manifestPath, 'utf8').replace(/^\uFEFF/, '');
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('manifest must be a JSON object');
+      }
+      data = parsed;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(`Malformed artwork JSON ${manifestPath}: ${message}`);
+    }
     const id = path.parse(file).name;
     if (onlyIds.size > 0 && !onlyIds.has(id)) continue;
 
@@ -175,10 +212,15 @@ async function renderCrop() {
     }
 
     const imageMetadata = await sharp(masterPath, { limitInputPixels: false }).metadata();
-    const origW = imageMetadata.width || 4000;
-    const origH = imageMetadata.height || 3000;
+    const origW = imageMetadata.width || 0;
+    const origH = imageMetadata.height || 0;
+    if (origW <= 0 || origH <= 0) {
+      throw new Error(`Print master for ${id} has no readable pixel dimensions: ${masterPath}`);
+    }
 
-    for (const [productName, config] of Object.entries(data.merch_crops)) {
+    const cropNames = Object.keys(data.merch_crops).sort((a, b) => a.localeCompare(b));
+    for (const productName of cropNames) {
+      const config = data.merch_crops[productName];
       if (productName === '__rejected' || isRejectedCropValue(config)) continue;
       const cropToken = cropFileToken(productName);
       if (!cropToken) continue;

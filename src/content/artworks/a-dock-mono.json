@@ -1,7 +1,7 @@
 {
   "id": "a-dock-mono",
   "title": "A Dock Mono",
-  "caption": "",
+  "caption": "A Dock Mono — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -32,10 +32,10 @@
   ],
   "print_variants": [
     {
-      "sku": "prodigi:rag-16x24",
-      "substrate": "hahnemuhle-photo-rag",
-      "size": "16x24",
-      "price_cents": 18500
+      "sku": "prodigi:rag-12x18",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "12x18",
+      "price_cents": 12500
     }
   ],
   "solo_display": true,

@@ -1,6 +1,8 @@
-import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { listPhotoRubricCatalogSkus } from '../src/lib/checkout-catalog';
+import { isGootenRoute } from '../src/lib/catalog-integrity';
+import { writeFileIfChanged } from './atomic-write';
 
 interface SkuDefinition {
   sku: string;
@@ -80,47 +82,96 @@ for (const row of listPhotoRubricCatalogSkus()) {
   });
 }
 
-console.log('\n========================================================================================');
-console.log('       ALANWOODYARD.PHOTO: AUTOMATED VENDOR PRICING SYNC ENGINE (PRODIGI)');
-console.log('========================================================================================\n');
-console.log(`[SYNC] Synchronizing pricing and margin health for ${PRODIGI_CATALOG.length} catalog SKUs...\n`);
+export function buildPricingMatrix(): Record<string, {
+  category: string;
+  size: string;
+  wholesale: number;
+  shippingEst: number;
+  retail: number;
+  profit: number;
+  marginPct: number;
+  vendor: string;
+}> {
+  const matrixOutput: Record<string, {
+    category: string;
+    size: string;
+    wholesale: number;
+    shippingEst: number;
+    retail: number;
+    profit: number;
+    marginPct: number;
+    vendor: string;
+  }> = {};
 
-console.log('SKU                          SIZE              WHOLESALE  SHIP(EST)  RETAIL     PROFIT     MARGIN   STATUS');
-console.log('------------------------------------------------------------------------------------------------');
+  for (const item of PRODIGI_CATALOG) {
+    if (isGootenRoute(item.vendor) || isGootenRoute(item.sku)) {
+      throw new Error(`Refusing to publish Gooten route ${item.sku}`);
+    }
+    if (!(item.retail > 0)) throw new Error(`SKU ${item.sku} has a non-positive retail price`);
+    const totalCost = item.mockWholesale + item.mockShipEst;
+    const profit = item.retail - totalCost;
+    const marginPct = (profit / item.retail) * 100;
+    matrixOutput[item.sku] = {
+      category: item.category,
+      size: item.size,
+      wholesale: item.mockWholesale,
+      shippingEst: item.mockShipEst,
+      retail: item.retail,
+      profit: Math.round(profit * 100) / 100,
+      marginPct: Math.round(marginPct * 10) / 10,
+      vendor: item.vendor || 'Prodigi',
+    };
+  }
 
-const matrixOutput: Record<string, any> = {};
-
-for (const item of PRODIGI_CATALOG) {
-  const totalCost = item.mockWholesale + item.mockShipEst;
-  const profit = item.retail - totalCost;
-  const marginPct = (profit / item.retail) * 100;
-  const isHealthy = marginPct >= 65.0;
-
-  console.log(
-    `${item.sku.padEnd(28)} ` +
-    `${item.size.padEnd(17)} ` +
-    `$ ${item.mockWholesale.toFixed(2).padStart(6)}   ` +
-    `$ ${item.mockShipEst.toFixed(2).padStart(5)}   ` +
-    `$${item.retail.toFixed(2).padStart(7)} ` +
-    `$ ${profit.toFixed(2).padStart(7)}   ` +
-    `${marginPct.toFixed(1)}%   ` +
-    `${isHealthy ? '✓ HEALTHY' : '⚠️ LOW MARGIN'}`
-  );
-
-  matrixOutput[item.sku] = {
-    category: item.category,
-    size: item.size,
-    wholesale: item.mockWholesale,
-    shippingEst: item.mockShipEst,
-    retail: item.retail,
-    profit: Math.round(profit * 100) / 100,
-    marginPct: Math.round(marginPct * 10) / 10,
-    vendor: item.vendor || 'Prodigi'
-  };
+  return matrixOutput;
 }
 
-console.log('------------------------------------------------------------------------------------------------');
+function printPricingReport(): void {
+  console.log('\n========================================================================================');
+  console.log('       ALANWOODYARD.PHOTO: AUTOMATED VENDOR PRICING SYNC ENGINE (PRODIGI)');
+  console.log('========================================================================================\n');
+  console.log(`[SYNC] Synchronizing pricing and margin health for ${PRODIGI_CATALOG.length} catalog SKUs...\n`);
+  console.log('SKU                          SIZE              WHOLESALE  SHIP(EST)  RETAIL     PROFIT     MARGIN   STATUS');
+  console.log('------------------------------------------------------------------------------------------------');
 
-const outPath = path.resolve('src/content/pricing-matrix.json');
-fs.writeFileSync(outPath, JSON.stringify(matrixOutput, null, 2), 'utf-8');
-console.log(`[SUCCESS] Synchronized pricing matrix written to: src/content/pricing-matrix.json\n`);
+  for (const item of PRODIGI_CATALOG) {
+    const totalCost = item.mockWholesale + item.mockShipEst;
+    const profit = item.retail - totalCost;
+    const marginPct = (profit / item.retail) * 100;
+    const isHealthy = marginPct >= 65.0;
+    console.log(
+      `${item.sku.padEnd(28)} ` +
+      `${item.size.padEnd(17)} ` +
+      `$ ${item.mockWholesale.toFixed(2).padStart(6)}   ` +
+      `$ ${item.mockShipEst.toFixed(2).padStart(5)}   ` +
+      `$${item.retail.toFixed(2).padStart(7)} ` +
+      `$ ${profit.toFixed(2).padStart(7)}   ` +
+      `${marginPct.toFixed(1)}%   ` +
+      `${isHealthy ? '✓ HEALTHY' : '⚠️ LOW MARGIN'}`
+    );
+  }
+  console.log('------------------------------------------------------------------------------------------------');
+}
+
+export function writePricingMatrix(outPath = path.resolve('src/content/pricing-matrix.json')): boolean {
+  return writeFileIfChanged(outPath, JSON.stringify(buildPricingMatrix(), null, 2));
+}
+
+const isCliEntrypoint =
+  process.argv[1] != null && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isCliEntrypoint) {
+  try {
+    printPricingReport();
+    const outPath = path.resolve('src/content/pricing-matrix.json');
+    const changed = writePricingMatrix(outPath);
+    console.log(
+      changed
+        ? `[SUCCESS] Synchronized pricing matrix written to: src/content/pricing-matrix.json\n`
+        : `[SUCCESS] Pricing matrix already matched src/content/pricing-matrix.json\n`
+    );
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  }
+}

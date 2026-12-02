@@ -1,7 +1,7 @@
 {
   "id": "indie",
   "title": "Indie",
-  "caption": "",
+  "caption": "Indie — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -26,10 +26,10 @@
   "merch_approved": [],
   "print_variants": [
     {
-      "sku": "prodigi:rag-63x42",
-      "substrate": "HahnemÃ¼hle Photo Rag",
-      "size": "63x42",
-      "price_cents": 18500
+      "sku": "prodigi:rag-30x40",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "30x40",
+      "price_cents": 48000
     }
   ],
   "solo_display": true

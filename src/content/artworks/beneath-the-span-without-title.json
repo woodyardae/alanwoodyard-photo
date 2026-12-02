@@ -12,7 +12,28 @@
   "capture": {
     "dimensions": "17000 x 6000",
     "aspect_ratio": "2.83:1",
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "date": "",
+    "location": "",
+    "camera": "",
+    "lens": "",
+    "settings": {},
+    "native_dimensions": {
+      "width": 17000,
+      "height": 6000
+    }
   },
-  "merch_approved": []
+  "merch_approved": [],
+  "caption": "",
+  "display": {
+    "watermark": "default"
+  },
+  "print_variants": [
+    {
+      "sku": "prodigi:rag-20x30",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "20x30",
+      "price_cents": 26500
+    }
+  ]
 }

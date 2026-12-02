@@ -39,16 +39,10 @@
   "merch_crops": {},
   "print_variants": [
     {
-      "sku": "prodigi:rag-16x24",
+      "sku": "prodigi:rag-12x18",
       "substrate": "Hahnemühle Photo Rag",
-      "size": "16x24",
-      "price_cents": 19500
-    },
-    {
-      "sku": "prodigi:rag-24x36",
-      "substrate": "Hahnemühle Photo Rag",
-      "size": "24x36",
-      "price_cents": 34000
+      "size": "12x18",
+      "price_cents": 12500
     }
   ]
 }

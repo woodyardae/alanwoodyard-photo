@@ -8,6 +8,9 @@
         "start": "astro dev",
         "preview": "astro preview",
         "preflight": "tsx scripts/preflight-prints.ts",
+        "compile:artworks": "tsx scripts/compile-artworks-json.ts",
+        "repair:artworks": "tsx scripts/repair-artwork-manifests.ts",
+        "verify:catalog": "tsx scripts/verify-catalog-assets.ts",
         "test": "tsx --test tests/**/*.test.ts",
         "typecheck": "tsc --noEmit",
         "sync-pricing": "tsx scripts/sync-pricing.ts",
@@ -16,7 +19,7 @@
         "pull-approvals": "tsx scripts/pull-merch-approvals.ts",
         "pull-merch-kv": "tsx scripts/pull-merch-kv.ts",
         "apply-approvals": "tsx scripts/apply-merch-approvals.ts",
-        "build": "npm run sync-pricing && astro build",
+        "build": "npm run verify:catalog && npm run sync-pricing && astro build",
         "render-crops": "tsx scripts/render-print-crops.ts",
         "syndicate-printify": "tsx scripts/syndicate-printify.ts",
         "export-channels": "tsx scripts/export-channel-packs.ts"

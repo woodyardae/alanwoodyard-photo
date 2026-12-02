@@ -1,7 +1,7 @@
 {
   "id": "vertigo",
   "title": "Vertigo",
-  "caption": "",
+  "caption": "Vertigo — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -28,13 +28,6 @@
     "aspect_ratio": "1:1"
   },
   "merch_approved": [],
-  "print_variants": [
-    {
-      "sku": "prodigi:rag-9x9",
-      "substrate": "hahnemuhle-photo-rag",
-      "size": "9x9",
-      "price_cents": 18500
-    }
-  ],
+  "print_variants": [],
   "solo_display": true
 }

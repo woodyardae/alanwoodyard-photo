@@ -30,10 +30,10 @@
   "merch_approved": [],
   "print_variants": [
     {
-      "sku": "prodigi:rag-13x10",
-      "substrate": "hahnemuhle-photo-rag",
-      "size": "13x10",
-      "price_cents": 18500
+      "sku": "prodigi:rag-8x10",
+      "substrate": "Hahnemühle Photo Rag",
+      "size": "8x10",
+      "price_cents": 7500
     }
   ],
   "solo_display": true

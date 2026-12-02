@@ -6,35 +6,33 @@ interface Props {
 }
 
 const { artwork, spanFull = false } = Astro.props;
-const data = artwork.data;
+const data = artwork.data ?? {};
 const slug = artwork.id;
 const locationName = typeof data.capture?.location === 'object' 
   ? data.capture.location.name 
   : (data.capture?.location || 'Studio Archive');
+const altText = String(data.caption || data.description || data.title || 'Artwork').trim() || 'Artwork';
+const aspectLabel = data.capture?.aspect_ratio ? `Ratio ${data.capture.aspect_ratio}` : locationName;
 
-// Determine lowest price among actually available products for THIS piece
-const merchApproved = data.merch_approved || [];
-let minPrice = 185;
+const merchApproved = Array.isArray(data.merch_approved) ? data.merch_approved : [];
+const variantPrices = (Array.isArray(data.print_variants) ? data.print_variants : [])
+  .map((variant: { price_cents?: number }) =>
+    typeof variant?.price_cents === 'number' && variant.price_cents > 0 ? Math.round(variant.price_cents / 100) : 0
+  )
+  .filter((price: number) => price > 0);
 
-// Check if lower-ticket approved goods exist for this specific artwork
-if (merchApproved.some((p: string) => p.toLowerCase().includes('mug'))) {
-  minPrice = 22;
-} else if (merchApproved.some((p: string) => p.toLowerCase().includes('coaster'))) {
-  minPrice = 28;
-} else if (merchApproved.some((p: string) => p.toLowerCase().includes('desk'))) {
-  minPrice = 48;
-} else if (merchApproved.some((p: string) => p.toLowerCase().includes('acrylic'))) {
-  minPrice = 55;
-} else if (data.print_variants && data.print_variants.length > 0) {
-  minPrice = Math.min(...data.print_variants.map((v: any) => Math.round((v.price_cents || 18500) / 100)));
-}
+let minPrice: number | null = variantPrices.length > 0 ? Math.min(...variantPrices) : null;
+if (merchApproved.some((p: string) => p.toLowerCase().includes('mug'))) minPrice = 22;
+else if (merchApproved.some((p: string) => p.toLowerCase().includes('coaster'))) minPrice = 28;
+else if (merchApproved.some((p: string) => p.toLowerCase().includes('desk'))) minPrice = 48;
+else if (merchApproved.some((p: string) => p.toLowerCase().includes('acrylic'))) minPrice = 55;
 ---
 
 <article class={`group flex flex-col justify-between bg-[#141210]/60 border border-white/[0.06] p-4 transition-all duration-300 hover:border-[#c5a059]/40 ${spanFull ? 'md:col-span-2' : ''}`}>
   <a href={`/artwork/${slug}`} class="block overflow-hidden bg-[#0a0908] aspect-[3/2] flex items-center justify-center">
     <img
       src={`/images/artworks/${slug}.webp`}
-      alt={data.title}
+      alt={altText}
       loading="lazy"
       class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
     />
@@ -48,13 +46,13 @@ if (merchApproved.some((p: string) => p.toLowerCase().includes('mug'))) {
         </a>
       </h2>
       <p class="text-xs font-mono text-[#8e8577] mt-1">
-        {data.capture?.aspect_ratio ? `Ratio ${data.capture.aspect_ratio}` : ''}
+        {aspectLabel}
       </p>
     </div>
 
     <div class="text-left sm:text-right">
       <p class="text-xs font-mono tracking-widest text-[#c5a059] font-bold">
-        From ${minPrice}
+        {minPrice == null ? 'Prints on request' : `From $${minPrice}`}
       </p>
       <p class="text-[9px] font-mono uppercase tracking-[0.2em] text-[#8e8577] mt-0.5">
         {merchApproved.length > 0 ? 'Prints & Approved Goods' : 'Archival Prints'}

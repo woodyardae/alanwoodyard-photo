@@ -1,7 +1,7 @@
 {
   "id": "cross-bridge",
   "title": "Cross Bridge",
-  "caption": "",
+  "caption": "Cross Bridge — photograph by Alan Woodyard",
   "description": "",
   "mood": "all",
   "collections": [],
@@ -26,10 +26,10 @@
   "merch_approved": [],
   "print_variants": [
     {
-      "sku": "prodigi:rag-50x19",
+      "sku": "prodigi:rag-16x24",
       "substrate": "Hahnemühle Photo Rag",
-      "size": "50x19",
-      "price_cents": 18500
+      "size": "16x24",
+      "price_cents": 19500
     }
   ],
   "solo_display": true
