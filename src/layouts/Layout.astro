@@ -3,13 +3,23 @@ import CartDrawer from '../components/CartDrawer.astro';
 
 interface Props {
   title?: string;
+  description?: string;
+  image?: string;
   theme?: 'walnut' | 'petrol' | 'moss' | 'linen' | 'obsidian';
 }
 
-const { 
-  title = "Alan Woodyard | Photography", 
-  theme = "walnut" 
+const SITE_ORIGIN = 'https://alanwoodyard.photo';
+const SITE_NAME = 'Alan Woodyard';
+
+const {
+  title = 'Alan Woodyard | Photography',
+  description = 'Fine-art photography by Alan Woodyard.',
+  image = `${SITE_ORIGIN}/logo-mark-light.png`,
+  theme = 'walnut',
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname || '/', SITE_ORIGIN).href;
+const shareImage = image.startsWith('http') ? image : new URL(image, SITE_ORIGIN).href;
 ---
 
 <!doctype html>
@@ -18,9 +28,24 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_NAME} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <link rel="me" href="https://alanwoodyard.photo/" />
+    <link rel="me" href="mailto:contact@alanwoodyard.photo" />
 
     <!-- Self-Hosted Mid-Century Modern Typography -->
     <link rel="stylesheet" href="/fonts/fonts.css">

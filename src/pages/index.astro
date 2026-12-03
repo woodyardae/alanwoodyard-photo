@@ -23,6 +23,10 @@ const page = renderCatalogRoute({
 });
 ---
 
-<Layout title={page.title}>
+<Layout
+  title={page.title}
+  description="Selected fine-art photographs by Alan Woodyard."
+  image="https://alanwoodyard.photo/images/artworks/rhythm-and-flow.webp"
+>
   <StorefrontFrame navHtml={page.navHtml} mainHtml={page.mainHtml} />
 </Layout>

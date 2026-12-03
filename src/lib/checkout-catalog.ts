@@ -557,7 +557,7 @@ export function labFromVendor(vendor: string | undefined): PodLab | null {
 /** Labs this store can fulfill without an extra flag. */
 export const DEFAULT_STOREFRONT_LABS: readonly PodLab[] = ['prodigi', 'printify'];
 
-/** Labs that stay off the buyer catalog until CHECKOUT_ENABLED_VENDORS names them. */
+/** Printful and Gelato stay off until CHECKOUT_ENABLED_VENDORS names them. Naming Gooten adds the lab id here; storefront rows still drop it. */
 const OPT_IN_STOREFRONT_LABS = new Set<PodLab>(['printful', 'gelato', 'gooten']);
 
 /**
@@ -588,7 +588,8 @@ export function parseAllowedCountriesConfig(value: string | null | undefined): s
 
 /**
  * Buyer-facing labs. Prodigi and Printify stay on.
- * Printful, Gelato, and Gooten are added only when the enabled-vendors flag names them.
+ * Printful and Gelato are added only when the enabled-vendors flag names them.
+ * Naming Gooten adds it to this set. Storefront resolution still drops that lab.
  */
 export function enabledStorefrontLabs(enabledVendors?: readonly string[] | null): ReadonlySet<PodLab> {
   const enabled = new Set<PodLab>(DEFAULT_STOREFRONT_LABS);
@@ -990,6 +991,7 @@ export function resolveApprovedStorefront(
     const matrixSku = resolveMatrixSku(sku, input.matrix);
     const entry = matrixSku ? input.matrix[matrixSku] : undefined;
     const provider = entry ? labFromVendor(entry.vendor) : null;
+    // Gooten is retired: never emit a priced storefront row, even when the flag names it.
     if (!entry || !matrixSku || !provider || provider === 'gooten' || !enabledLabs.has(provider)) continue;
     const size = entry.size || sizeForRubric(indexed.item);
     const row: StorefrontGoodsItem = {

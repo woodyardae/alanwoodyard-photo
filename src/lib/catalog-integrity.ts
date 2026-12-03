@@ -40,7 +40,7 @@ export function altTextForArtwork(record: {
   const description = typeof record.description === 'string' ? record.description.trim() : '';
   if (description) return description;
   const title = typeof record.title === 'string' ? record.title.trim() : '';
-  return title ? `${title} — photograph by Alan Woodyard` : '';
+  return title ? `${title}. Photograph by Alan Woodyard.` : '';
 }
 
 export function parsePrintInches(size: string | undefined): PrintInches | null {

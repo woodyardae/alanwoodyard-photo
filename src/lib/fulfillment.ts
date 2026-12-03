@@ -2,12 +2,15 @@
  * src/lib/fulfillment.ts
  *
  * Multi-Provider Print-On-Demand (POD) Fulfillment Engine & Split-Cart Router
- * Supports the Top 5 professional print labs:
+ * Buyer-facing labs:
  * 1. Prodigi API v4.0 (Fine-art archival papers, Hahnemühle Photo Rag, acrylic float mounts)
- * 2. Printify API v1 (POST /v1/shops/{shop_id}/orders.json for framed posters & merch)
- * 3. Printful API v2 (POST /orders for apparel and wall art)
- * 4. Gelato API v2 (POST /v2/orders for international orders)
- * 5. Gooten API (Specialized home decor and acrylic blocks)
+ * 2. Printify API v1 (POST /v1/shops/{shop_id}/orders.json for framed posters and merch)
+ * 3. Printful API v2 (POST /orders for apparel and wall art), opt-in
+ * 4. Gelato API v2 (POST /v2/orders for international orders), opt-in
+ *
+ * Gooten is retired from the photography catalog and storefront. Verification
+ * and storefront resolution refuse Gooten routes. The gooten lab id remains
+ * on this router for an explicit dispatch, and it is not a buyer-facing route.
  *
  * Features:
  * - Split-cart multi-package shipping calculation logic to eliminate seller subsidization
@@ -625,8 +628,8 @@ async function dispatchGelatoOrder(
 }
 
 /**
- * Lab 5: Gooten API Dispatch
- * Target: Specialized acrylic blocks, art cards, and home decor
+ * Retired lab id: Gooten API dispatch.
+ * Catalog verification and storefront resolution do not offer this route.
  */
 async function dispatchGootenOrder(
   externalId: string,
