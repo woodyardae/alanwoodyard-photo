@@ -7,17 +7,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
 import pricingMatrix from '../src/content/pricing-matrix.json';
 import {
   fitsPrintDpi,
   isProdigiRag12x18,
+  isSeeWhatSticksPodPath,
   parsePrintInches,
   variantGuardrailError,
   type CatalogVariant,
 } from '../src/lib/catalog-integrity';
 import { resolveMatrixSku, type PricingMatrixEntry } from '../src/lib/checkout-catalog';
 import { writeFileIfChanged } from './atomic-write';
+import {
+  canonicalAspectRatio,
+  isPlaceholderCaptureValue,
+  readMasterCapture,
+} from './capture-metadata';
 
 const matrix = pricingMatrix as Record<string, PricingMatrixEntry>;
 
@@ -69,13 +74,16 @@ function parseDimensionString(value: unknown): { width: number; height: number }
   return { width: Number(match[1]), height: Number(match[2]) };
 }
 
-async function readMasterPixels(root: string, master: unknown): Promise<{ width: number; height: number } | null> {
-  if (typeof master !== 'string' || !master.trim()) return null;
-  const filePath = path.resolve(root, master);
-  if (!fs.existsSync(filePath)) return null;
-  const meta = await sharp(filePath, { limitInputPixels: false }).metadata();
-  if (!meta.width || !meta.height) return null;
-  return { width: meta.width, height: meta.height };
+function fillSetting(settings: Record<string, unknown>, key: string, value: string): void {
+  if (!value) return;
+  const current = settings[key];
+  if (typeof current !== 'string' || !current.trim()) settings[key] = value;
+}
+
+function replaceCamera(current: unknown, next: string): boolean {
+  if (!next) return false;
+  if (isPlaceholderCaptureValue(current)) return true;
+  return typeof current === 'string' && current.trim().toLowerCase() === 'studio';
 }
 
 function sanitizeVariants(
@@ -168,18 +176,42 @@ export async function repairArtworkManifests(root = process.cwd()): Promise<stri
         : null;
     let width = typeof existingDims?.width === 'number' ? existingDims.width : 0;
     let height = typeof existingDims?.height === 'number' ? existingDims.height : 0;
+    const master = typeof data.master_file === 'string' ? data.master_file : '';
+    if (master && !isSeeWhatSticksPodPath(master)) {
+      const masterPath = path.resolve(root, master);
+      if (fs.existsSync(masterPath)) {
+        const facts = await readMasterCapture(masterPath);
+        if (facts.width > 0 && facts.height > 0) {
+          width = facts.width;
+          height = facts.height;
+          capture.native_dimensions = { width, height };
+          capture.aspect_ratio = canonicalAspectRatio(width, height);
+        }
+        if (isPlaceholderCaptureValue(capture.date)) capture.date = facts.date;
+        if (isPlaceholderCaptureValue(capture.location) && facts.location) capture.location = facts.location;
+        if (facts.camera && replaceCamera(capture.camera, facts.camera)) capture.camera = facts.camera;
+        else if (isPlaceholderCaptureValue(capture.camera)) capture.camera = '';
+        if (isPlaceholderCaptureValue(capture.lens) && facts.lens) capture.lens = facts.lens;
+        const settings = capture.settings as Record<string, unknown>;
+        fillSetting(settings, 'aperture', facts.aperture);
+        fillSetting(settings, 'shutter_speed', facts.shutter);
+        fillSetting(settings, 'iso', facts.iso);
+      }
+    }
     if (!(width > 0) || !(height > 0)) {
       const fromString = parseDimensionString(capture.dimensions);
-      const fromMaster = await readMasterPixels(root, data.master_file);
-      const pixels = fromMaster || fromString;
-      if (pixels) {
-        width = pixels.width;
-        height = pixels.height;
+      if (fromString) {
+        width = fromString.width;
+        height = fromString.height;
         capture.native_dimensions = { width, height };
       }
     }
-    if (typeof capture.aspect_ratio !== 'string' || !capture.aspect_ratio.trim()) {
-      if (width > 0 && height > 0) capture.aspect_ratio = `${(width / height).toFixed(2)}:1`;
+    if (width > 0 && height > 0) {
+      const ratio = canonicalAspectRatio(width, height);
+      if (ratio) capture.aspect_ratio = ratio;
+    }
+    if (typeof capture.dimensions === 'string' && width > 0 && height > 0) {
+      capture.dimensions = `${width} x ${height}`;
     }
     data.capture = capture;
 

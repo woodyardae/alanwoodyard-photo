@@ -13,20 +13,20 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-10-18",
       "location": "",
-      "camera": "Extracted from EXIF",
-      "lens": "",
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
-        "aperture": "",
-        "shutter_speed": "",
-        "iso": ""
+        "aperture": "f/16",
+        "shutter_speed": "1/40",
+        "iso": "400"
       },
       "native_dimensions": {
         "width": 4702,
         "height": 7054
       },
-      "aspect_ratio": "0.67:1"
+      "aspect_ratio": "2:3"
     },
     "collections": [],
     "tags": [],
@@ -53,20 +53,20 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-10-18",
       "location": "",
-      "camera": "Extracted from EXIF",
-      "lens": "",
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
-        "aperture": "",
-        "shutter_speed": "",
-        "iso": ""
+        "aperture": "f/16",
+        "shutter_speed": "1/40",
+        "iso": "400"
       },
       "native_dimensions": {
         "width": 4702,
         "height": 7054
       },
-      "aspect_ratio": "0.67:1"
+      "aspect_ratio": "2:3"
     },
     "collections": [],
     "tags": [],
@@ -93,20 +93,20 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-10-18",
       "location": "",
-      "camera": "Extracted from EXIF",
-      "lens": "",
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
-        "aperture": "",
-        "shutter_speed": "",
-        "iso": ""
+        "aperture": "f/16",
+        "shutter_speed": "1/40",
+        "iso": "400"
       },
       "native_dimensions": {
         "width": 4702,
         "height": 7054
       },
-      "aspect_ratio": "0.67:1"
+      "aspect_ratio": "2:3"
     },
     "collections": [],
     "tags": [],
@@ -136,7 +136,7 @@
       "date": "2026-11-03",
       "location": "",
       "camera": "Studio",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
         "aperture": "",
         "shutter_speed": "",
@@ -176,7 +176,7 @@
       "dimensions": "6000 x 2118",
       "aspect_ratio": "2.83:1",
       "orientation": "landscape",
-      "date": "",
+      "date": "2025-12-23",
       "location": "",
       "camera": "",
       "lens": "",
@@ -209,9 +209,9 @@
     },
     "capture": {
       "dimensions": "17000 x 6000",
-      "aspect_ratio": "2.83:1",
+      "aspect_ratio": "17:6",
       "orientation": "landscape",
-      "date": "",
+      "date": "2025-12-18",
       "location": "",
       "camera": "",
       "lens": "",
@@ -253,7 +253,7 @@
       "date": "2026-11-03",
       "location": "",
       "camera": "Studio",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
         "aperture": "",
         "shutter_speed": "",
@@ -263,7 +263,7 @@
         "width": 4743,
         "height": 3794
       },
-      "aspect_ratio": "1.25:1"
+      "aspect_ratio": "5:4"
     },
     "collections": [],
     "tags": [],
@@ -292,18 +292,18 @@
     "capture": {
       "date": "2026-11-03",
       "location": "",
-      "camera": "Studio",
-      "lens": "",
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
-        "aperture": "",
-        "shutter_speed": "",
+        "aperture": "f/14",
+        "shutter_speed": "1/30",
         "iso": ""
       },
       "native_dimensions": {
         "width": 4244,
         "height": 3395
       },
-      "aspect_ratio": "1.25:1"
+      "aspect_ratio": "5:4"
     },
     "collections": [],
     "tags": [],
@@ -333,7 +333,7 @@
       "date": "2026-11-04",
       "location": "",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 4610,
@@ -368,18 +368,18 @@
     "capture": {
       "date": "2026-11-03",
       "location": "",
-      "camera": "Studio",
-      "lens": "",
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
-        "aperture": "",
-        "shutter_speed": "",
+        "aperture": "f/14",
+        "shutter_speed": "1/30",
         "iso": ""
       },
       "native_dimensions": {
         "width": 5353,
         "height": 4015
       },
-      "aspect_ratio": "1.33:1"
+      "aspect_ratio": "4:3"
     },
     "collections": [],
     "tags": [],
@@ -406,16 +406,20 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-10-18",
       "location": "",
-      "camera": "",
-      "lens": "",
-      "settings": {},
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
+      "settings": {
+        "aperture": "f/16",
+        "shutter_speed": "1/60",
+        "iso": "400"
+      },
       "native_dimensions": {
         "width": 12952,
         "height": 7286
       },
-      "aspect_ratio": "1.78:1"
+      "aspect_ratio": "16:9"
     },
     "collections": [],
     "tags": [],
@@ -442,9 +446,9 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-12-18",
       "location": "",
-      "camera": "Extracted from EXIF",
+      "camera": "",
       "lens": "",
       "settings": {
         "aperture": "",
@@ -455,7 +459,7 @@
         "width": 2049,
         "height": 3073
       },
-      "aspect_ratio": "0.67:1"
+      "aspect_ratio": "2:3"
     },
     "collections": [],
     "tags": [],
@@ -475,7 +479,7 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "",
       "location": "",
       "camera": "",
       "lens": "",
@@ -484,7 +488,7 @@
         "width": 3448,
         "height": 2298
       },
-      "aspect_ratio": "1.50:1"
+      "aspect_ratio": "3:2"
     },
     "collections": [],
     "tags": [],
@@ -504,7 +508,7 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "",
       "location": "",
       "camera": "",
       "lens": "",
@@ -540,11 +544,15 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-10-19",
       "location": "",
-      "camera": "",
-      "lens": "",
-      "settings": {},
+      "camera": "Apple iPhone 15 Pro Max",
+      "lens": "iPhone 15 Pro Max back camera 15.66mm f/2.8",
+      "settings": {
+        "aperture": "f/2.8",
+        "shutter_speed": "1/160",
+        "iso": "125"
+      },
       "native_dimensions": {
         "width": 2048,
         "height": 806
@@ -569,7 +577,7 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "",
       "location": "",
       "camera": "",
       "lens": "",
@@ -578,7 +586,7 @@
         "width": 14999,
         "height": 8437
       },
-      "aspect_ratio": "1.78:1"
+      "aspect_ratio": "16:9"
     },
     "collections": [],
     "tags": [],
@@ -606,9 +614,9 @@
     },
     "capture": {
       "date": "2026-11-03",
-      "location": "",
-      "camera": "Studio",
-      "lens": "",
+      "location": "Austin, Texas, United States",
+      "camera": "Apple iPhone 15 Pro Max",
+      "lens": "iPhone 15 Pro Max back camera 2.22mm f/2.2",
       "settings": {
         "aperture": "",
         "shutter_speed": "",
@@ -618,7 +626,7 @@
         "width": 2234,
         "height": 1489
       },
-      "aspect_ratio": "1.50:1"
+      "aspect_ratio": "3:2"
     },
     "collections": [],
     "tags": [],
@@ -638,7 +646,7 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "",
       "location": "",
       "camera": "",
       "lens": "",
@@ -647,7 +655,7 @@
         "width": 14999,
         "height": 9999
       },
-      "aspect_ratio": "1.50:1"
+      "aspect_ratio": "3:2"
     },
     "collections": [],
     "tags": [],
@@ -674,7 +682,7 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "",
       "location": "",
       "camera": "",
       "lens": "",
@@ -683,7 +691,7 @@
         "width": 14999,
         "height": 9999
       },
-      "aspect_ratio": "1.50:1"
+      "aspect_ratio": "3:2"
     },
     "collections": [],
     "tags": [],
@@ -710,7 +718,7 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "",
       "location": "",
       "camera": "",
       "lens": "",
@@ -719,7 +727,7 @@
         "width": 14999,
         "height": 9999
       },
-      "aspect_ratio": "1.50:1"
+      "aspect_ratio": "3:2"
     },
     "collections": [],
     "tags": [],
@@ -746,11 +754,15 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-10-18",
       "location": "",
-      "camera": "",
-      "lens": "",
-      "settings": {},
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
+      "settings": {
+        "aperture": "f/16",
+        "shutter_speed": "1/250",
+        "iso": "400"
+      },
       "native_dimensions": {
         "width": 19008,
         "height": 12672
@@ -782,11 +794,15 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-10-18",
       "location": "",
-      "camera": "",
-      "lens": "",
-      "settings": {},
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
+      "settings": {
+        "aperture": "f/5.6",
+        "shutter_speed": "1/3",
+        "iso": "400"
+      },
       "native_dimensions": {
         "width": 12672,
         "height": 19008
@@ -818,7 +834,7 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "",
       "location": "",
       "camera": "",
       "lens": "",
@@ -827,7 +843,7 @@
         "width": 14999,
         "height": 9999
       },
-      "aspect_ratio": "1.50:1"
+      "aspect_ratio": "3:2"
     },
     "collections": [],
     "tags": [],
@@ -857,7 +873,7 @@
       "date": "2026-11-03",
       "location": "",
       "camera": "Studio",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
         "aperture": "",
         "shutter_speed": "",
@@ -867,7 +883,7 @@
         "width": 8823,
         "height": 4963
       },
-      "aspect_ratio": "1.78:1"
+      "aspect_ratio": "16:9"
     },
     "collections": [],
     "tags": [],
@@ -897,7 +913,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 9489,
@@ -943,7 +959,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 8498,
@@ -989,7 +1005,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 8168,
@@ -1035,7 +1051,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 8716,
@@ -1081,7 +1097,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 8686,
@@ -1127,7 +1143,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 7017,
@@ -1173,7 +1189,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 6242,
@@ -1219,7 +1235,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 8448,
@@ -1265,7 +1281,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 9449,
@@ -1311,7 +1327,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "Sony E 28-200mm F2.8-5.6",
       "settings": {},
       "native_dimensions": {
         "width": 8317,
@@ -1357,7 +1373,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3621,
@@ -1395,8 +1411,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 3930,
@@ -1434,8 +1450,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 4015,
@@ -1480,8 +1496,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -1526,8 +1542,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -1572,8 +1588,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -1619,7 +1635,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 5489,
@@ -1665,7 +1681,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 7941,
@@ -1704,7 +1720,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 4280,
@@ -1750,7 +1766,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 4031,
@@ -1796,7 +1812,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 7991,
@@ -1842,7 +1858,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -1888,7 +1904,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 7994,
@@ -1934,7 +1950,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 7993,
@@ -1980,7 +1996,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 4018,
@@ -2019,7 +2035,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 5087,
@@ -2065,7 +2081,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 6232,
@@ -2111,7 +2127,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3462,
@@ -2150,7 +2166,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -2189,7 +2205,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 2770,
@@ -2228,7 +2244,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -2274,7 +2290,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 8042,
@@ -2320,7 +2336,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 5235,
@@ -2366,7 +2382,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -2404,8 +2420,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 4021,
@@ -2443,8 +2459,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -2482,8 +2498,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -2528,8 +2544,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 4032,
@@ -2567,8 +2583,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 4018,
@@ -2613,8 +2629,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 3958,
@@ -2659,8 +2675,8 @@
     "capture": {
       "date": "2026-11-10",
       "location": "Germany Coast",
-      "camera": "",
-      "lens": "",
+      "camera": "Apple iPhone 17 Pro Max",
+      "lens": "iPhone 17 Pro Max back camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3940,
@@ -2706,7 +2722,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3929,
@@ -2752,7 +2768,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 7477,
@@ -2798,7 +2814,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 6034,
@@ -2844,7 +2860,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 7908,
@@ -2890,7 +2906,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 8064,
@@ -2936,7 +2952,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3362,
@@ -2975,7 +2991,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3362,
@@ -3014,7 +3030,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3362,
@@ -3053,7 +3069,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3362,
@@ -3092,7 +3108,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3362,
@@ -3131,7 +3147,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 3362,
@@ -3170,7 +3186,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 3362,
@@ -3209,7 +3225,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 8043,
@@ -3255,7 +3271,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {},
       "native_dimensions": {
         "width": 8043,
@@ -3301,7 +3317,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 7556,
@@ -3347,7 +3363,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 3787,
@@ -3393,7 +3409,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 7556,
@@ -3439,7 +3455,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 16.891mm f/2.8",
       "settings": {},
       "native_dimensions": {
         "width": 7556,
@@ -3485,7 +3501,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 7556,
@@ -3531,7 +3547,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 7556,
@@ -3577,7 +3593,7 @@
       "date": "2026-11-10",
       "location": "Germany Coast",
       "camera": "",
-      "lens": "",
+      "lens": "iPhone 17 Pro Max back triple camera 6.765mm f/1.78",
       "settings": {},
       "native_dimensions": {
         "width": 8007,
@@ -3620,7 +3636,7 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "",
       "location": "",
       "camera": "",
       "lens": "",
@@ -3629,7 +3645,7 @@
         "width": 15000,
         "height": 10001
       },
-      "aspect_ratio": "1.50:1"
+      "aspect_ratio": "3:2"
     },
     "collections": [],
     "tags": [],
@@ -3657,9 +3673,9 @@
     },
     "capture": {
       "date": "2026-11-03",
-      "location": "",
-      "camera": "Studio",
-      "lens": "",
+      "location": "Austin, Texas, United States",
+      "camera": "Apple iPhone 15 Pro Max",
+      "lens": "iPhone 15 Pro Max back camera 6.765mm f/1.78",
       "settings": {
         "aperture": "",
         "shutter_speed": "",
@@ -3696,11 +3712,15 @@
       "watermark": "default"
     },
     "capture": {
-      "date": "EXIF",
+      "date": "2025-10-17",
       "location": "",
-      "camera": "",
-      "lens": "",
-      "settings": {},
+      "camera": "SONY ILCE-7RM5",
+      "lens": "E 28-200mm F2.8-5.6 A071",
+      "settings": {
+        "aperture": "f/4",
+        "shutter_speed": "1/40",
+        "iso": "640"
+      },
       "native_dimensions": {
         "width": 19008,
         "height": 12672
@@ -3733,12 +3753,12 @@
     },
     "capture": {
       "dimensions": "9504 x 6336",
-      "aspect_ratio": "1.50:1",
+      "aspect_ratio": "3:2",
       "orientation": "landscape",
-      "date": "",
+      "date": "2025-01-29",
       "location": "",
       "camera": "",
-      "lens": "",
+      "lens": "Sony FE 50mm F1.8",
       "settings": {},
       "native_dimensions": {
         "width": 9504,
@@ -3775,12 +3795,12 @@
     },
     "capture": {
       "dimensions": "5748 x 7664",
-      "aspect_ratio": "0.75:1",
+      "aspect_ratio": "3:4",
       "orientation": "portrait",
-      "date": "",
+      "date": "2026-01-01",
       "location": "",
       "camera": "",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {},
       "native_dimensions": {
         "width": 5748,
@@ -3817,9 +3837,9 @@
     },
     "capture": {
       "date": "2026-11-03",
-      "location": "",
+      "location": "Austin, Texas, United States",
       "camera": "Studio",
-      "lens": "",
+      "lens": "iPhone 15 Pro Max back triple camera 2.22mm f/2.2",
       "settings": {
         "aperture": "",
         "shutter_speed": "",
@@ -3852,7 +3872,7 @@
       "date": "2026-11-03",
       "location": "",
       "camera": "Studio",
-      "lens": "",
+      "lens": "E 28-200mm F2.8-5.6 A071",
       "settings": {
         "aperture": "",
         "shutter_speed": "",

@@ -12,11 +12,15 @@
     "watermark": "default"
   },
   "capture": {
-    "date": "EXIF",
+    "date": "2025-10-19",
     "location": "",
-    "camera": "",
-    "lens": "",
-    "settings": {},
+    "camera": "Apple iPhone 15 Pro Max",
+    "lens": "iPhone 15 Pro Max back camera 15.66mm f/2.8",
+    "settings": {
+      "aperture": "f/2.8",
+      "shutter_speed": "1/160",
+      "iso": "125"
+    },
     "native_dimensions": {
       "width": 2048,
       "height": 806

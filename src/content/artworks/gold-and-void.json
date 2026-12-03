@@ -13,9 +13,9 @@
   },
   "capture": {
     "date": "2026-11-03",
-    "location": "",
-    "camera": "Studio",
-    "lens": "",
+    "location": "Austin, Texas, United States",
+    "camera": "Apple iPhone 15 Pro Max",
+    "lens": "iPhone 15 Pro Max back camera 2.22mm f/2.2",
     "settings": {
       "aperture": "",
       "shutter_speed": "",
@@ -25,7 +25,7 @@
       "width": 2234,
       "height": 1489
     },
-    "aspect_ratio": "1.50:1"
+    "aspect_ratio": "3:2"
   },
   "merch_approved": [],
   "print_variants": [],

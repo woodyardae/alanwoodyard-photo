@@ -11,12 +11,12 @@
   "description": "Rhythm and Flow Photograph by Alan Woodyard",
   "capture": {
     "dimensions": "9504 x 6336",
-    "aspect_ratio": "1.50:1",
+    "aspect_ratio": "3:2",
     "orientation": "landscape",
-    "date": "",
+    "date": "2025-01-29",
     "location": "",
     "camera": "",
-    "lens": "",
+    "lens": "Sony FE 50mm F1.8",
     "settings": {},
     "native_dimensions": {
       "width": 9504,

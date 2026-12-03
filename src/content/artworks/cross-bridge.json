@@ -12,7 +12,7 @@
     "watermark": "default"
   },
   "capture": {
-    "date": "EXIF",
+    "date": "",
     "location": "",
     "camera": "",
     "lens": "",

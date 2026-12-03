@@ -15,7 +15,7 @@
     "date": "2026-11-03",
     "location": "",
     "camera": "Studio",
-    "lens": "",
+    "lens": "E 28-200mm F2.8-5.6 A071",
     "settings": {
       "aperture": "",
       "shutter_speed": "",
@@ -25,7 +25,7 @@
       "width": 8823,
       "height": 4963
     },
-    "aspect_ratio": "1.78:1"
+    "aspect_ratio": "16:9"
   },
   "merch_approved": [],
   "print_variants": [

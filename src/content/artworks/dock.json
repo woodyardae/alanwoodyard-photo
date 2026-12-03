@@ -12,7 +12,7 @@
     "watermark": "default"
   },
   "capture": {
-    "date": "EXIF",
+    "date": "",
     "location": "",
     "camera": "",
     "lens": "",
@@ -21,7 +21,7 @@
       "width": 14999,
       "height": 8437
     },
-    "aspect_ratio": "1.78:1"
+    "aspect_ratio": "16:9"
   },
   "merch_approved": [],
   "print_variants": [

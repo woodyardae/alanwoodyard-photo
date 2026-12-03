@@ -11,12 +11,12 @@
   "description": "Twilight at Kemah Boardwalk Photograph by Alan Woodyard",
   "capture": {
     "dimensions": "5748 x 7664",
-    "aspect_ratio": "0.75:1",
+    "aspect_ratio": "3:4",
     "orientation": "portrait",
-    "date": "",
+    "date": "2026-01-01",
     "location": "",
     "camera": "",
-    "lens": "",
+    "lens": "E 28-200mm F2.8-5.6 A071",
     "settings": {},
     "native_dimensions": {
       "width": 5748,

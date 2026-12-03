@@ -12,11 +12,15 @@
     "watermark": "default"
   },
   "capture": {
-    "date": "EXIF",
+    "date": "2025-10-18",
     "location": "",
-    "camera": "",
-    "lens": "",
-    "settings": {},
+    "camera": "SONY ILCE-7RM5",
+    "lens": "E 28-200mm F2.8-5.6 A071",
+    "settings": {
+      "aperture": "f/5.6",
+      "shutter_speed": "1/3",
+      "iso": "400"
+    },
     "native_dimensions": {
       "width": 12672,
       "height": 19008
