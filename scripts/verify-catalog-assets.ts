@@ -17,8 +17,10 @@ import {
   PRODIGI_RAG_12X18_DOLLARS,
   PRODIGI_RAG_12X18_PRODUCT_ID,
   altTextForArtwork,
+  Q4_MARGIN_FLOOR_PCT,
   isGootenRoute,
   isSeeWhatSticksPodPath,
+  q4MarginPct,
   variantGuardrailError,
   type CatalogVariant,
 } from '../src/lib/catalog-integrity';
@@ -183,6 +185,18 @@ export async function verifyCatalogAssets(root = process.cwd()): Promise<string[
       errors.push(`${sku} routes to Gooten`);
     }
     if (!(entry.retail > 0)) errors.push(`${sku} retail must be positive`);
+    const row = entry as PricingMatrixEntry & { wholesale?: number; shippingEst?: number };
+    const margin = q4MarginPct({
+      retail: row.retail,
+      wholesale: row.wholesale ?? Number.NaN,
+      shippingEst: row.shippingEst ?? Number.NaN,
+      vendor: row.vendor,
+    });
+    if (margin == null || margin < Q4_MARGIN_FLOOR_PCT) {
+      errors.push(
+        `${sku} Q4 margin ${margin == null ? 'unknown' : margin.toFixed(1)}% is below the ${Q4_MARGIN_FLOOR_PCT}% floor after the Printify US peak surcharge`
+      );
+    }
   }
 
   for (const [label, products] of [

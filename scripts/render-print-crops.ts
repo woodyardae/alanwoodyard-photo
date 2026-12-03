@@ -7,14 +7,16 @@
  *   assets/print-ready/{slug}/{crop}.{ext}
  *
  * Never falls back to clean .webp previews unless ALLOW_CLEAN_PREVIEW_ASSETS=1.
+ * Photography crops never read SeeWhatSticks POD storage or Meridian paths.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { isSeeWhatSticksPodPath } from '../src/lib/catalog-integrity';
 import { cropFileToken, printMasterRelativePath } from '../src/lib/checkout-catalog';
-import { isRejectedCropValue, resolveRatio } from '../src/lib/merch-studio-shared';
+import { assertCatalogGuardrails, isRejectedCropValue, resolveRatio } from '../src/lib/merch-studio-shared';
 
 const MANIFEST_DIR = path.resolve('src/content/artworks');
 const OUT_DIR = path.resolve('assets/print-ready');
@@ -51,6 +53,11 @@ function resolveOutputExtension(): string {
 
 function allowCleanPreviewAssets(): boolean {
   return process.env.ALLOW_CLEAN_PREVIEW_ASSETS === '1';
+}
+
+function isForeignPodOrMeridianPath(value: string): boolean {
+  const normalized = value.replace(/\\/g, '/').toLowerCase();
+  return normalized.includes('meridian') || normalized.includes('/pod-assets/') || isSeeWhatSticksPodPath(normalized);
 }
 
 /**
@@ -137,6 +144,14 @@ async function writePrintMaster(
 }
 
 async function renderCrop() {
+  const guardrailErrors = assertCatalogGuardrails();
+  if (guardrailErrors.length > 0) {
+    throw new Error(`Catalog guardrails failed: ${guardrailErrors.join('; ')}`);
+  }
+  if (isForeignPodOrMeridianPath(OUT_DIR)) {
+    throw new Error(`Refusing to write photography print crops into foreign storage: ${OUT_DIR}`);
+  }
+
   if (!fs.existsSync(OUT_DIR)) {
     fs.mkdirSync(OUT_DIR, { recursive: true });
   }
@@ -185,7 +200,19 @@ async function renderCrop() {
       continue;
     }
 
-    let masterPath = data.master_file ? path.resolve(data.master_file) : null;
+    const declaredMaster = data.master_file || '';
+    if (declaredMaster && isForeignPodOrMeridianPath(declaredMaster)) {
+      console.warn(`[SKIP] ${id}: photography print crops cannot use SeeWhatSticks POD storage or Meridian (${declaredMaster})`);
+      totalSkipped++;
+      continue;
+    }
+
+    let masterPath = declaredMaster ? path.resolve(declaredMaster) : null;
+    if (masterPath && isForeignPodOrMeridianPath(masterPath)) {
+      console.warn(`[SKIP] ${id}: photography print crops cannot use SeeWhatSticks POD storage or Meridian (${masterPath})`);
+      totalSkipped++;
+      continue;
+    }
     if (!masterPath || !fs.existsSync(masterPath)) {
       if (allowCleanPreviewAssets()) {
         const preview = path.resolve(`public/images/artworks/clean/${id}.webp`);

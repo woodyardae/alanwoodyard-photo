@@ -299,6 +299,8 @@ test('storefront banners keep the holiday estimate on existing tokens', () => {
   assert.match(header, /not a delivery guarantee/);
   assert.match(header, surchargeWindow);
   assert.match(header, /Alaska, Hawaii, and US territories/);
+  assert.match(header, /10\+ business days USPS Ground Advantage for AK\/HI\/territories/);
+  assert.doesNotMatch(policies, /\bbespoke\b/i);
   assert.doesNotMatch(header, /\u2014|\u2013/);
   assert.match(layout, /--awp-surface/);
   assert.match(layout, /--holiday-banner-bg:\s*var\(--awp-surface\)/);

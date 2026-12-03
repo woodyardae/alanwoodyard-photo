@@ -47,6 +47,26 @@ export const PRICE_FLOORS = {
   hoodieMin: 49.99,
 } as const;
 
+/** Hahnemühle 12x18 rag print. Photo and SeeWhatSticks rubrics both use this retail. */
+export const PRODIGI_RAG_12X18_RETAIL = '$125.00';
+
+/**
+ * Printify adds this US peak surcharge from Oct. 15, 2026 through Jan. 17, 2027.
+ * Holiday transit dates are estimates for the contiguous US, not a delivery guarantee.
+ */
+export const PRINTIFY_US_PEAK_SURCHARGE_USD = 0.4;
+
+export const HOLIDAY_SHIPPING_NOTICE = {
+  economyOrderBy: 'Dec. 7',
+  economyService: 'Economy',
+  standardOrderBy: 'Dec. 9',
+  standardService: 'Standard',
+  region: 'contiguous-US',
+  guaranteed: false,
+  headline: 'Order by Dec. 7 for economy, or Dec. 9 for standard, for Christmas Delivery.',
+  body: 'Contiguous-US orders submitted by Dec. 7 for economy shipping, or by Dec. 9 for standard shipping, have the best chance of arrival by Dec. 24. This is not a delivery guarantee. Printify adds a $0.40 US shipping surcharge from Oct. 15, 2026 through Jan. 17, 2027. Alaska, Hawaii, and US territories need extra transit time. 10+ business days USPS Ground Advantage for AK/HI/territories.',
+} as const;
+
 /**
  * Desk-mat framing: 16:7 and 2:1 horizons must stay above the keyboard zone
  * (lower ~40% of the canvas). panY is clamped so the horizon band cannot drift down.
@@ -64,10 +84,20 @@ export const IP_EXCLUSIONS = {
   zero1984UsMerch: true,
   bannedMarks: [
     'ARRL',
+    'FIELD DAY',
     'NOAA',
     'NWS',
+    'J/24',
     'J24',
     'OEM',
+    'USAF',
+    'USN',
+    'USMC',
+    'USCG',
+    'BOEING',
+    'LOCKHEED',
+    'AIRBUS',
+    'NORTHROP',
     'D.A.R.E.',
     'DARE',
   ] as const,
@@ -129,7 +159,7 @@ export const PHOTO_RATIO_PRODUCTS: Record<RatioKey, ProductRubricItem[]> = {
     { id: 'printful-tote-bag', name: 'Heavyweight Canvas Tote Bag', vendor: 'Printful', retail: '$38.00', minDpi: 200, minPx: '3000x3000' },
   ],
   '2:3': [
-    { id: 'prodigi-rag-12x18', name: 'Hahnemühle Photo Rag (12x18")', vendor: 'Prodigi', retail: '$125.00', minDpi: 300, minPx: '3600x5400' },
+    { id: 'prodigi-rag-12x18', name: 'Hahnemühle Photo Rag (12x18")', vendor: 'Prodigi', retail: PRODIGI_RAG_12X18_RETAIL, minDpi: 300, minPx: '3600x5400' },
     { id: 'prodigi-rag-16x24', name: 'Hahnemühle Photo Rag (16x24")', vendor: 'Prodigi', retail: '$195.00', minDpi: 300, minPx: '4800x7200' },
     { id: 'prodigi-rag-20x30', name: 'Hahnemühle Photo Rag (20x30")', vendor: 'Prodigi', retail: '$265.00', minDpi: 300, minPx: '6000x9000' },
     { id: 'prodigi-rag-24x36', name: 'Hahnemühle Photo Rag (24x36")', vendor: 'Prodigi', retail: '$340.00', minDpi: 300, minPx: '7200x10800' },
@@ -230,7 +260,7 @@ export const SWS_RATIO_PRODUCTS: Record<RatioKey, ProductRubricItem[]> = {
     { id: 'printify-puzzle-500', name: 'Jigsaw Puzzle 500-pc', vendor: 'Printify', retail: '$38.00', minDpi: 300, minPx: '4800x6400' },
   ],
   '2:3': [
-    { id: 'prodigi-rag-12x18', name: 'Archival Fine-Art Poster 12x18"', vendor: 'Prodigi', retail: '$125.00', minDpi: 300, minPx: '3600x5400' },
+    { id: 'prodigi-rag-12x18', name: 'Archival Fine-Art Poster 12x18"', vendor: 'Prodigi', retail: PRODIGI_RAG_12X18_RETAIL, minDpi: 300, minPx: '3600x5400' },
     { id: 'printful-poster-24x36', name: 'Statement Poster 24x36"', vendor: 'Printful', retail: '$38.00', minDpi: 240, minPx: '5760x8640' },
   ],
   '16:9': [
@@ -282,8 +312,10 @@ export function textHitsIpExclusion(text: string): boolean {
   const hay = (text || '').toUpperCase();
   if (!hay) return false;
   if (IP_EXCLUSIONS.zero1984UsMerch && /\b1984\b/.test(hay)) return true;
+  if (/\bFIELD\s+DAY\b/.test(hay)) return true;
+  if (/\bJ[\s/-]*24\b/.test(hay)) return true;
   for (const mark of IP_EXCLUSIONS.bannedMarks) {
-    const needle = mark.toUpperCase().replace(/\./g, '\\.');
+    const needle = mark.toUpperCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (new RegExp(`\\b${needle}\\b`, 'i').test(hay)) return true;
   }
   if (IP_EXCLUSIONS.banDareTradeDressParody && /\bD\.?\s*A\.?\s*R\.?\s*E\.?\b/i.test(text || '')) {
@@ -333,6 +365,49 @@ export function assertRubricPriceFloors(
         violations.push(`${item.id}: hoodie must be $${PRICE_FLOORS.hoodieMin}+, got ${item.retail}`);
       }
     }
+  }
+  return violations;
+}
+
+function rubricGuardrailErrors(label: string, products: Record<RatioKey, ProductRubricItem[]>): string[] {
+  const flat = Object.values(products).flat();
+  const violations = assertRubricPriceFloors(flat).map((line) => `${label}: ${line}`);
+  const rag = flat.filter((item) => item.id === 'prodigi-rag-12x18');
+  if (rag.length !== 1) {
+    violations.push(`${label}: prodigi-rag-12x18 must appear once`);
+  } else if (rag[0]?.retail !== PRODIGI_RAG_12X18_RETAIL) {
+    violations.push(`${label}: prodigi-rag-12x18 must be ${PRODIGI_RAG_12X18_RETAIL}`);
+  }
+  for (const item of flat) {
+    if (/gooten/i.test(item.id) || /gooten/i.test(String(item.vendor))) {
+      violations.push(`${label}: ${item.id} maps to Gooten`);
+    }
+  }
+  return violations;
+}
+
+/** Pricing and lab guardrails for both storefront rubrics. */
+export function assertCatalogGuardrails(): string[] {
+  const violations = [
+    ...rubricGuardrailErrors('photo', PHOTO_RATIO_PRODUCTS),
+    ...rubricGuardrailErrors('seewhatsticks', SWS_RATIO_PRODUCTS),
+  ];
+  if (PRINTIFY_US_PEAK_SURCHARGE_USD !== 0.4) {
+    violations.push('Printify US peak surcharge must be $0.40');
+  }
+  const notice = HOLIDAY_SHIPPING_NOTICE;
+  if (
+    notice.guaranteed ||
+    notice.economyOrderBy !== 'Dec. 7' ||
+    notice.standardOrderBy !== 'Dec. 9' ||
+    !notice.body.includes('not a delivery guarantee') ||
+    !notice.body.includes('$0.40') ||
+    !notice.body.includes('Oct. 15, 2026') ||
+    !notice.body.includes('Jan. 17, 2027') ||
+    !notice.body.includes('Contiguous-US') ||
+    !notice.body.includes('10+ business days USPS Ground Advantage for AK/HI/territories')
+  ) {
+    violations.push('Holiday shipping notice must stay a non-guaranteed contiguous-US Dec. 7 Economy / Dec. 9 Standard estimate');
   }
   return violations;
 }

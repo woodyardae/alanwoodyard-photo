@@ -88,13 +88,13 @@ const shareImage = image.startsWith('http') ? image : new URL(image, SITE_ORIGIN
     letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1.45;
-    color: var(--awp-text);
-    background: var(--awp-surface);
-    border-bottom: 1px solid var(--awp-border);
+    color: var(--holiday-banner-text, var(--awp-text));
+    background: var(--holiday-banner-bg, var(--awp-surface));
+    border-bottom: 1px solid var(--holiday-banner-border, var(--awp-border));
   }
 
   .holiday-ship-banner strong {
-    color: var(--awp-text);
+    color: var(--holiday-banner-text, var(--awp-text));
     font-weight: 700;
   }
 
@@ -106,13 +106,13 @@ const shareImage = image.startsWith('http') ? image : new URL(image, SITE_ORIGIN
     font-size: 11px;
     letter-spacing: 0.03em;
     line-height: 1.5;
-    color: var(--awp-text-muted);
-    background: var(--awp-surface);
-    border: 1px solid var(--awp-border);
+    color: var(--holiday-banner-muted, var(--awp-text-muted));
+    background: var(--holiday-banner-bg, var(--awp-surface));
+    border: 1px solid var(--holiday-banner-border, var(--awp-border));
   }
 
   .holiday-ship-note strong {
-    color: var(--awp-text);
+    color: var(--holiday-banner-text, var(--awp-text));
     font-weight: 700;
   }
 

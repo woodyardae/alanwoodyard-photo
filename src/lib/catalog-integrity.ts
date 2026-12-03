@@ -8,6 +8,12 @@ export const PRODIGI_RAG_12X18_SKU = 'prodigi:rag-12x18';
 export const PRODIGI_RAG_12X18_PRODUCT_ID = 'prodigi-rag-12x18';
 export const PRODIGI_RAG_12X18_CENTS = 12500;
 export const PRODIGI_RAG_12X18_DOLLARS = 125;
+/** Printify US peak surcharge, Oct 15 2026 through Jan 17 2027. */
+export const PRINTIFY_US_PEAK_SURCHARGE_CENTS = 40;
+export const PRINTIFY_US_PEAK_START = '2026-10-15';
+export const PRINTIFY_US_PEAK_END = '2027-01-17';
+/** Catalog rows must stay at or above this margin after the peak surcharge. */
+export const Q4_MARGIN_FLOOR_PCT = 45;
 
 const SWS_POD_MARKERS = ['seewhatsticks-pod-masters', 'seewhatsticks-pod-crops'] as const;
 const ACTIVE_VARIANT_LABS = new Set(['prodigi', 'printify']);
@@ -78,6 +84,37 @@ export function variantLab(variant: CatalogVariant): string | null {
 
 export function isGootenRoute(value: string | undefined | null): boolean {
   return typeof value === 'string' && /gooten/i.test(value);
+}
+
+export function utcDayStamp(now: Date = new Date()): string {
+  if (Number.isNaN(now.getTime())) return '';
+  const month = String(now.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(now.getUTCDate()).padStart(2, '0');
+  return `${now.getUTCFullYear()}-${month}-${day}`;
+}
+
+/** $0.40 while the Printify US peak window is open, otherwise zero. */
+export function printifyUsPeakSurchargeCents(now: Date = new Date()): number {
+  const stamp = utcDayStamp(now);
+  if (!stamp || stamp < PRINTIFY_US_PEAK_START || stamp > PRINTIFY_US_PEAK_END) return 0;
+  return PRINTIFY_US_PEAK_SURCHARGE_CENTS;
+}
+
+export function q4MarginPct(input: {
+  retail: number;
+  wholesale: number;
+  shippingEst: number;
+  vendor?: string;
+  now?: Date;
+}): number | null {
+  if (!(input.retail > 0) || !Number.isFinite(input.wholesale) || !Number.isFinite(input.shippingEst)) {
+    return null;
+  }
+  const peak = /printify/i.test(input.vendor || '')
+    ? printifyUsPeakSurchargeCents(input.now) / 100
+    : 0;
+  const cost = input.wholesale + input.shippingEst + peak;
+  return ((input.retail - cost) / input.retail) * 100;
 }
 
 export function isActivePrintLab(lab: string | null): boolean {

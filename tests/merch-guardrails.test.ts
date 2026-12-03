@@ -6,6 +6,8 @@ import {
   PRICE_FLOORS,
   IP_EXCLUSIONS,
   DESK_MAT_FRAMING,
+  HOLIDAY_SHIPPING_NOTICE,
+  assertCatalogGuardrails,
   assertRubricPriceFloors,
   clampDeskMatPanY,
   isDeskMatFramingRatio,
@@ -40,8 +42,11 @@ test('Gooten SKUs and vendor routes are removed from merch rubrics', () => {
 test('price floors hold for mugs, stickers, coasters, CC1717 tees, and hoodies', () => {
   const violations = assertRubricPriceFloors(allProducts());
   assert.deepEqual(violations, []);
+  assert.deepEqual(assertCatalogGuardrails(), []);
   assert.equal(PRICE_FLOORS.mug11ozMin, 22);
   assert.equal(PRICE_FLOORS.hoodieMin, 49.99);
+  assert.equal(HOLIDAY_SHIPPING_NOTICE.guaranteed, false);
+  assert.match(HOLIDAY_SHIPPING_NOTICE.body, /10\+ business days USPS Ground Advantage for AK\/HI\/territories/);
 });
 
 test('desk mat framing keeps horizons above the keyboard zone', () => {
@@ -60,10 +65,14 @@ test('IP exclusions block 1984 US merch, agency marks, and D.A.R.E. trade-dress 
   assert.equal(IP_EXCLUSIONS.banDareTradeDressParody, true);
   assert.equal(textHitsIpExclusion('Vintage 1984 tee'), true);
   assert.equal(textHitsIpExclusion('ARRL field day mug'), true);
+  assert.equal(textHitsIpExclusion('Field Day mug'), true);
   assert.equal(textHitsIpExclusion('NOAA radar hoodie'), true);
   assert.equal(textHitsIpExclusion('NWS alert poster'), true);
   assert.equal(textHitsIpExclusion('J24 racing sticker'), true);
+  assert.equal(textHitsIpExclusion('J/24 Class sticker'), true);
   assert.equal(textHitsIpExclusion('OEM radio faceplate'), true);
+  assert.equal(textHitsIpExclusion('USAF roundel tee'), true);
+  assert.equal(textHitsIpExclusion('Boeing nose art poster'), true);
   assert.equal(textHitsIpExclusion('D.A.R.E. to resist parody'), true);
   assert.equal(textHitsIpExclusion('Waterfront dawn print'), false);
 });

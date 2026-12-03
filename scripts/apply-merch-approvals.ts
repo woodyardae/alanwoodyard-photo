@@ -6,6 +6,9 @@
  * This command then writes artwork and product records, and can render
  * print crops. It does not edit assets/source-masters.
  *
+ * Photography records stay out of non-photo SeeWhatSticks POD storage
+ * (seewhatsticks-pod-masters, seewhatsticks-pod-crops, pod-assets) and Meridian.
+ *
  * Live source: GET https://alanwoodyard.photo/api/approve-merch
  * Fallback:    data/merch-approvals.json (or --fallback <file>)
  *
@@ -20,7 +23,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isRejectedCropValue, rejectedCropRecord } from '../src/lib/merch-studio-shared';
+import { isSeeWhatSticksPodPath } from '../src/lib/catalog-integrity';
+import { assertCatalogGuardrails, isRejectedCropValue, rejectedCropRecord } from '../src/lib/merch-studio-shared';
 import { seeWhatSticksPortalFile } from './sws-paths';
 
 const LIVE_URL = 'https://alanwoodyard.photo/api/approve-merch';
@@ -77,6 +81,28 @@ interface CliFlags {
   apply: boolean;
   sourceUrl: string;
   fallbackPath: string;
+}
+
+function isForeignPodOrMeridianPath(value: string): boolean {
+  const normalized = value.replace(/\\/g, '/').toLowerCase();
+  return normalized.includes('meridian') || normalized.includes('/pod-assets/') || isSeeWhatSticksPodPath(normalized);
+}
+
+function isPhotographyAssetPath(value: string): boolean {
+  const normalized = value.replace(/\\/g, '/').toLowerCase();
+  return (
+    normalized.includes('assets/source-masters') ||
+    normalized.includes('assets/print-ready') ||
+    normalized.includes('/images/artworks/')
+  );
+}
+
+function assertStoresStaySeparate(paths: ApplyPaths): void {
+  for (const target of [paths.artworksDir, paths.productsPath, paths.queuePath || '']) {
+    if (target && /meridian/i.test(target)) {
+      throw new Error(`Refusing to link Meridian storage: ${target}`);
+    }
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -368,6 +394,12 @@ export function applyApprovalDecisions(
   paths: ApplyPaths,
   options: { dryRun: boolean; render?: boolean } = { dryRun: false },
 ): ApplyResult {
+  const guardrailErrors = assertCatalogGuardrails();
+  if (guardrailErrors.length > 0) {
+    throw new Error(`Catalog guardrails failed: ${guardrailErrors.join('; ')}`);
+  }
+  assertStoresStaySeparate(paths);
+
   const result: ApplyResult = {
     updatedArtworks: [],
     updatedProducts: [],
@@ -397,6 +429,8 @@ export function applyApprovalDecisions(
       const parsed = readJson(file);
       if (!isRecord(parsed)) {
         result.skipped.push(decision.id);
+      } else if (typeof parsed.master_file === 'string' && isForeignPodOrMeridianPath(parsed.master_file)) {
+        result.skipped.push(decision.id);
       } else if (applyArtworkDecision(parsed, decision)) {
         if (writeJsonIfChanged(file, parsed, options.dryRun)) {
           result.updatedArtworks.push(decision.id);
@@ -423,6 +457,10 @@ export function applyApprovalDecisions(
       for (const index of match) {
         const product = products[index];
         if (!product || product.approved === approved) continue;
+        if (typeof product.image === 'string' && (isPhotographyAssetPath(product.image) || /meridian/i.test(product.image))) {
+          result.skipped.push(typeof product.id === 'string' ? product.id : decision.id);
+          continue;
+        }
         product.approved = approved;
         productsChanged = true;
         if (typeof product.id === 'string') result.updatedProducts.push(product.id);
@@ -542,6 +580,7 @@ function logResult(source: DecisionSource, note: string, decisionCount: number, 
   for (const id of result.updatedProducts) console.log(`[apply-approvals] product ${id}`);
   for (const id of result.unmatched) console.log(`[apply-approvals] unmatched ${id}`);
   for (const id of result.ambiguous) console.log(`[apply-approvals] ambiguous ${id}`);
+  for (const id of result.skipped) console.log(`[apply-approvals] skipped ${id}`);
   if (result.renderIds.length > 0) {
     console.log(`[apply-approvals] render ${result.dryRun ? 'skipped' : 'invoked'} for ${result.renderIds.join(', ')}`);
   }

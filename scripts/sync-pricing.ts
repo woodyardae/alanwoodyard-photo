@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listPhotoRubricCatalogSkus } from '../src/lib/checkout-catalog';
-import { isGootenRoute } from '../src/lib/catalog-integrity';
+import { Q4_MARGIN_FLOOR_PCT, isGootenRoute, q4MarginPct } from '../src/lib/catalog-integrity';
 import { writeFileIfChanged } from './atomic-write';
 
 interface SkuDefinition {
@@ -108,6 +108,17 @@ export function buildPricingMatrix(): Record<string, {
       throw new Error(`Refusing to publish Gooten route ${item.sku}`);
     }
     if (!(item.retail > 0)) throw new Error(`SKU ${item.sku} has a non-positive retail price`);
+    const peakMargin = q4MarginPct({
+      retail: item.retail,
+      wholesale: item.mockWholesale,
+      shippingEst: item.mockShipEst,
+      vendor: item.vendor || 'Prodigi',
+    });
+    if (peakMargin == null || peakMargin < Q4_MARGIN_FLOOR_PCT) {
+      throw new Error(
+        `SKU ${item.sku} Q4 margin ${peakMargin == null ? 'unknown' : peakMargin.toFixed(1)}% is below the ${Q4_MARGIN_FLOOR_PCT}% floor after the Printify US peak surcharge`
+      );
+    }
     const totalCost = item.mockWholesale + item.mockShipEst;
     const profit = item.retail - totalCost;
     const marginPct = (profit / item.retail) * 100;

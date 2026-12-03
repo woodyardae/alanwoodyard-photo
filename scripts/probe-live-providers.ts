@@ -39,8 +39,8 @@ function loadBrandEnv(label: string, files: string[]): EnvMap {
 
 function fingerprint(value: string | undefined): string {
   if (!value) return '(missing)';
-  if (value.length <= 10) return `${value.slice(0, 4)}…`;
-  return `${value.slice(0, 6)}…${value.slice(-4)} (len=${value.length})`;
+  if (value.length <= 10) return `${value.slice(0, 4)}...`;
+  return `${value.slice(0, 6)}...${value.slice(-4)} (len=${value.length})`;
 }
 
 function first(env: EnvMap, ...keys: string[]): string | undefined {
@@ -57,7 +57,7 @@ function compareField(label: string, photo: string | undefined, sws: string | un
     return 'incomplete';
   }
   if (photo === sws) {
-    console.log(`[ISOLATION] ${label}: OVERLAP — both brands share the same value (${fingerprint(photo)})`);
+    console.log(`[ISOLATION] ${label}: OVERLAP. Both brands share the same value (${fingerprint(photo)})`);
     return 'overlap';
   }
   console.log(`[ISOLATION] ${label}: distinct (photo=${fingerprint(photo)}, sws=${fingerprint(sws)})`);
@@ -181,9 +181,15 @@ async function probeProdigi(label: string, apiKey: string | undefined): Promise<
 async function main(): Promise<void> {
   const photoRoot = path.resolve('.');
   const portalRoot = path.dirname(seeWhatSticksPortalFile('index.html'));
+  if (/meridian/i.test(photoRoot) || /meridian/i.test(portalRoot)) {
+    throw new Error(`Refusing to link Meridian for the provider probe: ${portalRoot}`);
+  }
+  console.log(
+    `[GUARD] Printify US peak surcharge is $0.40 from Oct. 15, 2026 through Jan. 17, 2027. Dec. 7 Economy and Dec. 9 Standard contiguous-US dates are estimates, not a delivery guarantee.`,
+  );
 
   console.log('\n==========================================================');
-  console.log('  PROVIDER LIVE PROBE — account isolation (read-only)');
+  console.log('  PROVIDER LIVE PROBE: account isolation (read-only)');
   console.log('==========================================================\n');
 
   const photoEnv = loadBrandEnv('alanwoodyard.photo', [

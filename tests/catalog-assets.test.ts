@@ -5,8 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   PRODIGI_RAG_12X18_CENTS,
+  Q4_MARGIN_FLOOR_PCT,
   fitsPrintDpi,
   isSeeWhatSticksPodPath,
+  printifyUsPeakSurchargeCents,
+  q4MarginPct,
   variantGuardrailError,
 } from '../src/lib/catalog-integrity';
 import { resolveApprovedStorefront } from '../src/lib/checkout-catalog';
@@ -109,6 +112,30 @@ test('manifest sync reports malformed JSON and does not rewrite a stable file tw
     fs.writeFileSync(path.join(dir, 'broken.json'), '{');
     syncManifests(dir);
   }, /Malformed artwork JSON/);
+});
+
+test('Q4 margin floor counts the Printify 40 cent US peak surcharge', () => {
+  assert.equal(printifyUsPeakSurchargeCents(new Date('2026-10-14T23:59:59Z')), 0);
+  assert.equal(printifyUsPeakSurchargeCents(new Date('2026-10-15T00:00:00Z')), 40);
+  assert.equal(printifyUsPeakSurchargeCents(new Date('2026-12-03T18:00:00Z')), 40);
+  assert.equal(printifyUsPeakSurchargeCents(new Date('2027-01-17T23:59:59Z')), 40);
+  assert.equal(printifyUsPeakSurchargeCents(new Date('2027-01-18T00:00:00Z')), 0);
+  const cleared = q4MarginPct({
+    retail: 28,
+    wholesale: 7.84,
+    shippingEst: 5.5,
+    vendor: 'Printify',
+    now: new Date('2026-12-03T00:00:00Z'),
+  });
+  assert.ok(cleared != null && cleared >= Q4_MARGIN_FLOOR_PCT);
+  const absorbed = q4MarginPct({
+    retail: 10,
+    wholesale: 8,
+    shippingEst: 1.7,
+    vendor: 'Printify',
+    now: new Date('2026-12-03T00:00:00Z'),
+  });
+  assert.ok(absorbed != null && absorbed < Q4_MARGIN_FLOOR_PCT);
 });
 
 test('pricing sync refuses a second write when the matrix is unchanged', () => {

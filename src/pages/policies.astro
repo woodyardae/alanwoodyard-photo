@@ -1,6 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import { assertCatalogGuardrails, HOLIDAY_SHIPPING_NOTICE } from '../lib/merch-studio-shared';
+
+const guardrailErrors = assertCatalogGuardrails();
+if (guardrailErrors.length > 0) {
+  throw new Error(`Catalog guardrails failed: ${guardrailErrors.join('; ')}`);
+}
+if (HOLIDAY_SHIPPING_NOTICE.guaranteed || HOLIDAY_SHIPPING_NOTICE.body.indexOf('$0.40') === -1) {
+  throw new Error('Printify US peak surcharge notice must stay non-guaranteed');
+}
 ---
 
 <Layout title="Terms & Customer Policies | Alan Woodyard Photography" theme="walnut">
@@ -20,7 +29,7 @@ import Header from '../components/Header.astro';
           Customer Commitments
         </span>
         <h1 class="font-serif text-3xl md:text-4xl text-[var(--theme-text)] font-light">
-          Order Policies & Guarantees
+          Order Policies
         </h1>
       </div>
 
@@ -30,7 +39,7 @@ import Header from '../components/Header.astro';
           Print-On-Demand & Return Policy
         </h2>
         <p class="text-sm leading-relaxed text-[var(--theme-text)]">
-          Every artwork and merchandise piece is custom-printed to order. Because items are bespoke, sales are final. If an item arrives defective, misprinted, or damaged during transit, submit photographic proof within 14 days for an immediate complimentary reprint.
+          Every artwork and merchandise piece is custom-printed to order. Because each item is made to order, sales are final. If an item arrives defective, misprinted, or damaged during transit, submit photographic proof within 14 days for an immediate complimentary reprint.
         </p>
       </section>
 
@@ -40,17 +49,17 @@ import Header from '../components/Header.astro';
           Production & Transit Timelines
         </h2>
         <p>
-          &bull; <strong>Fine-Art Prints:</strong> Hand-inspected and printed on archival Hahnemühle cotton rag. Production takes 2–4 business days, followed by insured carrier transit in rigid heavy-duty tubes.
+          &bull; <strong>Fine-Art Prints:</strong> Hand-inspected and printed on archival Hahnemühle cotton rag. Production takes 2 to 4 business days, followed by insured carrier transit in rigid heavy-duty tubes.
         </p>
         <p>
-          &bull; <strong>Merchandise & Goods:</strong> Studio desk mats, hardwood coaster sets, and ceramic mugs enter production within 24–48 hours and dispatch via tracked domestic parcels.
+          &bull; <strong>Merchandise & Goods:</strong> Studio desk mats, hardwood coaster sets, and ceramic mugs enter production within 24 to 48 hours and dispatch via tracked domestic parcels.
         </p>
         <p>
           &bull; <strong>Tracking:</strong> Carrier tracking details are automatically dispatched to your billing email upon shipping.
         </p>
         <p class="holiday-ship-note">
           <strong>Order by Dec. 7 for economy, or Dec. 9 for standard, for Christmas Delivery.&nbsp;</strong>
-          Contiguous-US orders submitted by Dec. 7 for economy shipping, or by Dec. 9 for standard shipping, have the best chance of arrival by Dec. 24. This is not a delivery guarantee. Printify adds a $0.40 US shipping surcharge from Oct. 15, 2026 through Jan. 17, 2027. Alaska, Hawaii, and US territories need extra transit time.
+          Contiguous-US orders submitted by Dec. 7 for economy shipping, or by Dec. 9 for standard shipping, have the best chance of arrival by Dec. 24. This is not a delivery guarantee. Printify adds a $0.40 US shipping surcharge from Oct. 15, 2026 through Jan. 17, 2027. Alaska, Hawaii, and US territories need extra transit time. 10+ business days USPS Ground Advantage for AK/HI/territories.
         </p>
       </section>
 
@@ -79,3 +88,15 @@ import Header from '../components/Header.astro';
     </div>
   </main>
 </Layout>
+
+<style>
+  .holiday-ship-note {
+    color: var(--holiday-banner-muted);
+    background: var(--holiday-banner-bg);
+    border: 1px solid var(--holiday-banner-border);
+  }
+
+  .holiday-ship-note strong {
+    color: var(--holiday-banner-text);
+  }
+</style>
