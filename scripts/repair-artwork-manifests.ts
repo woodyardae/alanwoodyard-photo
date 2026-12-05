@@ -37,6 +37,18 @@ const RAG_TIERS: CatalogVariant[] = [
   { sku: 'prodigi:rag-8x10', substrate: 'Hahnemühle Photo Rag', size: '8x10', price_cents: 7500 },
 ];
 
+export function fittingRagTiers(width: number, height: number): CatalogVariant[] {
+  const kept: CatalogVariant[] = [];
+  for (const tier of RAG_TIERS) {
+    const inches = parsePrintInches(tier.size);
+    if (!inches || !fitsPrintDpi(width, height, inches)) continue;
+    if (variantGuardrailError(tier, width, height)) continue;
+    if (!tier.sku || !resolveMatrixSku(tier.sku, matrix)) continue;
+    kept.push({ ...tier });
+  }
+  return kept;
+}
+
 function closestRatio(widthInches: number, heightInches: number): string {
   const value = Math.min(widthInches, heightInches) / Math.max(widthInches, heightInches);
   const keys: Array<[string, number]> = [
@@ -118,7 +130,21 @@ function sameJson(current: string, value: unknown): boolean {
   return current.replace(/^\uFEFF/, '').trim() === JSON.stringify(value, null, 2);
 }
 
-export async function repairArtworkManifests(root = process.cwd()): Promise<string[]> {
+/**
+ * Published calendar dates stay put unless `--use-xmp-date` is passed.
+ * Placeholder values (`EXIF`, blank) still take the shutter date either way.
+ */
+export function resolveCaptureDate(current: unknown, shutterDate: string, useXmpDate: boolean): string {
+  const published = typeof current === 'string' ? current : '';
+  if (useXmpDate && shutterDate) return shutterDate;
+  if (isPlaceholderCaptureValue(current) && shutterDate) return shutterDate;
+  return published;
+}
+
+export async function repairArtworkManifests(
+  root = process.cwd(),
+  options: { useXmpDate?: boolean } = {}
+): Promise<string[]> {
   const dir = path.join(root, 'src', 'content', 'artworks');
   if (!fs.existsSync(dir)) throw new Error(`Artwork manifest directory is missing: ${dir}`);
   const changed: string[] = [];
@@ -187,7 +213,8 @@ export async function repairArtworkManifests(root = process.cwd()): Promise<stri
           capture.native_dimensions = { width, height };
           capture.aspect_ratio = canonicalAspectRatio(width, height);
         }
-        if (isPlaceholderCaptureValue(capture.date)) capture.date = facts.date;
+        const nextDate = resolveCaptureDate(capture.date, facts.date, options.useXmpDate === true);
+        if (nextDate !== (typeof capture.date === 'string' ? capture.date : '')) capture.date = nextDate;
         if (isPlaceholderCaptureValue(capture.location) && facts.location) capture.location = facts.location;
         if (facts.camera && replaceCamera(capture.camera, facts.camera)) capture.camera = facts.camera;
         else if (isPlaceholderCaptureValue(capture.camera)) capture.camera = '';
@@ -237,7 +264,11 @@ const isCliEntrypoint =
   process.argv[1] != null && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
 if (isCliEntrypoint) {
-  repairArtworkManifests()
+  const useXmpDate = process.argv.includes('--use-xmp-date');
+  if (useXmpDate) {
+    console.log('Applying embedded EXIF/XMP shutter dates because --use-xmp-date was set.');
+  }
+  repairArtworkManifests(process.cwd(), { useXmpDate })
     .then((changed) => {
       if (changed.length === 0) console.log('Artwork manifests already satisfied catalog guardrails.');
       else console.log(`Updated ${changed.length} artwork manifest(s):\n${changed.join('\n')}`);

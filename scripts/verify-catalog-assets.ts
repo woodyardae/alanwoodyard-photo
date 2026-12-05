@@ -25,6 +25,8 @@ import {
 import { PHOTO_RATIO_PRODUCTS, SWS_RATIO_PRODUCTS, parseRetailDollars } from '../src/lib/merch-studio-shared';
 import { resolveMatrixSku, type PricingMatrixEntry } from '../src/lib/checkout-catalog';
 import { compileArtworksJson } from './compile-artworks-json';
+import { buildUpscaleQueue, serializeUpscaleQueue } from './export-upscale-queue';
+import { warnOrphanXmpSidecars } from './orphan-xmp';
 
 const matrix = pricingMatrix as Record<string, PricingMatrixEntry>;
 const IMAGE_EXT = new Set(['.webp', '.jpg', '.jpeg', '.png', '.tif', '.tiff']);
@@ -269,6 +271,21 @@ export async function verifyCatalogAssets(root = process.cwd()): Promise<string[
       }
     })
   );
+
+  warnOrphanXmpSidecars(root);
+
+  const queuePath = path.join(root, 'data', 'upscale-queue.json');
+  try {
+    const expectedQueue = serializeUpscaleQueue(await buildUpscaleQueue(root));
+    if (!fs.existsSync(queuePath)) {
+      errors.push('data/upscale-queue.json is missing. Run npm run export:upscale');
+    } else if (fs.readFileSync(queuePath, 'utf8').replace(/^\uFEFF/, '') !== expectedQueue) {
+      errors.push('data/upscale-queue.json is stale. Run npm run export:upscale');
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    errors.push(`Unable to build the upscale queue: ${message}`);
+  }
 
   return errors;
 }

@@ -9,6 +9,8 @@
         "preview": "astro preview",
         "preflight": "tsx scripts/preflight-prints.ts",
         "compile:artworks": "tsx scripts/compile-artworks-json.ts",
+        "export:upscale": "tsx scripts/export-upscale-queue.ts",
+        "ingest:masters": "tsx scripts/ingest-masters.ts",
         "repair:artworks": "tsx scripts/repair-artwork-manifests.ts",
         "verify:catalog": "tsx scripts/verify-catalog-assets.ts",
         "test": "tsx --test tests/**/*.test.ts",

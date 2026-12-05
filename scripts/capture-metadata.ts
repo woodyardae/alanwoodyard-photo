@@ -4,6 +4,7 @@
  * See What Sticks POD trees are not read here.
  */
 import fs from 'node:fs';
+import path from 'node:path';
 import sharp from 'sharp';
 
 export interface MasterCapture {
@@ -266,6 +267,20 @@ function firstText(...values: Array<string | undefined>): string {
   return '';
 }
 
+function readSidecarXmp(filePath: string): Partial<MasterCapture> {
+  const parsed = path.parse(filePath);
+  const candidates = [path.join(parsed.dir, `${parsed.name}.xmp`), path.join(parsed.dir, `${parsed.base}.xmp`)];
+  for (const candidate of candidates) {
+    if (!fs.existsSync(candidate)) continue;
+    try {
+      return parseXmpCapture(fs.readFileSync(candidate, 'utf8'));
+    } catch {
+      return {};
+    }
+  }
+  return {};
+}
+
 export async function readMasterCapture(filePath: string): Promise<MasterCapture> {
   const facts = emptyCapture();
   if (!fs.existsSync(filePath)) return facts;
@@ -290,16 +305,17 @@ export async function readMasterCapture(filePath: string): Promise<MasterCapture
         ? parseXmpCapture(meta.xmp.toString('utf8'))
         : {};
 
-  facts.date = firstText(exif.date, xmp.date);
-  facts.camera = firstText(exif.camera, xmp.camera);
-  facts.lens = firstText(xmp.lens, exif.lens);
+  const sidecar = readSidecarXmp(filePath);
+  facts.date = firstText(exif.date, xmp.date, sidecar.date);
+  facts.camera = firstText(exif.camera, xmp.camera, sidecar.camera);
+  facts.lens = firstText(xmp.lens, exif.lens, sidecar.lens);
   if (!facts.camera) {
     const phone = /((?:iPhone|iPad) .+?) back camera/i.exec(facts.lens);
     if (phone?.[1]) facts.camera = `Apple ${phone[1].trim()}`;
   }
-  facts.location = xmp.location || '';
-  facts.aperture = firstText(exif.aperture, xmp.aperture);
-  facts.shutter = firstText(exif.shutter, xmp.shutter);
-  facts.iso = firstText(exif.iso, xmp.iso);
+  facts.location = xmp.location || sidecar.location || '';
+  facts.aperture = firstText(exif.aperture, xmp.aperture, sidecar.aperture);
+  facts.shutter = firstText(exif.shutter, xmp.shutter, sidecar.shutter);
+  facts.iso = firstText(exif.iso, xmp.iso, sidecar.iso);
   return facts;
 }

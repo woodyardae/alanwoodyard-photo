@@ -1,0 +1,293 @@
+{
+  "dpi": 300,
+  "master_floor": {
+    "size": "8x10",
+    "dpi": 300,
+    "min_width": 2400,
+    "min_height": 3000
+  },
+  "masters": [
+    {
+      "slug": "beneath-the-span-with-title",
+      "master_file": "assets/source-masters/Beneath-the-Span-With-Title.tif",
+      "width": 6000,
+      "height": 2118,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "clawing-at-the-sky",
+      "master_file": "assets/source-masters/Clawing-at-the-Sky.jpg",
+      "width": 2049,
+      "height": 3073,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "cloud-web",
+      "master_file": "assets/source-masters/Cloud-Web.jpg",
+      "width": 3448,
+      "height": 2298,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "cross-lake-bridge",
+      "master_file": "assets/source-masters/Cross-Lake-Bridge.JPEG",
+      "width": 2048,
+      "height": 806,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "gold-and-void",
+      "master_file": "assets/source-masters/Gold-and-Void.tiff",
+      "width": 2234,
+      "height": 1489,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-11",
+      "master_file": "assets/source-masters/norderney-11.tif",
+      "width": 3621,
+      "height": 2037,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-12",
+      "master_file": "assets/source-masters/norderney-12.tif",
+      "width": 3930,
+      "height": 2211,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-18",
+      "master_file": "assets/source-masters/norderney-18.tif",
+      "width": 7941,
+      "height": 2376,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-25",
+      "master_file": "assets/source-masters/norderney-25.tif",
+      "width": 4018,
+      "height": 2260,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-28",
+      "master_file": "assets/source-masters/norderney-28.tif",
+      "width": 3462,
+      "height": 1947,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-29",
+      "master_file": "assets/source-masters/norderney-29.tif",
+      "width": 4032,
+      "height": 2268,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-30",
+      "master_file": "assets/source-masters/norderney-30.tif",
+      "width": 2770,
+      "height": 2770,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-34",
+      "master_file": "assets/source-masters/norderney-34.tif",
+      "width": 4032,
+      "height": 2268,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-35",
+      "master_file": "assets/source-masters/norderney-35.tif",
+      "width": 4021,
+      "height": 2262,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-36",
+      "master_file": "assets/source-masters/norderney-36.tif",
+      "width": 4032,
+      "height": 2268,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-38",
+      "master_file": "assets/source-masters/norderney-38.tif",
+      "width": 4032,
+      "height": 2268,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-47",
+      "master_file": "assets/source-masters/norderney-47.tif",
+      "width": 3362,
+      "height": 1892,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-48",
+      "master_file": "assets/source-masters/norderney-48.tif",
+      "width": 3362,
+      "height": 1892,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-49",
+      "master_file": "assets/source-masters/norderney-49.tif",
+      "width": 3362,
+      "height": 1892,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-50",
+      "master_file": "assets/source-masters/norderney-50.tif",
+      "width": 3362,
+      "height": 1892,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-51",
+      "master_file": "assets/source-masters/norderney-51.tif",
+      "width": 3362,
+      "height": 1892,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-52",
+      "master_file": "assets/source-masters/norderney-52.tif",
+      "width": 3362,
+      "height": 1892,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "norderney-53",
+      "master_file": "assets/source-masters/norderney-53.tif",
+      "width": 3362,
+      "height": 1892,
+      "required_width": 2400,
+      "required_height": 3000
+    },
+    {
+      "slug": "vertigo",
+      "master_file": "assets/source-masters/Vertigo.tiff",
+      "width": 2801,
+      "height": 2801,
+      "required_width": 2400,
+      "required_height": 3000
+    }
+  ],
+  "crops": [
+    {
+      "slug": "rhythm-and-flow",
+      "crop": "16-7",
+      "master_file": "assets/source-masters/Rhythm-and-Flow.tif",
+      "file": "assets/print-ready/rhythm-and-flow/16-7.tif",
+      "width": 9580,
+      "height": 4234,
+      "required_width": 9450,
+      "required_height": 4650,
+      "product_id": "printify-deskmat-std"
+    },
+    {
+      "slug": "rhythm-and-flow",
+      "crop": "16-7",
+      "master_file": "assets/source-masters/Rhythm-and-Flow.tif",
+      "file": "assets/print-ready/rhythm-and-flow/16-7.tif",
+      "width": 9580,
+      "height": 4234,
+      "required_width": 10620,
+      "required_height": 4710,
+      "product_id": "printify-deskmat-xl"
+    },
+    {
+      "slug": "rhythm-and-flow",
+      "crop": "16-7",
+      "master_file": "assets/source-masters/Rhythm-and-Flow.tif",
+      "file": "assets/print-ready/rhythm-and-flow/16-7.tif",
+      "width": 9580,
+      "height": 4234,
+      "required_width": 11820,
+      "required_height": 5310,
+      "product_id": "printify-deskmat-xxl"
+    },
+    {
+      "slug": "rhythm-and-flow",
+      "crop": "20-29",
+      "master_file": "assets/source-masters/Rhythm-and-Flow.tif",
+      "file": "assets/print-ready/rhythm-and-flow/20-29.tif",
+      "width": 4446,
+      "height": 6412,
+      "required_width": 5670,
+      "required_height": 7980,
+      "product_id": "displate-steel-l"
+    },
+    {
+      "slug": "rhythm-and-flow",
+      "crop": "3-4",
+      "master_file": "assets/source-masters/Rhythm-and-Flow.tif",
+      "file": "assets/print-ready/rhythm-and-flow/3-4.tif",
+      "width": 4828,
+      "height": 6412,
+      "required_width": 6000,
+      "required_height": 8000,
+      "product_id": "printify-puzzle-1000"
+    },
+    {
+      "slug": "rhythm-and-flow",
+      "crop": "3-4",
+      "master_file": "assets/source-masters/Rhythm-and-Flow.tif",
+      "file": "assets/print-ready/rhythm-and-flow/3-4.tif",
+      "width": 4828,
+      "height": 6412,
+      "required_width": 5400,
+      "required_height": 7200,
+      "product_id": "prodigi-frame-18x24"
+    },
+    {
+      "slug": "rhythm-and-flow",
+      "crop": "3-4",
+      "master_file": "assets/source-masters/Rhythm-and-Flow.tif",
+      "file": "assets/print-ready/rhythm-and-flow/3-4.tif",
+      "width": 4828,
+      "height": 6412,
+      "required_width": 5400,
+      "required_height": 7200,
+      "product_id": "prodigi-rag-18x24"
+    },
+    {
+      "slug": "white-wings",
+      "crop": "studio-panoramic-desk-mat-landscape",
+      "master_file": "assets/source-masters/White-Wings.tiff",
+      "file": "assets/print-ready/white-wings/studio-panoramic-desk-mat-landscape.tif",
+      "width": 8524,
+      "height": 4233,
+      "required_width": 9450,
+      "required_height": 4650,
+      "product_id": "printify-deskmat-std"
+    }
+  ]
+}

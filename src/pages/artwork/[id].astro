@@ -36,9 +36,15 @@ const page = renderArtworkRoute({
     (import.meta.env as Record<string, string | undefined>).CHECKOUT_ENABLED_VENDORS
   ),
 });
+const shareDescription = (
+  artwork.description ||
+  artwork.caption ||
+  `${artwork.title}. Photograph by Alan Woodyard.`
+).trim();
+const shareImage = `/images/artworks/${artwork.id}.webp`;
 ---
 
-<Layout title={page.title} theme="walnut">
+<Layout title={page.title} description={shareDescription} image={shareImage} theme="walnut">
   <StorefrontFrame navHtml={page.navHtml} mainHtml={page.mainHtml} />
 </Layout>
 

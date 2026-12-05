@@ -53,6 +53,83 @@ function allowCleanPreviewAssets(): boolean {
   return process.env.ALLOW_CLEAN_PREVIEW_ASSETS === '1';
 }
 
+export interface PlannedCropExtract {
+  token: string;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Studio crop window in master pixels, before the mirrored bleed extend.
+ * Cluster keys use the 700x500 merch-studio canvas. Legacy product keys use 600px.
+ */
+export function planCropExtract(
+  productName: string,
+  config: unknown,
+  origW: number,
+  origH: number
+): PlannedCropExtract | null {
+  if (!(origW > 0) || !(origH > 0)) return null;
+  if (productName === '__rejected' || isRejectedCropValue(config)) return null;
+  const token = cropFileToken(productName);
+  if (!token) return null;
+
+  const rawConfig =
+    config && typeof config === 'object' && !Array.isArray(config) ? (config as Record<string, unknown>) : {};
+  const isClusterEntry = !rawConfig.crop && (typeof rawConfig.zoom === 'number' || typeof rawConfig.panX === 'number');
+  const cropInfo: Partial<CropData> | undefined =
+    (rawConfig.crop as Partial<CropData> | undefined) || (isClusterEntry ? (rawConfig as Partial<CropData>) : undefined);
+  if (!cropInfo) return null;
+
+  const { zoom, panX, panY } = cropInfo;
+  const safeRatio = resolveRatio(productName, cropInfo);
+  const safeZoom = zoom || 1.0;
+
+  let canvasRefW = 600;
+  let canvasRefH = 600 / safeRatio;
+  if (isClusterEntry) {
+    canvasRefW = 700;
+    canvasRefH = canvasRefW / safeRatio;
+    if (canvasRefH > 500) {
+      canvasRefH = 500;
+      canvasRefW = canvasRefH * safeRatio;
+    }
+  }
+
+  const imgAspect = origW / origH;
+  const canvasAspect = safeRatio;
+  let baseW: number;
+  let baseH: number;
+  if (imgAspect > canvasAspect) {
+    baseH = canvasRefH;
+    baseW = baseH * imgAspect;
+  } else {
+    baseW = canvasRefW;
+    baseH = baseW / imgAspect;
+  }
+
+  const drawW = baseW * safeZoom;
+  const drawH = baseH * safeZoom;
+  if (!(drawW > 0) || !(drawH > 0)) return null;
+
+  const relX = (canvasRefW - drawW) / 2 + (panX || 0);
+  const relY = (canvasRefH - drawH) / 2 + (panY || 0);
+  const scaleToOrig = origW / drawW;
+  let left = Math.round(-relX * scaleToOrig);
+  let top = Math.round(-relY * scaleToOrig);
+  let width = Math.round(canvasRefW * scaleToOrig);
+  let height = Math.round(canvasRefH * scaleToOrig);
+
+  left = Math.max(0, Math.min(left, origW - 10));
+  top = Math.max(0, Math.min(top, origH - 10));
+  width = Math.min(width, origW - left);
+  height = Math.min(height, origH - top);
+  if (!(width > 0) || !(height > 0)) return null;
+  return { token, left, top, width, height };
+}
+
 /**
  * Printify and Printful pull a 300 DPI sRGB JPEG derivative alongside the archival
  * master. The derivative is written to assets/print-ready/{slug}/{crop}.jpg and is
@@ -220,77 +297,21 @@ async function renderCrop() {
 
     const cropNames = Object.keys(data.merch_crops).sort((a, b) => a.localeCompare(b));
     for (const productName of cropNames) {
-      const config = data.merch_crops[productName];
-      if (productName === '__rejected' || isRejectedCropValue(config)) continue;
-      const cropToken = cropFileToken(productName);
-      if (!cropToken) continue;
+      const planned = planCropExtract(productName, data.merch_crops[productName], origW, origH);
+      if (!planned) continue;
 
-      const rawConfig = config as Record<string, unknown>;
-      const isClusterEntry =
-        !rawConfig?.crop && (typeof rawConfig?.zoom === 'number' || typeof rawConfig?.panX === 'number');
-      const cropInfo: Partial<CropData> | undefined = (rawConfig?.crop as Partial<CropData> | undefined) ||
-        (isClusterEntry ? (rawConfig as Partial<CropData>) : undefined);
-      if (!cropInfo) continue;
-
-      const { zoom, panX, panY } = cropInfo;
-      const safeRatio = resolveRatio(productName, cropInfo);
-      const safeZoom = zoom || 1.0;
-
-      // Studio canvas coordinates → master source pixels.
-      // Match merch-studio.astro getCanvasDims (700x500 max) for cluster entries; 600px ref for legacy.
-      let canvasRefW = 600;
-      let canvasRefH = 600 / safeRatio;
-      if (isClusterEntry) {
-        canvasRefW = 700;
-        canvasRefH = canvasRefW / safeRatio;
-        if (canvasRefH > 500) {
-          canvasRefH = 500;
-          canvasRefW = canvasRefH * safeRatio;
-        }
-      }
-
-      const imgAspect = origW / origH;
-      const canvasAspect = safeRatio;
-
-      let baseW: number;
-      let baseH: number;
-      if (imgAspect > canvasAspect) {
-        baseH = canvasRefH;
-        baseW = baseH * imgAspect;
-      } else {
-        baseW = canvasRefW;
-        baseH = baseW / imgAspect;
-      }
-
-      const drawW = baseW * safeZoom;
-      const drawH = baseH * safeZoom;
-
-      const relX = (canvasRefW - drawW) / 2 + (panX || 0);
-      const relY = (canvasRefH - drawH) / 2 + (panY || 0);
-
-      const scaleToOrig = origW / drawW;
-      let extractX = Math.round(-relX * scaleToOrig);
-      let extractY = Math.round(-relY * scaleToOrig);
-      let extractW = Math.round(canvasRefW * scaleToOrig);
-      let extractH = Math.round(canvasRefH * scaleToOrig);
-
-      extractX = Math.max(0, Math.min(extractX, origW - 10));
-      extractY = Math.max(0, Math.min(extractY, origH - 10));
-      extractW = Math.min(extractW, origW - extractX);
-      extractH = Math.min(extractH, origH - extractY);
-
-      const outFile = path.join(artworkOutDir, `${cropToken}.${extension}`);
-      const masterRel = printMasterRelativePath(id, cropToken, extension);
+      const outFile = path.join(artworkOutDir, `${planned.token}.${extension}`);
+      const masterRel = printMasterRelativePath(id, planned.token, extension);
 
       const dims = await writePrintMaster(
         masterPath,
-        { left: extractX, top: extractY, width: extractW, height: extractH },
+        { left: planned.left, top: planned.top, width: planned.width, height: planned.height },
         outFile,
         extension
       );
 
       console.log(`[RENDERED ${TARGET_PRINT_DPI} DPI + bleed] ${id} → ${productName}`);
-      console.log(`   Trim: ${extractW}x${extractH} px | With bleed: ${dims.width}x${dims.height} px`);
+      console.log(`   Trim: ${planned.width}x${planned.height} px | With bleed: ${dims.width}x${dims.height} px`);
       console.log(`   File: ${outFile}`);
       console.log(`   Path: ${masterRel}`);
       totalRendered++;

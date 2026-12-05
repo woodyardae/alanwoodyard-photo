@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import sharp from 'sharp';
 import {
   canonicalAspectRatio,
   isPlaceholderCaptureValue,
   parseXmpCapture,
   readMasterCapture,
 } from '../scripts/capture-metadata';
+import { resolveCaptureDate } from '../scripts/repair-artwork-manifests';
 
 test('aspect ratios use print names, then an exact reduced fraction', () => {
   assert.equal(canonicalAspectRatio(4702, 7054), '2:3');
@@ -52,7 +56,33 @@ test('photography masters expose oriented pixels and capture facts', async () =>
   assert.equal(coast.width, 9489);
   assert.equal(coast.height, 5338);
   assert.equal(coast.date, '2026-08-10');
+  const published = JSON.parse(fs.readFileSync(path.resolve('src/content/artworks/norderney-01.json'), 'utf8')) as {
+    capture: { date: string };
+  };
+  assert.equal(published.capture.date, '2026-11-10');
+  assert.equal(resolveCaptureDate(published.capture.date, coast.date, false), '2026-11-10');
+  assert.equal(resolveCaptureDate(published.capture.date, coast.date, true), '2026-08-10');
+  assert.equal(resolveCaptureDate('EXIF', coast.date, false), '2026-08-10');
   assert.match(coast.location, /Norderney/);
   assert.match(coast.location, /Germany/);
   assert.match(coast.lens, /28-200mm/);
+});
+
+test('a Lightroom XMP sidecar fills facts only when the master has none', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'awp-xmp-'));
+  const file = path.join(dir, 'harbor.jpg');
+  await sharp({
+    create: { width: 32, height: 16, channels: 3, background: { r: 12, g: 24, b: 36 } },
+  })
+    .jpeg()
+    .toFile(file);
+  fs.writeFileSync(
+    path.join(dir, 'harbor.xmp'),
+    '<rdf:Description exif:DateTimeOriginal="2024-05-01T12:00:00" tiff:Model="ILCE-7RM5" photoshop:City="Galveston" photoshop:State="Texas" photoshop:Country="United States" />'
+  );
+  const facts = await readMasterCapture(file);
+  assert.equal(facts.date, '2024-05-01');
+  assert.equal(facts.camera, 'ILCE-7RM5');
+  assert.equal(facts.location, 'Galveston, Texas, United States');
+  assert.equal(fs.existsSync(path.join(dir, 'harbor.xmp')), true);
 });
