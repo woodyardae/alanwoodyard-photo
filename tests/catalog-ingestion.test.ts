@@ -16,24 +16,6 @@ const NAMED_MASTER_SLUGS = [
   'cross-lake-bridge',
   'gold-and-void',
   'vertigo',
-  'norderney-11',
-  'norderney-12',
-  'norderney-18',
-  'norderney-25',
-  'norderney-28',
-  'norderney-29',
-  'norderney-30',
-  'norderney-34',
-  'norderney-35',
-  'norderney-36',
-  'norderney-38',
-  'norderney-47',
-  'norderney-48',
-  'norderney-49',
-  'norderney-50',
-  'norderney-51',
-  'norderney-52',
-  'norderney-53',
 ];
 
 test('upscale queue is sorted and keeps the 8x10 and named crop floors', async () => {
@@ -90,6 +72,8 @@ test('new master ingestion writes a manifest, both previews, the catalog, and th
   const source = path.join(root, 'assets', 'source-masters');
   fs.mkdirSync(source, { recursive: true });
   fs.writeFileSync(path.join(source, 'Loose-Note.xmp'), '<x:xmpmeta />');
+  fs.writeFileSync(path.join(source, 'Tiny-Harbor.xmp'), '<x:xmpmeta />');
+  fs.writeFileSync(path.join(source, 'Tiny-Harbor.jpg.xmp'), '<x:xmpmeta />');
   await sharp({
     create: { width: 64, height: 32, channels: 3, background: { r: 20, g: 30, b: 40 } },
   })
@@ -108,7 +92,10 @@ test('new master ingestion writes a manifest, both previews, the catalog, and th
   assert.match(fs.readFileSync(path.join(root, 'public', 'data', 'artworks.json'), 'utf8'), /tiny-harbor/);
   const queue = JSON.parse(fs.readFileSync(path.join(root, 'data', 'upscale-queue.json'), 'utf8'));
   assert.equal(queue.masters.some((master: { slug: string }) => master.slug === 'tiny-harbor'), true);
-  assert.equal(fs.existsSync(path.join(source, 'Loose-Note.xmp')), true);
+  assert.equal(fs.existsSync(path.join(source, 'Loose-Note.xmp')), false);
+  assert.equal(fs.existsSync(path.join(source, 'Tiny-Harbor.xmp')), false);
+  assert.equal(fs.existsSync(path.join(source, 'Tiny-Harbor.jpg.xmp')), false);
+  assert.equal(fs.existsSync(path.join(root, 'src', 'content', 'artworks', 'loose-note.json')), false);
 
   const manifestBytes = fs.readFileSync(path.join(root, 'src', 'content', 'artworks', 'tiny-harbor.json'));
   const second = await ingestMasters(root);

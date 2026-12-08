@@ -185,6 +185,7 @@ test('live catalog omits zero-SKU artworks and applies KV merch edits without a 
     assert.match(page.html, /data-min-price="22"/);
     assert.match(page.html, /Mugs from \$22/);
     assert.equal(page.html.includes('data-slug="norderney-01"'), false);
+    assert.equal(page.html.includes('data-slug="vertigo"'), false);
     assert.equal(page.html.includes('data-slug="white-wings"'), false);
     assert.equal(page.html.includes('data-slug="caged-heron"'), false);
     assert.equal(page.html.includes('data-slug="a-dock-mono"'), false);
@@ -207,7 +208,11 @@ test('live catalog omits zero-SKU artworks and applies KV merch edits without a 
   assert.equal(detail.html.includes(rhythm.master_file), false);
   assert.equal(detail.mainHtml.includes('printful-tote-bag'), false);
 
-  const empty = bundled.find((item) => item.id === 'norderney-01');
+  assert.equal(
+    bundled.some((item) => item.id.startsWith('norderney-')),
+    false
+  );
+  const empty = bundled.find((item) => item.id === 'vertigo');
   assert.ok(empty);
   assert.equal(empty.merch_approved.length, 0);
   const hidden = renderArtworkRoute({
@@ -227,7 +232,7 @@ test('live catalog omits zero-SKU artworks and applies KV merch edits without a 
           title: 'KV Rhythm',
           merch_approved: ['printify-deskmat-std'],
         },
-        'norderney-01': {
+        vertigo: {
           title: 'KV North',
           merch_approved: ['prodigi-mug-11oz'],
         },
@@ -252,7 +257,7 @@ test('live catalog omits zero-SKU artworks and applies KV merch edits without a 
   assert.match(livePage, /KV Rhythm/);
   assert.match(livePage, /KV North/);
   assert.match(livePage, /data-slug="rhythm-and-flow"[^>]*data-min-price="48"/);
-  assert.match(livePage, /data-slug="norderney-01"[^>]*data-min-price="22"/);
+  assert.match(livePage, /data-slug="vertigo"[^>]*data-min-price="22"/);
   assert.equal(livePage.includes('Inquire'), false);
   assert.equal(livePage.includes('$195'), false);
   assert.equal(livePage.includes(rhythm.master_file), false);

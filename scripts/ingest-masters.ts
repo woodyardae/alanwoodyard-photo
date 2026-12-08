@@ -8,7 +8,6 @@ import { writeFileIfChanged } from './atomic-write';
 import { canonicalAspectRatio, isPlaceholderCaptureValue, readMasterCapture } from './capture-metadata';
 import { writeCompiledArtworks } from './compile-artworks-json';
 import { writeUpscaleQueue } from './export-upscale-queue';
-import { warnOrphanXmpSidecars } from './orphan-xmp';
 import { fittingRagTiers, repairArtworkManifests, resolveCaptureDate } from './repair-artwork-manifests';
 
 const WATERMARK_DIR = path.resolve('assets/watermarks');
@@ -66,6 +65,20 @@ function nonEmptyFile(filePath: string): boolean {
   return fs.existsSync(filePath) && fs.statSync(filePath).size > 0;
 }
 
+function removeXmpSidecars(sourceDir: string): string[] {
+  const removed: string[] = [];
+  for (const entry of fs.readdirSync(sourceDir, { withFileTypes: true })) {
+    if (!entry.isFile() || path.extname(entry.name).toLowerCase() !== '.xmp') continue;
+    fs.unlinkSync(path.join(sourceDir, entry.name));
+    removed.push(entry.name);
+  }
+  removed.sort((a, b) => a.localeCompare(b));
+  if (removed.length > 0) {
+    console.log(`Removed ${removed.length} XMP sidecar(s) from assets/source-masters/.`);
+  }
+  return removed;
+}
+
 export async function ingestMasters(root = process.cwd()): Promise<{ slugs: string[]; rendered: string[] }> {
   const sourceDir = path.join(root, 'assets', 'source-masters');
   const manifestDir = path.join(root, 'src', 'content', 'artworks');
@@ -76,10 +89,11 @@ export async function ingestMasters(root = process.cwd()): Promise<{ slugs: stri
   fs.mkdirSync(displayDir, { recursive: true });
   fs.mkdirSync(cleanDir, { recursive: true });
 
-  warnOrphanXmpSidecars(root);
+  removeXmpSidecars(sourceDir);
 
   const masterMap = new Map<string, string>();
   for (const file of fs.readdirSync(sourceDir)) {
+    if (path.extname(file).toLowerCase() === '.xmp') continue;
     if (!/\.(jpe?g|tiff?|dng)$/i.test(file)) continue;
     const filePath = path.join(sourceDir, file);
     const relative = path.relative(root, filePath).replace(/\\/g, '/');

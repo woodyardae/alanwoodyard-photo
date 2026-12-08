@@ -30,10 +30,10 @@ const masters = 'https://masters.example.test';
 
 function cartItem(overrides: Partial<CheckoutCartItem> = {}): CheckoutCartItem {
   return {
-    id: 'norderney-62-prodigi:rag-16x24',
+    id: 'vertigo-prodigi:rag-16x24',
     sku: 'prodigi:rag-16x24',
-    artworkId: 'norderney-62',
-    artworkTitle: 'Norderney 62',
+    artworkId: 'vertigo',
+    artworkTitle: 'Vertigo',
     variantTitle: '16x24 Fine-Art Print',
     price: 195,
     quantity: 1,
@@ -45,8 +45,8 @@ function cartItem(overrides: Partial<CheckoutCartItem> = {}): CheckoutCartItem {
 
 function photo(overrides: Partial<PhotoArtwork> = {}): PhotoArtwork {
   return {
-    slug: 'norderney-62',
-    title: 'Norderney 62',
+    slug: 'vertigo',
+    title: 'Vertigo',
     description: 'Baltic light.',
     tags: ['seascape'],
     collections: ['germany'],
@@ -68,12 +68,12 @@ test('render-print-crops crop tokens match /masters/{slug}/{crop}.{ext} checkout
   assert.equal(cropFileToken('__rejected'), null);
   assert.equal(cropFileToken(UNCROPPED_MASTER_CROP_KEY), null);
   assert.equal(
-    printMasterRelativePath('norderney-62', cropFileToken('2:3')),
-    '/masters/norderney-62/2-3.tif'
+    printMasterRelativePath('vertigo', cropFileToken('2:3')),
+    '/masters/vertigo/2-3.tif'
   );
   assert.equal(
-    printMasterRelativePath('norderney-62', cropFileToken('Ceramic Waterfront Mug')),
-    '/masters/norderney-62/ceramic-waterfront-mug.tif'
+    printMasterRelativePath('vertigo', cropFileToken('Ceramic Waterfront Mug')),
+    '/masters/vertigo/ceramic-waterfront-mug.tif'
   );
 });
 
@@ -101,11 +101,11 @@ test('size and ratio metadata select the crop master; uncropped raw file needs e
   if (!sized.ok) return;
   assert.equal(sized.crop, '2-3');
   assert.equal(sized.ratio, '2:3');
-  assert.equal(printMasterRelativePath('norderney-62', sized.crop), '/masters/norderney-62/2-3.tif');
+  assert.equal(printMasterRelativePath('vertigo', sized.crop), '/masters/vertigo/2-3.tif');
 
-  const cropped = resolvePrintAssetUrl(origin, 'norderney-62', { printMastersBaseUrl: masters }, sized.crop);
+  const cropped = resolvePrintAssetUrl(origin, 'vertigo', { printMastersBaseUrl: masters }, sized.crop);
   assert.equal(cropped.ok, true);
-  if (cropped.ok) assert.equal(cropped.url, `${masters}/masters/norderney-62/2-3.tif`);
+  if (cropped.ok) assert.equal(cropped.url, `${masters}/masters/vertigo/2-3.tif`);
 
   const unapproved = resolveCropSelection({ size: '11oz', sku: 'GLOBAL-MUG-11oz', crops: {} });
   assert.equal(unapproved.ok, false);
@@ -123,24 +123,24 @@ test('size and ratio metadata select the crop master; uncropped raw file needs e
   assert.equal(unsized.ok, true);
   if (!unsized.ok) return;
   assert.equal(unsized.crop, null);
-  const raw = resolvePrintAssetUrl(origin, 'norderney-62', { printMastersBaseUrl: masters }, unsized.crop);
+  const raw = resolvePrintAssetUrl(origin, 'vertigo', { printMastersBaseUrl: masters }, unsized.crop);
   assert.equal(raw.ok, true);
-  if (raw.ok) assert.equal(raw.url, `${masters}/masters/norderney-62.tif`);
+  if (raw.ok) assert.equal(raw.url, `${masters}/masters/vertigo.tif`);
 
-  const missing = resolvePrintAssetUrl(origin, 'norderney-62', {}, '2-3');
+  const missing = resolvePrintAssetUrl(origin, 'vertigo', {}, '2-3');
   assert.equal(missing.ok, false);
 
-  const preview = resolvePrintAssetUrl(origin, 'norderney-62', { allowCleanPreviewAssets: true }, '2-3');
+  const preview = resolvePrintAssetUrl(origin, 'vertigo', { allowCleanPreviewAssets: true }, '2-3');
   assert.equal(preview.ok, true);
-  if (preview.ok) assert.equal(preview.url, `${origin}/images/artworks/clean/norderney-62.webp`);
+  if (preview.ok) assert.equal(preview.url, `${origin}/images/artworks/clean/vertigo.webp`);
 
-  const unsafe = resolvePrintAssetUrl(origin, 'norderney-62', { printMastersBaseUrl: masters }, '../secret');
+  const unsafe = resolvePrintAssetUrl(origin, 'vertigo', { printMastersBaseUrl: masters }, '../secret');
   assert.equal(unsafe.ok, false);
 
-  const blankCrop = resolvePrintAssetUrl(origin, 'norderney-62', { printMastersBaseUrl: masters }, '');
+  const blankCrop = resolvePrintAssetUrl(origin, 'vertigo', { printMastersBaseUrl: masters }, '');
   assert.equal(blankCrop.ok, false);
 
-  const spaceCrop = resolvePrintAssetUrl(origin, 'norderney-62', { printMastersBaseUrl: masters }, '   ');
+  const spaceCrop = resolvePrintAssetUrl(origin, 'vertigo', { printMastersBaseUrl: masters }, '   ');
   assert.equal(spaceCrop.ok, false);
 });
 
@@ -276,7 +276,7 @@ test('checkout uses the crop master for the matrix size and ignores the client l
   assert.equal(print.ok, true);
   if (!print.ok) return;
   assert.equal(print.orderItems[0].lab, 'prodigi');
-  assert.equal(print.orderItems[0].printAssetUrl, `${masters}/masters/norderney-62/2-3.tif`);
+  assert.equal(print.orderItems[0].printAssetUrl, `${masters}/masters/vertigo/2-3.tif`);
   assert.equal(print.lines[0].productMetadata.provider, 'prodigi');
 
   const mugOrder = prepareCheckoutCart(
@@ -286,7 +286,7 @@ test('checkout uses the crop master for the matrix size and ignores the client l
     {
       printMastersBaseUrl: masters,
       artworkCrops: {
-        'norderney-62': {
+        'vertigo': {
           'Ceramic Waterfront Mug': { crop: { productKey: 'ceramic-mug', ratio: 2.428 } },
         },
       },
@@ -297,14 +297,14 @@ test('checkout uses the crop master for the matrix size and ignores the client l
   assert.equal(mugOrder.orderItems[0].lab, 'prodigi');
   assert.equal(
     mugOrder.orderItems[0].printAssetUrl,
-    `${masters}/masters/norderney-62/ceramic-waterfront-mug.tif`
+    `${masters}/masters/vertigo/ceramic-waterfront-mug.tif`
   );
 
   const rejectedMug = prepareCheckoutCart(
     [cartItem({ sku: 'GLOBAL-MUG-11oz', price: 22 })],
     matrix,
     origin,
-    { printMastersBaseUrl: masters, artworkCrops: { 'norderney-62': {} } }
+    { printMastersBaseUrl: masters, artworkCrops: { 'vertigo': {} } }
   );
   assert.equal(rejectedMug.ok, false);
   if (!rejectedMug.ok) assert.match(rejectedMug.error, /uncropped print master/i);
@@ -316,7 +316,7 @@ test('checkout uses the crop master for the matrix size and ignores the client l
     {
       printMastersBaseUrl: masters,
       artworkCrops: {
-        'norderney-62': {
+        'vertigo': {
           [UNCROPPED_MASTER_CROP_KEY]: { approved_products: ['GLOBAL-MUG-11oz'] },
         },
       },
@@ -324,7 +324,7 @@ test('checkout uses the crop master for the matrix size and ignores the client l
   );
   assert.equal(approvedMug.ok, true);
   if (approvedMug.ok) {
-    assert.equal(approvedMug.orderItems[0].printAssetUrl, `${masters}/masters/norderney-62.tif`);
+    assert.equal(approvedMug.orderItems[0].printAssetUrl, `${masters}/masters/vertigo.tif`);
     assert.equal(approvedMug.lines[0].productMetadata.crop, undefined);
   }
 });
@@ -342,9 +342,9 @@ test('etsy and amazon rows carry the selected crop and a blank GTIN', () => {
     }),
   ]);
   assert.equal(etsy[0].crop_ratio, '2:3');
-  assert.equal(etsy[0].master_asset_path, '/masters/norderney-62/2-3.tif');
+  assert.equal(etsy[0].master_asset_path, '/masters/vertigo/2-3.tif');
   assert.equal(etsy[1].crop_ratio, '');
-  assert.equal(etsy[1].master_asset_path, '/masters/norderney-62.tif');
+  assert.equal(etsy[1].master_asset_path, '/masters/vertigo.tif');
 
   const etsyUnapproved = photoEtsyRows([
     photo({
@@ -375,7 +375,7 @@ test('etsy and amazon rows carry the selected crop and a blank GTIN', () => {
     }),
   ]);
   assert.equal(etsyExplicitFormat[0].crop_ratio, '');
-  assert.equal(etsyExplicitFormat[0].master_asset_path, '/masters/norderney-62.tif');
+  assert.equal(etsyExplicitFormat[0].master_asset_path, '/masters/vertigo.tif');
   assert.ok(PHOTO_ETSY_HEADERS.includes('crop_ratio'));
   assert.ok(PHOTO_ETSY_HEADERS.includes('master_asset_path'));
 

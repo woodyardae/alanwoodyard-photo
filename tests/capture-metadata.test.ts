@@ -52,23 +52,12 @@ test('photography masters expose oriented pixels and capture facts', async () =>
   assert.equal(phone.camera, 'Apple iPhone 15 Pro Max');
   assert.equal(phone.location, 'Austin, Texas, United States');
 
-  const coast = await readMasterCapture(path.resolve('assets/source-masters/norderney-01.tif'));
-  assert.equal(coast.width, 9489);
-  assert.equal(coast.height, 5338);
-  assert.equal(coast.date, '2026-08-10');
-  const published = JSON.parse(fs.readFileSync(path.resolve('src/content/artworks/norderney-01.json'), 'utf8')) as {
-    capture: { date: string };
-  };
-  assert.equal(published.capture.date, '2026-11-10');
-  assert.equal(resolveCaptureDate(published.capture.date, coast.date, false), '2026-11-10');
-  assert.equal(resolveCaptureDate(published.capture.date, coast.date, true), '2026-08-10');
-  assert.equal(resolveCaptureDate('EXIF', coast.date, false), '2026-08-10');
-  assert.match(coast.location, /Norderney/);
-  assert.match(coast.location, /Germany/);
-  assert.match(coast.lens, /28-200mm/);
+  assert.equal(resolveCaptureDate('2026-11-10', '2026-08-10', false), '2026-11-10');
+  assert.equal(resolveCaptureDate('2026-11-10', '2026-08-10', true), '2026-08-10');
+  assert.equal(resolveCaptureDate('EXIF', '2026-08-10', false), '2026-08-10');
 });
 
-test('a Lightroom XMP sidecar fills facts only when the master has none', async () => {
+test('XMP sidecar files are skipped and do not fill capture facts', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'awp-xmp-'));
   const file = path.join(dir, 'harbor.jpg');
   await sharp({
@@ -81,8 +70,13 @@ test('a Lightroom XMP sidecar fills facts only when the master has none', async 
     '<rdf:Description exif:DateTimeOriginal="2024-05-01T12:00:00" tiff:Model="ILCE-7RM5" photoshop:City="Galveston" photoshop:State="Texas" photoshop:Country="United States" />'
   );
   const facts = await readMasterCapture(file);
-  assert.equal(facts.date, '2024-05-01');
-  assert.equal(facts.camera, 'ILCE-7RM5');
-  assert.equal(facts.location, 'Galveston, Texas, United States');
-  assert.equal(fs.existsSync(path.join(dir, 'harbor.xmp')), true);
+  assert.equal(facts.width, 32);
+  assert.equal(facts.date, '');
+  assert.equal(facts.camera, '');
+  assert.equal(facts.location, '');
+  const skipped = await readMasterCapture(path.join(dir, 'harbor.xmp'));
+  assert.equal(skipped.width, 0);
+  assert.equal(skipped.date, '');
+  assert.equal(skipped.camera, '');
+  assert.equal(skipped.location, '');
 });

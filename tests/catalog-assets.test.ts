@@ -39,7 +39,7 @@ test('print guardrails keep Prodigi and Printify, reject Gooten, and pin 12x18 a
     /Gooten/
   );
   assert.equal(isSeeWhatSticksPodPath('C:/dev/repos/SeeWhatSticks/seewhatsticks-pod-masters/poster.tif'), true);
-  assert.equal(isSeeWhatSticksPodPath('assets/source-masters/norderney-01.tif'), false);
+  assert.equal(isSeeWhatSticksPodPath('assets/source-masters/Caged-Heron.jpg'), false);
 });
 
 test('storefront resolution never routes a priced row to Gooten', () => {

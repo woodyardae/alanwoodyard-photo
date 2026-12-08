@@ -41,10 +41,10 @@ const assetConfig = { printMastersBaseUrl: masters };
 
 function cartItem(overrides: Partial<CheckoutCartItem> = {}): CheckoutCartItem {
   return {
-    id: 'norderney-62-prodigi:rag-16x24',
+    id: 'vertigo-prodigi:rag-16x24',
     sku: 'prodigi:rag-16x24',
-    artworkId: 'norderney-62',
-    artworkTitle: 'Norderney 62',
+    artworkId: 'vertigo',
+    artworkTitle: 'Vertigo',
     variantTitle: '16x24 Fine-Art Print',
     price: 195,
     quantity: 1,
@@ -63,12 +63,12 @@ test('catalog SKUs resolve to matrix USD amounts and the configured print master
   assert.equal(item.unitPriceCents, 19500);
   assert.equal(item.lab, 'prodigi');
   assert.equal(item.supplierSku, 'prodigi:GLOBAL-FAP-16x24');
-  assert.equal(item.artworkId, 'norderney-62');
-  assert.equal(item.printAssetUrl, `${masters}/masters/norderney-62/2-3.tif`);
+  assert.equal(item.artworkId, 'vertigo');
+  assert.equal(item.printAssetUrl, `${masters}/masters/vertigo/2-3.tif`);
   assert.equal(prepared.lines[0].productMetadata.provider, 'prodigi');
   assert.equal(prepared.lines[0].productMetadata.crop, '2-3');
   assert.equal(prepared.lines[0].productMetadata.cropRatio, '2:3');
-  assert.equal(prepared.lines[0].productMetadata.artworkSlug, 'norderney-62');
+  assert.equal(prepared.lines[0].productMetadata.artworkSlug, 'vertigo');
   assert.equal(prepared.lines[0].productMetadata.unitAmountCents, '19500');
   assert.equal(prepared.lines[0].matrixSku, 'GLOBAL-FAP-16x24');
 });
@@ -78,7 +78,7 @@ test('uncropped master requires explicit SKU approval; unapproved formats are re
     [cartItem({ sku: 'GLOBAL-MUG-11oz', price: 22 })],
     matrix,
     origin,
-    { printMastersBaseUrl: masters, artworkCrops: { 'norderney-62': {} } }
+    { printMastersBaseUrl: masters, artworkCrops: { 'vertigo': {} } }
   );
   assert.equal(unapproved.ok, false);
   if (!unapproved.ok) assert.match(unapproved.error, /uncropped print master/i);
@@ -90,7 +90,7 @@ test('uncropped master requires explicit SKU approval; unapproved formats are re
     {
       printMastersBaseUrl: masters,
       artworkCrops: {
-        'norderney-62': {
+        'vertigo': {
           __uncropped: { approved_products: ['GLOBAL-DESK-8x10'] },
         },
       },
@@ -106,7 +106,7 @@ test('uncropped master requires explicit SKU approval; unapproved formats are re
     {
       printMastersBaseUrl: masters,
       artworkCrops: {
-        'norderney-62': {
+        'vertigo': {
           __uncropped: { approved_products: ['GLOBAL-MUG-11oz'] },
         },
       },
@@ -114,7 +114,7 @@ test('uncropped master requires explicit SKU approval; unapproved formats are re
   );
   assert.equal(approved.ok, true);
   if (!approved.ok) return;
-  assert.equal(approved.orderItems[0].printAssetUrl, `${masters}/masters/norderney-62.tif`);
+  assert.equal(approved.orderItems[0].printAssetUrl, `${masters}/masters/vertigo.tif`);
   assert.equal(approved.lines[0].productMetadata.crop, undefined);
   assert.equal(approved.lines[0].productMetadata.cropRatio, undefined);
 
@@ -125,7 +125,7 @@ test('uncropped master requires explicit SKU approval; unapproved formats are re
     {
       printMastersBaseUrl: masters,
       artworkCrops: {
-        'norderney-62': {
+        'vertigo': {
           __uncropped: { approved_products: ['GLOBAL-DESK-8x10'] },
         },
       },
@@ -140,7 +140,7 @@ test('uncropped master requires explicit SKU approval; unapproved formats are re
     {
       printMastersBaseUrl: masters,
       artworkCrops: {
-        'norderney-62': {
+        'vertigo': {
           __uncropped: { approved_products: ['printful:GLOBAL-MUG-11oz'] },
         },
       },
@@ -156,7 +156,7 @@ test('uncropped master requires explicit SKU approval; unapproved formats are re
     {
       printMastersBaseUrl: masters,
       artworkCrops: {
-        'norderney-62': {
+        'vertigo': {
           uncropped: { approved_products: ['GLOBAL-MUG-11oz'] },
         },
       },
@@ -170,7 +170,7 @@ test('webhook rejects unapproved uncropped masters and fulfills approved ones', 
   clearDispatchReceipts();
   const mug = cartItem({ sku: 'GLOBAL-MUG-11oz', price: 22 });
   const approvedCrops = {
-    'norderney-62': {
+    'vertigo': {
       __uncropped: { approved_products: ['GLOBAL-MUG-11oz'] },
     },
   };
@@ -217,7 +217,7 @@ test('webhook rejects unapproved uncropped masters and fulfills approved ones', 
       paidEvent(amount, undefined, 'usd', 'paid', 'cs_test_uncropped_denied'),
       {
         ...webhookEnv(),
-        artworkCrops: { 'norderney-62': {} },
+        artworkCrops: { 'vertigo': {} },
       }
     );
     assert.equal(blocked.body.routed, false);
@@ -235,7 +235,7 @@ test('webhook rejects unapproved uncropped masters and fulfills approved ones', 
     assert.equal(allowed.body.routed, true);
     assert.equal(prodigiBodies.length, 1);
     const payload = JSON.parse(prodigiBodies[0]) as { items: { assets: { url: string }[] }[] };
-    assert.equal(payload.items[0].assets[0].url, `${masters}/masters/norderney-62.tif`);
+    assert.equal(payload.items[0].assets[0].url, `${masters}/masters/vertigo.tif`);
   } finally {
     globalThis.fetch = original;
   }
@@ -252,7 +252,7 @@ test('client prices, unknown sizes, and unsafe slugs are rejected', () => {
   assert.equal(traversal.ok, false);
 
   const direct = prepareCheckoutCart(
-    [cartItem({ sku: 'GLOBAL-FAP-24x36', price: 340, artworkId: 'norderney-62' })],
+    [cartItem({ sku: 'GLOBAL-FAP-24x36', price: 340, artworkId: 'vertigo' })],
     matrix,
     origin,
     assetConfig
@@ -422,7 +422,7 @@ test('paid webhook fulfills the print master at the catalog amount and ignores m
                 unit_amount: amount,
                 currency: 'usd',
                 product: {
-                  name: 'Norderney 62 - 16x24 Fine-Art Print',
+                  name: 'Vertigo - 16x24 Fine-Art Print',
                   metadata: line.productMetadata,
                 },
               },
@@ -467,7 +467,7 @@ test('paid webhook fulfills the print master at the catalog amount and ignores m
       items: { sku: string; assets: { url: string }[] }[];
     };
     assert.equal(payload.items[0].sku, 'GLOBAL-FAP-16x24');
-    assert.equal(payload.items[0].assets[0].url, `${masters}/masters/norderney-62/2-3.tif`);
+    assert.equal(payload.items[0].assets[0].url, `${masters}/masters/vertigo/2-3.tif`);
     assert.equal(payload.items[0].assets[0].url.includes('.webp'), false);
     assert.equal(JSON.stringify(result.body).includes('mocked'), false);
   } finally {
@@ -572,7 +572,7 @@ test('unknown slugs and unconfigured print masters are rejected', () => {
   const preview = prepareCheckoutCart([cartItem()], matrix, origin, { allowCleanPreviewAssets: true });
   assert.equal(preview.ok, true);
   if (preview.ok) {
-    assert.equal(preview.orderItems[0].printAssetUrl, `${origin}/images/artworks/clean/norderney-62.webp`);
+    assert.equal(preview.orderItems[0].printAssetUrl, `${origin}/images/artworks/clean/vertigo.webp`);
   }
 
   const png = prepareCheckoutCart([cartItem()], matrix, origin, {
@@ -581,7 +581,7 @@ test('unknown slugs and unconfigured print masters are rejected', () => {
   });
   assert.equal(png.ok, true);
   if (png.ok) {
-    assert.equal(png.orderItems[0].printAssetUrl, `${masters}/masters/norderney-62/2-3.png`);
+    assert.equal(png.orderItems[0].printAssetUrl, `${masters}/masters/vertigo/2-3.png`);
   }
 });
 
@@ -595,7 +595,7 @@ test('client provider cannot override the catalog vendor', () => {
 
 test('multi-line carts omit compact metadata once it exceeds 500 characters', () => {
   const items = Array.from({ length: 4 }, (_, index) =>
-    cartItem({ id: `line-${index}`, artworkTitle: `Norderney 62 print ${index}` })
+    cartItem({ id: `line-${index}`, artworkTitle: `Vertigo print ${index}` })
   );
   const prepared = prepareCheckoutCart(items, matrix, origin, assetConfig);
   assert.equal(prepared.ok, true);
@@ -635,9 +635,9 @@ test('multi-line carts fulfill when compact metadata.items is omitted', async ()
   clearDispatchReceipts();
   const first = cartItem();
   const second = cartItem({
-    id: 'norderney-61-24x36',
+    id: 'gold-and-void-24x36',
     sku: 'prodigi:rag-24x36',
-    artworkId: 'norderney-61',
+    artworkId: 'gold-and-void',
     artworkTitle: 'Norderney 61',
     variantTitle: '24x36 Fine-Art Print',
     price: 340,
@@ -687,7 +687,7 @@ test('multi-line carts fulfill when compact metadata.items is omitted', async ()
     assert.equal(payload.items.length, 2);
     assert.deepEqual(
       payload.items.map((item) => item.assets[0].url),
-      [`${masters}/masters/norderney-62/2-3.tif`, `${masters}/masters/norderney-61/2-3.tif`]
+      [`${masters}/masters/vertigo/2-3.tif`, `${masters}/masters/gold-and-void/2-3.tif`]
     );
   } finally {
     globalThis.fetch = original;
@@ -1192,7 +1192,7 @@ test('unconfigured printful and gelato carts fail with a removable sku', () => {
   const blocked = prepareCheckoutCart(
     [
       cartItem({
-        id: 'norderney-62-PFL-TOTE',
+        id: 'vertigo-PFL-TOTE',
         sku: 'PFL-TOTE',
         price: 38,
         provider: 'printful',
@@ -1208,7 +1208,7 @@ test('unconfigured printful and gelato carts fail with a removable sku', () => {
     assert.equal(blocked.status, 400);
     assert.equal(blocked.code, 'unapproved_sku');
     assert.equal(blocked.sku, 'PFL-TOTE');
-    assert.equal(blocked.itemId, 'norderney-62-PFL-TOTE');
+    assert.equal(blocked.itemId, 'vertigo-PFL-TOTE');
     assert.match(blocked.error, /Printful fulfillment is not enabled/i);
   }
 
@@ -1227,7 +1227,7 @@ test('unconfigured printful and gelato carts fail with a removable sku', () => {
   const opened = prepareCheckoutCart(
     [
       cartItem({
-        id: 'norderney-62-PFL-TOTE',
+        id: 'vertigo-PFL-TOTE',
         sku: 'PFL-TOTE',
         price: 38,
         provider: 'printful',
@@ -1240,7 +1240,7 @@ test('unconfigured printful and gelato carts fail with a removable sku', () => {
       ...assetConfig,
       enabledVendors: ['printful'],
       artworkCrops: {
-        'norderney-62': {
+        'vertigo': {
           __uncropped: { approved_products: ['PFL-TOTE'] },
         },
       },
@@ -1254,15 +1254,15 @@ test('unconfigured printful and gelato carts fail with a removable sku', () => {
 test('corrupt and stale carts can be healed and the blocking sku identified', () => {
   const valid = {
     id: 'piece-1',
-    artworkId: 'norderney-62',
-    artworkTitle: 'Norderney 62',
+    artworkId: 'vertigo',
+    artworkTitle: 'Vertigo',
     variantTitle: '16x24 Fine-Art Print',
     sku: 'GLOBAL-FAP-16x24',
     provider: 'prodigi',
     packagingType: 'rigid_tube',
     price: 195,
     quantity: 1,
-    imageSrc: 'https://alanwoodyard.photo/images/artworks/norderney-62.webp',
+    imageSrc: 'https://alanwoodyard.photo/images/artworks/vertigo.webp',
   };
   const raw = JSON.stringify([valid]);
   assert.equal(storedCartNeedsHeal(raw), false);
@@ -1343,7 +1343,7 @@ test('checkout flight guard collapses duplicate mounts', async () => {
 
 test('Printify SKUs default to the sRGB jpg print master while Prodigi keeps the archival tif', () => {
   const printifyItem = cartItem({
-    id: 'norderney-62-pillow',
+    id: 'vertigo-pillow',
     sku: 'PFY-PILLOW-18',
     variantTitle: 'Studio Throw Pillow',
     price: 42,
@@ -1352,18 +1352,18 @@ test('Printify SKUs default to the sRGB jpg print master while Prodigi keeps the
   assert.equal(printifyPrepared.ok, true);
   if (!printifyPrepared.ok) return;
   assert.equal(printifyPrepared.orderItems[0].lab, 'printify');
-  assert.equal(printifyPrepared.orderItems[0].printAssetUrl, `${masters}/masters/norderney-62/1-1.jpg`);
+  assert.equal(printifyPrepared.orderItems[0].printAssetUrl, `${masters}/masters/vertigo/1-1.jpg`);
 
   const prodigiPrepared = prepareCheckoutCart([cartItem()], matrix, origin, assetConfig);
   assert.equal(prodigiPrepared.ok, true);
   if (!prodigiPrepared.ok) return;
   assert.equal(prodigiPrepared.orderItems[0].lab, 'prodigi');
-  assert.equal(prodigiPrepared.orderItems[0].printAssetUrl, `${masters}/masters/norderney-62/2-3.tif`);
+  assert.equal(prodigiPrepared.orderItems[0].printAssetUrl, `${masters}/masters/vertigo/2-3.tif`);
 });
 
 test('PRINT_MASTERS_EXTENSION explicitly set wins over the per-lab default for every lab', () => {
   const printifyItem = cartItem({
-    id: 'norderney-62-pillow',
+    id: 'vertigo-pillow',
     sku: 'PFY-PILLOW-18',
     variantTitle: 'Studio Throw Pillow',
     price: 42,
@@ -1374,7 +1374,7 @@ test('PRINT_MASTERS_EXTENSION explicitly set wins over the per-lab default for e
   });
   assert.equal(forcedTif.ok, true);
   if (!forcedTif.ok) return;
-  assert.equal(forcedTif.orderItems[0].printAssetUrl, `${masters}/masters/norderney-62/1-1.tif`);
+  assert.equal(forcedTif.orderItems[0].printAssetUrl, `${masters}/masters/vertigo/1-1.tif`);
 
   const prodigiItem = cartItem();
   const forcedJpg = prepareCheckoutCart([prodigiItem], matrix, origin, {
@@ -1383,7 +1383,7 @@ test('PRINT_MASTERS_EXTENSION explicitly set wins over the per-lab default for e
   });
   assert.equal(forcedJpg.ok, true);
   if (!forcedJpg.ok) return;
-  assert.equal(forcedJpg.orderItems[0].printAssetUrl, `${masters}/masters/norderney-62/2-3.jpg`);
+  assert.equal(forcedJpg.orderItems[0].printAssetUrl, `${masters}/masters/vertigo/2-3.jpg`);
 });
 
 test('buildStripeSessionParams enables phone collection, promotion codes, a 4 hour expiry, and US-only default shipping countries', () => {
@@ -1466,14 +1466,14 @@ test('changing cart quantity from 2 to 1 produces a distinct Stripe idempotency 
   const context = {
     customerEmail: 'collector@example.com',
     expiresAt: 1_800_000_000,
-    crops: [{ id: 'norderney-62-prodigi:rag-16x24', crop: '2-3', ratio: '2:3' }],
+    crops: [{ id: 'vertigo-prodigi:rag-16x24', crop: '2-3', ratio: '2:3' }],
   };
   const quantityTwo = await computeCheckoutIdempotencyKey([cartItem({ quantity: 2 })], nonce, context);
   const quantityTwoAgain = await computeCheckoutIdempotencyKey([cartItem({ quantity: 2 })], nonce, context);
   const quantityOne = await computeCheckoutIdempotencyKey([cartItem({ quantity: 1 })], nonce, context);
   const otherCrop = await computeCheckoutIdempotencyKey([cartItem({ quantity: 2 })], nonce, {
     ...context,
-    crops: [{ id: 'norderney-62-prodigi:rag-16x24', crop: '1-1', ratio: '1:1' }],
+    crops: [{ id: 'vertigo-prodigi:rag-16x24', crop: '1-1', ratio: '1:1' }],
   });
   const otherEmail = await computeCheckoutIdempotencyKey([cartItem({ quantity: 2 })], nonce, {
     ...context,
@@ -1842,7 +1842,7 @@ test('a partially failed multi-lab order only retries the failed lab and never d
   clearDispatchReceipts();
   const prodigiItem = cartItem();
   const printifyItem = cartItem({
-    id: 'norderney-62-pillow',
+    id: 'vertigo-pillow',
     sku: 'PFY-PILLOW-18',
     variantTitle: 'Studio Throw Pillow',
     price: 42,
