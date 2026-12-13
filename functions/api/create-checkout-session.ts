@@ -5,7 +5,7 @@
  */
 
 import pricingMatrix from '../../src/content/pricing-matrix.json';
-import { parseAllowedCountriesConfig, parseEnabledVendorsConfig } from '../../src/lib/checkout-catalog';
+import { parseAllowedCountriesConfig, parseEnabledVendorsConfig, readDigitalPriceBindings } from '../../src/lib/checkout-catalog';
 import {
   createEmbeddedCheckoutSession,
   type CheckoutCartItem,
@@ -22,6 +22,9 @@ interface Env {
   ALLOW_CLEAN_PREVIEW_ASSETS?: string;
   CHECKOUT_ENABLED_VENDORS?: string;
   CHECKOUT_ALLOWED_COUNTRIES?: string;
+  STRIPE_PRICE_SIGNATURE_DESKTOP?: string;
+  STRIPE_PRICE_SIGNATURE_COMPLETE?: string;
+  STRIPE_PRICE_MONOCHROME_KIT?: string;
   SESSION?: { get(key: string): Promise<string | null> };
 }
 
@@ -48,6 +51,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       allowCleanPreviewAssets: env.ALLOW_CLEAN_PREVIEW_ASSETS === '1',
       enabledVendors: parseEnabledVendorsConfig(env.CHECKOUT_ENABLED_VENDORS),
       allowedCountries: parseAllowedCountriesConfig(env.CHECKOUT_ALLOWED_COUNTRIES),
+      digitalPriceIds: readDigitalPriceBindings((key) => env[key as keyof Env] as string | undefined),
       attemptNonce: body.nonce,
       session: env.SESSION,
     });

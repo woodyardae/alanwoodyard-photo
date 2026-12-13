@@ -7,6 +7,7 @@
  */
 
 import { createRequire } from 'node:module';
+import digitalProductManifest from '../data/digital-products.json';
 import type { OrderItem, PodLab } from './fulfillment';
 import {
   isAcceptedCropValue,
@@ -1019,4 +1020,275 @@ export function resolveApprovedStorefront(
   }
 
   return { goods, prints, external };
+}
+
+/**
+ * Alan Woodyard preset packs.
+ * Cents in DIGITAL_SKU_TABLE are the charge authority.
+ * src/data/digital-products.json must match this table before a SKU can be sold.
+ * Client cart prices are never read by validateStripeDigitalPrice.
+ */
+export const DIGITAL_SKU_TABLE = {
+  'aw-signature-desktop-xmp-v1': {
+    archiveName: 'AW_Signature_Desktop_XMP_v1.zip',
+    unitAmountCents: 2400,
+    priceEnv: 'STRIPE_PRICE_SIGNATURE_DESKTOP',
+    offer: 'primary',
+  },
+  'aw-signature-complete-bundle-v1': {
+    archiveName: 'AW_Signature_Complete_Bundle_v1.zip',
+    unitAmountCents: 3900,
+    priceEnv: 'STRIPE_PRICE_SIGNATURE_COMPLETE',
+    offer: 'primary',
+  },
+  'aw-monochrome-grain-kit-v1': {
+    archiveName: 'AW_Monochrome_Grain_Kit_v1.zip',
+    unitAmountCents: 1200,
+    bumpUnitAmountCents: 1200,
+    priceEnv: 'STRIPE_PRICE_MONOCHROME_KIT',
+    offer: 'addon',
+  },
+} as const;
+
+export type DigitalSku = keyof typeof DIGITAL_SKU_TABLE;
+
+export type DigitalPriceBindings = Partial<Record<DigitalSku, string>>;
+
+export interface DigitalProductLayout {
+  root: string;
+  readme: string;
+  pdf: string;
+  xmp: string[];
+  cube: string[];
+  dngSlot: string | null;
+  dng: string[];
+}
+
+export interface DigitalProduct {
+  sku: DigitalSku;
+  title: string;
+  archiveName: string;
+  unitAmountCents: number;
+  bumpUnitAmountCents?: number;
+  priceEnv: string;
+  requiresShipping: false;
+  offer: 'primary' | 'addon';
+  attribution: 'Alan Woodyard';
+  layout: DigitalProductLayout;
+}
+
+interface DigitalProductFile {
+  sku?: unknown;
+  title?: unknown;
+  archiveName?: unknown;
+  unitAmountCents?: unknown;
+  bumpUnitAmountCents?: unknown;
+  priceEnv?: unknown;
+  requiresShipping?: unknown;
+  offer?: unknown;
+  attribution?: unknown;
+  layout?: unknown;
+}
+
+const SELLER_NAME = 'Alan Woodyard';
+
+function isDigitalSku(value: string): value is DigitalSku {
+  return Object.prototype.hasOwnProperty.call(DIGITAL_SKU_TABLE, value);
+}
+
+function readLayout(value: unknown): DigitalProductLayout | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const layout = value as Record<string, unknown>;
+  const root = typeof layout.root === 'string' ? layout.root.trim() : '';
+  const readme = typeof layout.readme === 'string' ? layout.readme.trim() : '';
+  const pdf = typeof layout.pdf === 'string' ? layout.pdf.trim() : '';
+  const xmp = Array.isArray(layout.xmp) ? layout.xmp.filter((entry): entry is string => typeof entry === 'string') : null;
+  const cube = Array.isArray(layout.cube) ? layout.cube.filter((entry): entry is string => typeof entry === 'string') : null;
+  const dng = Array.isArray(layout.dng) ? layout.dng.filter((entry): entry is string => typeof entry === 'string') : null;
+  const dngSlot = layout.dngSlot == null ? null : typeof layout.dngSlot === 'string' ? layout.dngSlot.trim() : null;
+  if (!root || !readme || !pdf || !xmp || !cube || !dng || (layout.dngSlot != null && !dngSlot)) return null;
+  if (xmp.length === 0) return null;
+  return { root, readme, pdf, xmp, cube, dngSlot, dng };
+}
+
+function productFromFile(raw: DigitalProductFile): { product: DigitalProduct } | { error: string } {
+  const sku = typeof raw.sku === 'string' ? raw.sku.trim() : '';
+  if (!isDigitalSku(sku)) return { error: `Digital catalog SKU is not in the server table: ${sku || 'missing'}` };
+  const row = DIGITAL_SKU_TABLE[sku];
+  const title = typeof raw.title === 'string' ? raw.title.trim() : '';
+  const archiveName = typeof raw.archiveName === 'string' ? raw.archiveName.trim() : '';
+  const priceEnv = typeof raw.priceEnv === 'string' ? raw.priceEnv.trim() : '';
+  const offer = raw.offer === 'primary' || raw.offer === 'addon' ? raw.offer : null;
+  const layout = readLayout(raw.layout);
+  if (!title.startsWith(SELLER_NAME)) {
+    return { error: `Digital catalog title for ${sku} must name Alan Woodyard` };
+  }
+  if (raw.attribution !== SELLER_NAME) {
+    return { error: `Digital catalog attribution for ${sku} must be Alan Woodyard` };
+  }
+  if (raw.requiresShipping !== false) {
+    return { error: `Digital catalog SKU ${sku} must set requiresShipping false` };
+  }
+  if (archiveName !== row.archiveName) {
+    return { error: `Digital catalog archive for ${sku} does not match the server table` };
+  }
+  if (raw.unitAmountCents !== row.unitAmountCents) {
+    return { error: `Digital catalog amount for ${sku} does not match the server table` };
+  }
+  if (priceEnv !== row.priceEnv) {
+    return { error: `Digital catalog price env for ${sku} does not match the server table` };
+  }
+  if (offer !== row.offer) {
+    return { error: `Digital catalog offer for ${sku} does not match the server table` };
+  }
+  if ('bumpUnitAmountCents' in row) {
+    if (raw.bumpUnitAmountCents !== row.bumpUnitAmountCents) {
+      return { error: `Digital catalog bump amount for ${sku} does not match the server table` };
+    }
+  } else if (raw.bumpUnitAmountCents != null) {
+    return { error: `Digital catalog SKU ${sku} must not set a bump amount` };
+  }
+  if (!layout) return { error: `Digital catalog layout for ${sku} is incomplete` };
+  return {
+    product: {
+      sku,
+      title,
+      archiveName,
+      unitAmountCents: row.unitAmountCents,
+      ...('bumpUnitAmountCents' in row ? { bumpUnitAmountCents: row.bumpUnitAmountCents } : {}),
+      priceEnv,
+      requiresShipping: false,
+      offer,
+      attribution: SELLER_NAME,
+      layout,
+    },
+  };
+}
+
+let digitalCatalogCache: { products: DigitalProduct[] } | { error: string } | null = null;
+
+function loadDigitalCatalog(): { products: DigitalProduct[] } | { error: string } {
+  if (digitalCatalogCache) return digitalCatalogCache;
+  const file = digitalProductManifest as { seller?: unknown; currency?: unknown; products?: unknown };
+  if (file.seller !== SELLER_NAME) {
+    digitalCatalogCache = { error: 'Digital catalog seller must be Alan Woodyard' };
+    return digitalCatalogCache;
+  }
+  if (file.currency !== 'usd') {
+    digitalCatalogCache = { error: 'Digital catalog currency must be usd' };
+    return digitalCatalogCache;
+  }
+  if (!Array.isArray(file.products)) {
+    digitalCatalogCache = { error: 'Digital catalog products are missing' };
+    return digitalCatalogCache;
+  }
+  const expected = Object.keys(DIGITAL_SKU_TABLE);
+  if (file.products.length !== expected.length) {
+    digitalCatalogCache = { error: 'Digital catalog product count does not match the server table' };
+    return digitalCatalogCache;
+  }
+  const products: DigitalProduct[] = [];
+  const seen = new Set<string>();
+  for (const entry of file.products) {
+    const parsed = productFromFile((entry || {}) as DigitalProductFile);
+    if ('error' in parsed) {
+      digitalCatalogCache = parsed;
+      return digitalCatalogCache;
+    }
+    if (seen.has(parsed.product.sku)) {
+      digitalCatalogCache = { error: `Digital catalog lists ${parsed.product.sku} more than once` };
+      return digitalCatalogCache;
+    }
+    seen.add(parsed.product.sku);
+    products.push(parsed.product);
+  }
+  for (const sku of expected) {
+    if (!seen.has(sku)) {
+      digitalCatalogCache = { error: `Digital catalog is missing ${sku}` };
+      return digitalCatalogCache;
+    }
+  }
+  digitalCatalogCache = { products };
+  return digitalCatalogCache;
+}
+
+/** Test seam. Production callers leave the cache in place. */
+export function resetDigitalCatalogCache(): void {
+  digitalCatalogCache = null;
+}
+
+export function digitalCatalogError(): string | null {
+  const loaded = loadDigitalCatalog();
+  return 'error' in loaded ? loaded.error : null;
+}
+
+export function listDigitalProducts(): DigitalProduct[] {
+  const loaded = loadDigitalCatalog();
+  return 'error' in loaded ? [] : loaded.products;
+}
+
+export function lookupDigitalSku(
+  sku: string
+): { ok: true; product: DigitalProduct } | { ok: false; reason: 'unknown' | 'drift'; error: string } {
+  const raw = (sku || '').trim();
+  if (!isDigitalSku(raw)) return { ok: false, reason: 'unknown', error: 'SKU is not a digital preset' };
+  const loaded = loadDigitalCatalog();
+  if ('error' in loaded) return { ok: false, reason: 'drift', error: loaded.error };
+  const product = loaded.products.find((entry) => entry.sku === raw);
+  if (!product) return { ok: false, reason: 'drift', error: `Digital catalog is missing ${raw}` };
+  return { ok: true, product };
+}
+
+export function isDigitalCatalogSku(sku: string): boolean {
+  return lookupDigitalSku(sku).ok;
+}
+
+export function checkoutRequiresShipping(printLineCount: number, digitalLineCount: number): boolean {
+  return printLineCount > 0 || digitalLineCount === 0;
+}
+
+export function readDigitalPriceBindings(read: (key: string) => string | undefined): DigitalPriceBindings {
+  const bindings: DigitalPriceBindings = {};
+  for (const sku of Object.keys(DIGITAL_SKU_TABLE) as DigitalSku[]) {
+    const value = (read(DIGITAL_SKU_TABLE[sku].priceEnv) || '').trim();
+    if (value) bindings[sku] = value;
+  }
+  return bindings;
+}
+
+export function digitalSkuForPriceId(priceId: string, bindings: DigitalPriceBindings): DigitalSku | null {
+  const wanted = (priceId || '').trim();
+  if (!wanted) return null;
+  for (const sku of Object.keys(bindings) as DigitalSku[]) {
+    if (bindings[sku] === wanted) return sku;
+  }
+  return null;
+}
+
+/**
+ * Confirm a Stripe Price object against the server cent table.
+ * The cart price is not an argument. Callers must pass Stripe's unit_amount.
+ */
+export function validateStripeDigitalPrice(
+  sku: string,
+  price: { id?: string | null; unit_amount: number | null; currency: string | null },
+  expectedPriceId?: string
+): { ok: true; unitAmountCents: number } | { ok: false; error: string } {
+  const found = lookupDigitalSku(sku);
+  if (!found.ok) return { ok: false, error: found.error };
+  const currency = (price.currency || '').trim().toLowerCase();
+  if (currency !== 'usd') {
+    return { ok: false, error: `Stripe Price for ${found.product.sku} must use usd` };
+  }
+  if (price.unit_amount !== found.product.unitAmountCents) {
+    return {
+      ok: false,
+      error: `Stripe Price for ${found.product.sku} does not match the catalog amount of ${found.product.unitAmountCents} cents`,
+    };
+  }
+  const expected = (expectedPriceId || '').trim();
+  if (expected && (price.id || '').trim() !== expected) {
+    return { ok: false, error: `Stripe Price for ${found.product.sku} does not match ${found.product.priceEnv}` };
+  }
+  return { ok: true, unitAmountCents: found.product.unitAmountCents };
 }

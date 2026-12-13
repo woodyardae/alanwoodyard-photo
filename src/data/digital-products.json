@@ -1,0 +1,123 @@
+{
+  "seller": "Alan Woodyard",
+  "currency": "usd",
+  "products": [
+    {
+      "sku": "aw-signature-desktop-xmp-v1",
+      "title": "Alan Woodyard Signature Desktop Presets",
+      "archiveName": "AW_Signature_Desktop_XMP_v1.zip",
+      "unitAmountCents": 2400,
+      "priceEnv": "STRIPE_PRICE_SIGNATURE_DESKTOP",
+      "requiresShipping": false,
+      "offer": "primary",
+      "attribution": "Alan Woodyard",
+      "layout": {
+        "root": "AW_Signature_Desktop_XMP_v1",
+        "readme": "README.txt",
+        "pdf": "AW_QuickStart_Calibration_Guide.pdf",
+        "xmp": [
+          "01_Coastal_Daylight",
+          "02_Gulf_Haze",
+          "03_Morning_Magenta",
+          "04_Golden_Pond",
+          "05_Lakeshore_Blue",
+          "06_Twilight_Boardwalk",
+          "07_Moody_Dock",
+          "08_Warm_Shadow",
+          "09_Faded_Emulsion",
+          "10_Darkroom_Soft_Grain"
+        ],
+        "cube": [],
+        "dngSlot": null,
+        "dng": []
+      }
+    },
+    {
+      "sku": "aw-signature-complete-bundle-v1",
+      "title": "Alan Woodyard Signature Complete Bundle",
+      "archiveName": "AW_Signature_Complete_Bundle_v1.zip",
+      "unitAmountCents": 3900,
+      "priceEnv": "STRIPE_PRICE_SIGNATURE_COMPLETE",
+      "requiresShipping": false,
+      "offer": "primary",
+      "attribution": "Alan Woodyard",
+      "layout": {
+        "root": "AW_Signature_Complete_Bundle_v1",
+        "readme": "README.txt",
+        "pdf": "AW_QuickStart_Calibration_Guide.pdf",
+        "xmp": [
+          "01_Coastal_Daylight",
+          "02_Gulf_Haze",
+          "03_Morning_Magenta",
+          "04_Golden_Pond",
+          "05_Lakeshore_Blue",
+          "06_Twilight_Boardwalk",
+          "07_Moody_Dock",
+          "08_Warm_Shadow",
+          "09_Faded_Emulsion",
+          "10_Darkroom_Soft_Grain"
+        ],
+        "cube": [
+          "01_Coastal_Daylight",
+          "02_Gulf_Haze",
+          "03_Morning_Magenta",
+          "04_Golden_Pond",
+          "05_Lakeshore_Blue",
+          "06_Twilight_Boardwalk",
+          "07_Moody_Dock",
+          "08_Warm_Shadow",
+          "09_Faded_Emulsion",
+          "10_Darkroom_Soft_Grain"
+        ],
+        "dngSlot": "mobile_reference_dng",
+        "dng": [
+          "01_Coastal_Daylight.dng",
+          "02_Gulf_Haze.dng",
+          "03_Morning_Magenta.dng",
+          "04_Golden_Pond.dng",
+          "05_Lakeshore_Blue.dng",
+          "06_Twilight_Boardwalk.dng",
+          "07_Moody_Dock.dng",
+          "08_Warm_Shadow.dng",
+          "09_Faded_Emulsion.dng",
+          "10_Darkroom_Soft_Grain.dng"
+        ]
+      }
+    },
+    {
+      "sku": "aw-monochrome-grain-kit-v1",
+      "title": "Alan Woodyard Monochrome Grain Kit",
+      "archiveName": "AW_Monochrome_Grain_Kit_v1.zip",
+      "unitAmountCents": 1200,
+      "bumpUnitAmountCents": 1200,
+      "priceEnv": "STRIPE_PRICE_MONOCHROME_KIT",
+      "requiresShipping": false,
+      "offer": "addon",
+      "attribution": "Alan Woodyard",
+      "layout": {
+        "root": "AW_Monochrome_Grain_Kit_v1",
+        "readme": "README.txt",
+        "pdf": "AW_QuickStart_Calibration_Guide.pdf",
+        "xmp": [
+          "01_Silver_Gelatin",
+          "02_Warm_Selenium",
+          "03_Cool_Platinum",
+          "04_Push_Process_Grain"
+        ],
+        "cube": [
+          "01_Silver_Gelatin",
+          "02_Warm_Selenium",
+          "03_Cool_Platinum",
+          "04_Push_Process_Grain"
+        ],
+        "dngSlot": "mobile_reference_dng",
+        "dng": [
+          "01_Silver_Gelatin.dng",
+          "02_Warm_Selenium.dng",
+          "03_Cool_Platinum.dng",
+          "04_Push_Process_Grain.dng"
+        ]
+      }
+    }
+  ]
+}

@@ -13,3 +13,12 @@ routes = [
 [[kv_namespaces]]
 binding = "SESSION"
 id = "827681c606fe44debcc1e26d13355e9e"
+
+# Preset zip objects. Keys are the archive names in src/data/digital-products.json.
+# Price ids and the download signing secret stay in the environment:
+# STRIPE_PRICE_SIGNATURE_DESKTOP, STRIPE_PRICE_SIGNATURE_COMPLETE,
+# STRIPE_PRICE_MONOCHROME_KIT, DIGITAL_DOWNLOAD_SECRET, RESEND_API_KEY,
+# RESEND_FROM_EMAIL, B2_DOWNLOAD_BASE_URL, B2_DOWNLOAD_SIGNING_KEY.
+[[r2_buckets]]
+binding = "DIGITAL_ASSETS_BUCKET"
+bucket_name = "alanwoodyard-digital-assets"
