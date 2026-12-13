@@ -707,6 +707,18 @@ export interface RouteOrderOptions {
    * when the webhook retries.
    */
   recoveredParcels?: Partial<Record<PodLab, DispatchedParcelResult>>;
+  /**
+   * Preset downloads stay on this site.
+   * Prodigi, Printify, and Gooten are not called when this is set.
+   */
+  digitalOnly?: boolean;
+}
+
+/** Print labs that must not see a digital-only preset order. */
+export const DIGITAL_EXCLUDED_POD_LABS: readonly PodLab[] = ['prodigi', 'printify', 'gooten'];
+
+export function podRoutingSkipped(digitalOnly: boolean): boolean {
+  return digitalOnly;
 }
 
 /**
@@ -722,6 +734,16 @@ export async function routeOrder(
   env: FulfillmentEnv,
   options: RouteOrderOptions = {}
 ): Promise<OrderRoutingResult> {
+  if (podRoutingSkipped(options.digitalOnly === true)) {
+    return {
+      success: true,
+      orderNumber: order.orderNumber,
+      totalParcels: 0,
+      parcels: [],
+      errors: [],
+    };
+  }
+
   // Group items by lab
   const labGroups = new Map<PodLab, OrderItem[]>();
   for (const item of order.items) {

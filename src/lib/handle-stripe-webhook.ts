@@ -21,6 +21,7 @@ import {
 } from './notifications';
 import { verifyWebhookSignature } from './security';
 import {
+  DIGITAL_EXCLUDED_POD_LABS,
   normalizeStateCode,
   routeOrder,
   type DispatchedParcelResult,
@@ -33,15 +34,28 @@ import {
 import {
   artworkCropsForSlug,
   catalogUnitAmountCents,
+  digitalSkuForPriceId,
   isArtworkSlug,
   labFromVendor,
+  lookupDigitalSku,
   mapCategoryToSubstrate,
   normalizeSize,
+  readDigitalPriceBindings,
   resolveCropSelection,
   resolvePrintAssetUrl,
+  validateStripeDigitalPrice,
+  type DigitalPriceBindings,
+  type DigitalProduct,
   type PricingMatrixEntry,
   type PrintAssetConfig,
 } from './checkout-catalog';
+import {
+  buildDigitalDownloadMessage,
+  digitalDownloadLinks,
+  downloadSecretError,
+  mintDownloadToken,
+} from './digital-fulfillment';
+import { deliverDigitalFulfillment } from './notifications';
 
 export interface StripeWebhookEnv extends FulfillmentEnv, NotificationEnv {
   STRIPE_SECRET_KEY?: string;
@@ -58,6 +72,13 @@ export interface StripeWebhookEnv extends FulfillmentEnv, NotificationEnv {
   catalogRoot?: string;
   /** Cloudflare KV binding for merch overlays, dispatch receipts, and parcel receipts. */
   SESSION?: KVNamespaceLike;
+  RESEND_API_KEY?: string;
+  RESEND_FROM_EMAIL?: string;
+  DIGITAL_DOWNLOAD_SECRET?: string;
+  PUBLIC_SITE_ORIGIN?: string;
+  STRIPE_PRICE_SIGNATURE_DESKTOP?: string;
+  STRIPE_PRICE_SIGNATURE_COMPLETE?: string;
+  STRIPE_PRICE_MONOCHROME_KIT?: string;
 }
 
 const PAID_SESSION_EVENT_TYPES = new Set([
@@ -80,10 +101,20 @@ interface StripeLineItem {
   amount_total?: number | null;
   currency?: string | null;
   price?: {
+    id?: string | null;
     product?: string | StripeLineItemProduct;
     unit_amount?: number | null;
     currency?: string | null;
   } | null;
+}
+
+interface DigitalPaidLine {
+  sku: string;
+  title: string;
+  archiveName: string;
+  quantity: number;
+  unitAmountCents: number;
+  requiresShipping: false;
 }
 
 interface StripeCheckoutSession {
@@ -150,6 +181,30 @@ function assetConfigFromEnv(env: StripeWebhookEnv): PrintAssetConfig {
   };
 }
 
+function digitalPriceBindingsFromEnv(env: StripeWebhookEnv): DigitalPriceBindings {
+  return readDigitalPriceBindings((key) => {
+    if (key === 'STRIPE_PRICE_SIGNATURE_DESKTOP') return env.STRIPE_PRICE_SIGNATURE_DESKTOP;
+    if (key === 'STRIPE_PRICE_SIGNATURE_COMPLETE') return env.STRIPE_PRICE_SIGNATURE_COMPLETE;
+    if (key === 'STRIPE_PRICE_MONOCHROME_KIT') return env.STRIPE_PRICE_MONOCHROME_KIT;
+    return undefined;
+  });
+}
+
+function parseExpectedPriceIds(raw: string | undefined): Map<string, string> | null {
+  if (raw == null) return new Map();
+  if (!raw.trim()) return null;
+  const map = new Map<string, string>();
+  for (const part of raw.split(',')) {
+    const eq = part.indexOf('=');
+    if (eq <= 0) return null;
+    const sku = part.slice(0, eq).trim();
+    const id = part.slice(eq + 1).trim();
+    if (!sku || !id || map.has(sku)) return null;
+    map.set(sku, id);
+  }
+  return map;
+}
+
 function orderItemsFromLineItems(
   lineItems: StripeLineItem[],
   origin: string,
@@ -158,9 +213,13 @@ function orderItemsFromLineItems(
   assetConfig: PrintAssetConfig,
   publishedSlugs: ReadonlySet<string>,
   artworkCrops?: Record<string, Record<string, unknown>>,
-  canonicalArtworkIds?: ReadonlyMap<string, string>
-): { items: OrderItem[] } | { error: string } {
+  canonicalArtworkIds?: ReadonlyMap<string, string>,
+  digitalContext?: { bindings: DigitalPriceBindings; expectedPriceIds: Map<string, string> }
+): { items: OrderItem[]; digitalItems: DigitalPaidLine[] } | { error: string } {
   const items: OrderItem[] = [];
+  const digitalItems: DigitalPaidLine[] = [];
+  const bindings = digitalContext?.bindings || {};
+  const expectedPriceIds = digitalContext?.expectedPriceIds || new Map<string, string>();
 
   for (let i = 0; i < lineItems.length; i++) {
     const line = lineItems[i];
@@ -179,6 +238,47 @@ function orderItemsFromLineItems(
     const quantity = line.quantity;
     const unitPriceCents = line.price?.unit_amount;
     const lineCurrency = (line.currency || line.price?.currency || '').toLowerCase();
+    const priceId = (line.price?.id || '').trim();
+    const boundSku = digitalSkuForPriceId(priceId, bindings);
+    const digitalCandidate = (sku || boundSku || '').trim();
+    const digital = digitalCandidate ? lookupDigitalSku(digitalCandidate) : null;
+
+    if (sku && boundSku && sku !== boundSku) {
+      return { error: 'Digital line item SKU does not match the Stripe Price binding' };
+    }
+    if (digital && (digital.ok || digital.reason === 'drift' || boundSku)) {
+      if (!digital.ok) return { error: digital.error };
+      if (!Number.isInteger(quantity) || (quantity as number) < 1 || (quantity as number) > 10) {
+        return { error: 'Line item quantity is outside 1 to 10' };
+      }
+      const expectedPriceId = expectedPriceIds.get(digital.product.sku);
+      const configuredPriceId = bindings[digital.product.sku];
+      const priceBinding = (meta.priceBinding || '').trim();
+      if (expectedPriceId && priceId !== expectedPriceId) {
+        return { error: `Stripe Price for ${digital.product.sku} does not match ${digital.product.priceEnv}` };
+      }
+      if (!expectedPriceId && configuredPriceId && priceBinding !== 'inline' && priceId !== configuredPriceId) {
+        return { error: `Digital price binding is missing for ${digital.product.sku}` };
+      }
+      const checked = validateStripeDigitalPrice(
+        digital.product.sku,
+        { id: priceId || undefined, unit_amount: unitPriceCents ?? null, currency: lineCurrency },
+        expectedPriceId
+      );
+      if (!checked.ok) return { error: checked.error };
+      if (meta.unitAmountCents && Number(meta.unitAmountCents) !== digital.product.unitAmountCents) {
+        return { error: `Charged amount for ${digital.product.sku} does not match session metadata` };
+      }
+      digitalItems.push({
+        sku: digital.product.sku,
+        title: digital.product.title,
+        archiveName: digital.product.archiveName,
+        quantity: quantity as number,
+        unitAmountCents: digital.product.unitAmountCents,
+        requiresShipping: false,
+      });
+      continue;
+    }
 
     if (!sku || !matrixSku || !canonical || expectedCents == null || !catalogLab) {
       return { error: 'Line item is missing a catalog SKU' };
@@ -263,10 +363,10 @@ function orderItemsFromLineItems(
     });
   }
 
-  if (items.length === 0) {
+  if (items.length === 0 && digitalItems.length === 0) {
     return { error: 'No routable line items found on session' };
   }
-  return { items };
+  return { items, digitalItems };
 }
 
 function metadataAgrees(metadataItems: OrderItem[], lineItems: OrderItem[]): string | null {
@@ -432,6 +532,88 @@ async function rememberSucceededParcels(
   }
 }
 
+function siteOrigin(request: Request, configured?: string): string {
+  const raw = (configured || '').trim();
+  if (raw) {
+    try {
+      const parsed = new URL(raw);
+      if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && !parsed.username) {
+        return parsed.origin;
+      }
+    } catch {
+      // The request origin is the fallback when PUBLIC_SITE_ORIGIN is unusable.
+    }
+  }
+  return new URL(request.url).origin;
+}
+
+async function sendPresetDownloads(
+  env: StripeWebhookEnv,
+  request: Request,
+  session: StripeCheckoutSession,
+  digitalItems: DigitalPaidLine[],
+  options: { skipOperator?: boolean }
+): Promise<{ ok: true; notice: DispatchNotice } | { ok: false; result: HandleStripeWebhookResult }> {
+  const secretError = downloadSecretError(env.DIGITAL_DOWNLOAD_SECRET);
+  if (secretError) return { ok: false, result: { status: 503, body: { error: secretError } } };
+  if (!(env.RESEND_API_KEY || '').trim()) {
+    return { ok: false, result: { status: 503, body: { error: 'RESEND_API_KEY is not configured' } } };
+  }
+  const email = (session.customer_details?.email || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return {
+      ok: false,
+      result: {
+        status: 200,
+        body: { received: true, routed: false, error: 'Digital order is missing a customer email' },
+      },
+    };
+  }
+  const products: DigitalProduct[] = [];
+  for (const item of digitalItems) {
+    const found = lookupDigitalSku(item.sku);
+    if (!found.ok) return { ok: false, result: { status: 503, body: { error: found.error } } };
+    products.push(found.product);
+  }
+  const minted = await mintDownloadToken({
+    orderId: session.id,
+    skus: products.map((product) => product.sku),
+    secret: env.DIGITAL_DOWNLOAD_SECRET || '',
+  });
+  if ('error' in minted) return { ok: false, result: { status: 503, body: { error: minted.error } } };
+  const links = digitalDownloadLinks({
+    origin: siteOrigin(request, env.PUBLIC_SITE_ORIGIN),
+    token: minted.token,
+    products,
+  });
+  const expiresAt = new Date(minted.payload.exp * 1000).toISOString();
+  const message = buildDigitalDownloadMessage({ orderId: session.id, links, expiresAt });
+  const notice: DispatchNotice = {
+    kind: 'dispatch',
+    channel: 'digital',
+    sessionId: session.id,
+    customerEmail: email,
+    destinationCountry: session.customer_details?.address?.country || 'none',
+    skus: products.map((product) => product.sku),
+    supplierOrderIds: [],
+    downloadLinks: links.map((link) => link.url),
+    downloadExpiresAt: expiresAt,
+  };
+  const delivery = await deliverDigitalFulfillment(env, notice, message, fetch, {
+    skipOperator: options.skipOperator,
+  });
+  if (!delivery.customerSent) {
+    return {
+      ok: false,
+      result: {
+        status: delivery.customerSkipped ? 503 : 502,
+        body: { received: true, routed: false, error: delivery.error || 'Digital download email failed' },
+      },
+    };
+  }
+  return { ok: true, notice };
+}
+
 export async function handleStripeWebhook(
   request: Request,
   env: StripeWebhookEnv
@@ -547,6 +729,13 @@ export async function handleStripeWebhook(
     publishedSlugs = state.publishedSlugs;
   }
   const assetConfig = assetConfigFromEnv(env);
+  const expectedPriceIds = parseExpectedPriceIds(session.metadata?.digital_price_ids);
+  if (!expectedPriceIds) {
+    return {
+      status: 200,
+      body: { received: true, routed: false, error: 'Digital price metadata is invalid' },
+    };
+  }
   const lineItems = await listSessionLineItems(session.id, stripeSecret);
   const built = orderItemsFromLineItems(
     lineItems,
@@ -556,7 +745,8 @@ export async function handleStripeWebhook(
     assetConfig,
     publishedSlugs,
     artworkCrops,
-    canonicalArtworkIds
+    canonicalArtworkIds,
+    { bindings: digitalPriceBindingsFromEnv(env), expectedPriceIds }
   );
   if ('error' in built) {
     return {
@@ -583,17 +773,70 @@ export async function handleStripeWebhook(
     }
   }
 
+  const declaredRaw = session.metadata?.digital_skus;
+  if (declaredRaw != null && !declaredRaw.trim()) {
+    return {
+      status: 200,
+      body: { received: true, routed: false, error: 'Digital SKU metadata is invalid' },
+    };
+  }
+  const declaredSkus = (declaredRaw || '')
+    .split(',')
+    .map((sku) => sku.trim())
+    .filter(Boolean)
+    .sort();
+  const paidSkus = built.digitalItems.map((item) => item.sku).sort();
+  if (declaredSkus.join('\n') !== paidSkus.join('\n')) {
+    return {
+      status: 200,
+      body: { received: true, routed: false, error: 'Digital SKU metadata does not match the paid line items' },
+    };
+  }
+
   // Stripe Tax and shipping fees land in amount_total but never change amount_subtotal,
   // so the subtotal must match exactly while the total is allowed to be >= the catalog sum.
-  const expectedCents = built.items.reduce(
-    (sum, item) => sum + item.unitPriceCents * item.quantity,
-    0
-  );
+  const expectedCents =
+    built.items.reduce((sum, item) => sum + item.unitPriceCents * item.quantity, 0) +
+    built.digitalItems.reduce((sum, item) => sum + item.unitAmountCents * item.quantity, 0);
   const amountTotal = session.amount_total ?? 0;
   if (session.amount_subtotal !== expectedCents || amountTotal < expectedCents) {
     return {
       status: 200,
       body: { received: true, routed: false, error: 'Paid total does not match catalog line items' },
+    };
+  }
+
+  if (built.digitalItems.length > 0) {
+    const secretError = downloadSecretError(env.DIGITAL_DOWNLOAD_SECRET);
+    if (secretError) return { status: 503, body: { error: secretError } };
+    if (!(env.RESEND_API_KEY || '').trim()) {
+      return { status: 503, body: { error: 'RESEND_API_KEY is not configured' } };
+    }
+  }
+
+  if (built.items.length === 0) {
+    const digitalOrder = buildOrderFromSession(session, []);
+    const fulfillment = await routeOrder(digitalOrder, liveFulfillmentEnv(env), { digitalOnly: true });
+    if (!fulfillment.success || fulfillment.parcels.some((parcel) => DIGITAL_EXCLUDED_POD_LABS.includes(parcel.lab))) {
+      return {
+        status: 502,
+        body: { received: true, routed: false, error: 'Digital order must not route to a print lab' },
+      };
+    }
+    const sent = await sendPresetDownloads(env, request, session, built.digitalItems, { skipOperator: false });
+    if (!sent.ok) return sent.result;
+    await saveDispatchReceipt(
+      {
+        sessionId: session.id,
+        notice: sent.notice,
+        fulfillment,
+        notified: true,
+      },
+      env.SESSION
+    );
+    return {
+      status: 200,
+      body: { received: true, routed: true, notified: true, digital: true, fulfillment },
     };
   }
 
@@ -630,6 +873,11 @@ export async function handleStripeWebhook(
         fulfillment,
       },
     };
+  }
+
+  if (built.digitalItems.length > 0) {
+    const sent = await sendPresetDownloads(env, request, session, built.digitalItems, { skipOperator: true });
+    if (!sent.ok) return sent.result;
   }
 
   const notice = noticeFromOrder('dispatch', order, fulfillment);

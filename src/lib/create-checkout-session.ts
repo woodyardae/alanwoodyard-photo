@@ -12,16 +12,20 @@ import { checkoutArtworkState, type SessionKv } from './artwork-overlay';
 import {
   artworkCropsForSlug,
   catalogUnitAmountCents,
+  checkoutRequiresShipping,
   describeUnresolvedSku,
   enabledStorefrontLabs,
   isArtworkSlug,
   labFromVendor,
+  lookupDigitalSku,
   mapCategoryToSubstrate,
   normalizeSize,
   readCropAdjustments,
   resolveCropSelection,
   resolveMatrixSku,
   resolvePrintAssetUrl,
+  validateStripeDigitalPrice,
+  type DigitalPriceBindings,
   type PricingMatrixEntry,
   type PrintAssetConfig,
 } from './checkout-catalog';
@@ -68,6 +72,12 @@ export interface CreateCheckoutSessionInput {
   /** Test seam. Production callers leave this unset and use the Stripe SDK. */
   stripeClient?: CheckoutStripeClient;
   /**
+   * Stripe Price ids for preset SKUs.
+   * When a binding is set, Checkout uses that Price and rejects it unless
+   * Stripe's unit_amount matches the server cent table.
+   */
+  digitalPriceIds?: DigitalPriceBindings;
+  /**
    * Merch Studio KV. When set, crop and approval overlays replace the bundled
    * JSON for this request. id stays the print-master key.
    */
@@ -86,6 +96,21 @@ export interface CheckoutStripeClient {
       ): Promise<{ client_secret: string | null }>;
     };
   };
+  prices?: {
+    retrieve(id: string): Promise<{ id?: string; unit_amount: number | null; currency: string | null }>;
+  };
+}
+
+export interface DigitalCheckoutLine {
+  id: string;
+  sku: string;
+  title: string;
+  archiveName: string;
+  quantity: number;
+  unitAmountCents: number;
+  priceId?: string;
+  requiresShipping: false;
+  productMetadata: Record<string, string>;
 }
 
 export interface CheckoutIdempotencyContext {
@@ -94,6 +119,8 @@ export interface CheckoutIdempotencyContext {
   crops?: readonly { id: string; crop?: string; ratio?: string; panX?: number; panY?: number; zoom?: number }[];
   /** Session expires_at actually sent to Stripe, so the key tracks those params. */
   expiresAt?: number;
+  /** Bound Stripe Price ids. Present only when a preset line uses a catalog Price. */
+  digitalPriceIds?: readonly string[];
 }
 
 export interface CreateCheckoutSessionResult {
@@ -113,7 +140,13 @@ export interface PreparedCheckoutLine {
 export type CheckoutSkuFailureCode = 'unresolved_sku' | 'unapproved_sku';
 
 export type PrepareCheckoutResult =
-  | { ok: true; orderItems: OrderItem[]; lines: PreparedCheckoutLine[] }
+  | {
+      ok: true;
+      orderItems: OrderItem[];
+      lines: PreparedCheckoutLine[];
+      digitalLines: DigitalCheckoutLine[];
+      requiresShipping: boolean;
+    }
   | {
       ok: false;
       status: number;
@@ -140,6 +173,7 @@ export type CheckoutAssetConfig = PrintAssetConfig & {
   /** Public slug or bundled id -> immutable artwork id used for masters and crops. */
   canonicalArtworkIds?: ReadonlyMap<string, string>;
   enabledVendors?: readonly string[] | null;
+  digitalPriceIds?: DigitalPriceBindings;
 };
 
 function skuFailure(
@@ -183,6 +217,7 @@ export function prepareCheckoutCart(
   }
 
   const lines: PreparedCheckoutLine[] = [];
+  const digitalLines: DigitalCheckoutLine[] = [];
   const enabledLabs = enabledStorefrontLabs(config.enabledVendors);
 
   for (let index = 0; index < items.length; index++) {
@@ -194,6 +229,45 @@ export function prepareCheckoutCart(
     const quantity = Number(item.quantity);
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
       return { ok: false, status: 400, error: 'Item quantity must be an integer from 1 to 10' };
+    }
+
+    const digitalSku = (item.sku || '').trim();
+    const digital = lookupDigitalSku(digitalSku);
+    if (digital.ok || digital.reason === 'drift') {
+      if (!digital.ok) {
+        return { ok: false, status: 503, error: digital.error };
+      }
+      const submitted = clientPriceCents(item.price);
+      if (submitted == null || submitted !== digital.product.unitAmountCents) {
+        return {
+          ok: false,
+          status: 400,
+          error: `Price for ${digital.product.sku} does not match the catalog (${(digital.product.unitAmountCents / 100).toFixed(2)} USD)`,
+        };
+      }
+      const priceId = (config.digitalPriceIds?.[digital.product.sku] || '').trim();
+      const productMetadata: Record<string, string> = {
+        sku: digital.product.sku,
+        fulfillment: 'digital',
+        archiveName: digital.product.archiveName,
+        unitAmountCents: String(digital.product.unitAmountCents),
+        requires_shipping: 'false',
+        attribution: digital.product.attribution,
+        offer: digital.product.offer,
+        priceBinding: priceId ? 'catalog' : 'inline',
+      };
+      digitalLines.push({
+        id: item.id || `${digital.product.sku}-${index}`,
+        sku: digital.product.sku,
+        title: digital.product.title,
+        archiveName: digital.product.archiveName,
+        quantity,
+        unitAmountCents: digital.product.unitAmountCents,
+        ...(priceId ? { priceId } : {}),
+        requiresShipping: false,
+        productMetadata,
+      });
+      continue;
     }
 
     const requestedSlug = (item.artworkId || '').trim().toLowerCase();
@@ -311,6 +385,8 @@ export function prepareCheckoutCart(
     ok: true,
     orderItems: lines.map((line) => line.orderItem),
     lines,
+    digitalLines,
+    requiresShipping: checkoutRequiresShipping(lines.length, digitalLines.length),
   };
 }
 
@@ -329,14 +405,27 @@ export function buildFulfillmentMetadataItems(
 }
 
 /** Session metadata. The compact items payload is omitted once it passes Stripe's 500 character cap. */
-export function buildCheckoutSessionMetadata(orderItems: OrderItem[]): Record<string, string> {
+export function buildCheckoutSessionMetadata(
+  orderItems: OrderItem[],
+  digitalLines: DigitalCheckoutLine[] = []
+): Record<string, string> {
   const itemsJson = JSON.stringify(orderItems);
-  return {
-    item_count: String(orderItems.length),
+  const metadata: Record<string, string> = {
+    item_count: String(orderItems.length + digitalLines.length),
     source: 'alanwoodyard.photo',
     currency: 'usd',
     ...(itemsJson.length <= 500 ? { items: itemsJson } : {}),
   };
+  if (digitalLines.length > 0) {
+    metadata.digital_skus = digitalLines.map((line) => line.sku).join(',');
+    metadata.fulfillment = orderItems.length === 0 ? 'digital' : 'mixed';
+    metadata.requires_shipping = orderItems.length === 0 ? 'false' : 'true';
+    const bound = digitalLines.filter((line) => line.priceId);
+    if (bound.length > 0) {
+      metadata.digital_price_ids = bound.map((line) => `${line.sku}=${line.priceId}`).join(',');
+    }
+  }
+  return metadata;
 }
 
 const DEFAULT_ALLOWED_COUNTRIES: readonly string[] = ['US'];
@@ -388,8 +477,12 @@ export async function computeCheckoutIdempotencyKey(
     .join('|');
   const email = (context.customerEmail || '').trim();
   const expiresAt = context.expiresAt ?? '';
+  const binding = (context.digitalPriceIds || []).filter(Boolean).sort().join(',');
   const encoder = new TextEncoder();
-  const data = encoder.encode(`${normalized}#${email}#${expiresAt}#${attemptNonce || ''}`);
+  const payload = binding
+    ? `${normalized}#${email}#${expiresAt}#${attemptNonce || ''}#${binding}`
+    : `${normalized}#${email}#${expiresAt}#${attemptNonce || ''}`;
+  const data = encoder.encode(payload);
   const digest = await crypto.subtle.digest('SHA-256', data);
   const hash = Array.from(new Uint8Array(digest))
     .map((byte) => byte.toString(16).padStart(2, '0'))
@@ -452,41 +545,63 @@ async function createStripeSessionIdempotently(
  * phone/expiry/shipping-country defaults are unit-testable without hitting Stripe.
  */
 export function buildStripeSessionParams(
-  prepared: { lines: PreparedCheckoutLine[]; orderItems: OrderItem[] },
+  prepared: { lines: PreparedCheckoutLine[]; orderItems: OrderItem[]; digitalLines?: DigitalCheckoutLine[] },
   input: { origin: string; customerEmail?: string; allowedCountries?: readonly string[] | null },
   nowMs = Date.now()
 ): Stripe.Checkout.SessionCreateParams {
+  const digitalLines = prepared.digitalLines || [];
   const allowedCountries =
     input.allowedCountries && input.allowedCountries.length > 0
       ? [...input.allowedCountries]
       : [...DEFAULT_ALLOWED_COUNTRIES];
 
-  const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = prepared.lines.map((line) => ({
-    price_data: {
-      currency: 'usd',
-      unit_amount: line.orderItem.unitPriceCents,
-      product_data: {
-        name: `${line.orderItem.artworkTitle} - ${line.variantTitle}`,
-        metadata: line.productMetadata,
+  const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [
+    ...prepared.lines.map((line) => ({
+      price_data: {
+        currency: 'usd',
+        unit_amount: line.orderItem.unitPriceCents,
+        product_data: {
+          name: `${line.orderItem.artworkTitle} - ${line.variantTitle}`,
+          metadata: line.productMetadata,
+        },
       },
-    },
-    quantity: line.orderItem.quantity,
-  }));
+      quantity: line.orderItem.quantity,
+    })),
+    ...digitalLines.map((line) =>
+      line.priceId
+        ? { price: line.priceId, quantity: line.quantity }
+        : {
+            price_data: {
+              currency: 'usd',
+              unit_amount: line.unitAmountCents,
+              product_data: {
+                name: line.title,
+                metadata: line.productMetadata,
+              },
+            },
+            quantity: line.quantity,
+          }
+    ),
+  ];
 
-  return {
+  const requiresShipping = checkoutRequiresShipping(prepared.lines.length, digitalLines.length);
+  const params: Stripe.Checkout.SessionCreateParams = {
     ui_mode: 'embedded',
     mode: 'payment',
     line_items,
     customer_email: input.customerEmail || undefined,
-    shipping_address_collection: {
-      allowed_countries: allowedCountries as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
-    },
-    phone_number_collection: { enabled: true },
+    phone_number_collection: { enabled: requiresShipping },
     allow_promotion_codes: true,
     expires_at: checkoutExpiresAt(nowMs),
-    metadata: buildCheckoutSessionMetadata(prepared.orderItems),
+    metadata: buildCheckoutSessionMetadata(prepared.orderItems, digitalLines),
     return_url: `${input.origin}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
   };
+  if (requiresShipping) {
+    params.shipping_address_collection = {
+      allowed_countries: allowedCountries as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
+    };
+  }
+  return params;
 }
 
 export async function createEmbeddedCheckoutSession(
@@ -500,6 +615,7 @@ export async function createEmbeddedCheckoutSession(
     allowCleanPreviewAssets: input.allowCleanPreviewAssets,
     publishedSlugs: input.publishedSlugs,
     enabledVendors: input.enabledVendors,
+    digitalPriceIds: input.digitalPriceIds,
   };
 
   if (input.session) {
@@ -559,6 +675,25 @@ export async function createEmbeddedCheckoutSession(
       apiVersion: '2024-12-18.acacia' as any,
     });
 
+  const priced = prepared.digitalLines.filter((line) => line.priceId);
+  if (priced.length > 0) {
+    if (!stripe.prices) {
+      return { status: 503, body: { error: 'Stripe Price lookup is not configured' } };
+    }
+    for (const line of priced) {
+      const priceId = line.priceId as string;
+      let price: { id?: string; unit_amount: number | null; currency: string | null };
+      try {
+        price = await stripe.prices.retrieve(priceId);
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Stripe Price lookup failed';
+        return { status: 503, body: { error: message } };
+      }
+      const checked = validateStripeDigitalPrice(line.sku, { ...price, id: price.id || priceId }, priceId);
+      if (!checked.ok) return { status: 400, body: { error: checked.error } };
+    }
+  }
+
   const sessionParams = buildStripeSessionParams(prepared, {
     origin,
     customerEmail: customerEmail || undefined,
@@ -567,6 +702,7 @@ export async function createEmbeddedCheckoutSession(
   const idempotencyContext: CheckoutIdempotencyContext = {
     customerEmail,
     expiresAt: sessionParams.expires_at,
+    ...(priced.length > 0 ? { digitalPriceIds: priced.map((line) => line.priceId as string) } : {}),
     crops: prepared.lines.map((line) => {
       const panX = line.productMetadata.cropPanX;
       const panY = line.productMetadata.cropPanY;

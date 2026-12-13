@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 // @ts-ignore
 import { env } from 'cloudflare:workers';
 import pricingMatrix from '../../content/pricing-matrix.json';
-import { parseAllowedCountriesConfig, parseEnabledVendorsConfig } from '../../lib/checkout-catalog';
+import { parseAllowedCountriesConfig, parseEnabledVendorsConfig, readDigitalPriceBindings } from '../../lib/checkout-catalog';
 import {
   createEmbeddedCheckoutSession,
   type CheckoutCartItem,
@@ -42,6 +42,7 @@ export const POST: APIRoute = async (context) => {
       allowCleanPreviewAssets: readEnv('ALLOW_CLEAN_PREVIEW_ASSETS') === '1',
       enabledVendors: parseEnabledVendorsConfig(readEnv('CHECKOUT_ENABLED_VENDORS')),
       allowedCountries: parseAllowedCountriesConfig(readEnv('CHECKOUT_ALLOWED_COUNTRIES')),
+      digitalPriceIds: readDigitalPriceBindings(readEnv),
       attemptNonce: body.nonce,
       session: (env as { SESSION?: { get(key: string): Promise<string | null> } } | undefined)?.SESSION,
     });
